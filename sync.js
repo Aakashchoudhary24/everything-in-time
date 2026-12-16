@@ -36,7 +36,7 @@ function normalize(list){
  })
 }
 function checked(list){
- if(!Array.isArray(list)||!list.every(g=>g && typeof g.title==='string'&&typeof g.note==='string'&&cats.includes(g.cat)&&
+ if(!Array.isArray(list)||!list.every(g=>g && typeof g.title==='string'&&typeof g.note==='string'&&typeof g.cat==='string'&&g.cat.trim().length>0&&g.cat.length<=40&&(!g.year||/^[1-9][0-9]{3}$/.test(String(g.year)))&&
   (!g.color||Object.hasOwn(colors,g.color))&& typeof g.img==='string'&&
   (!g.img||original.some(s=>s.img===g.img)||/^data:image\/(webp|png|jpeg);base64,[a-zA-Z0-9+/=]+$/.test(g.img))&&
   (!g.id||typeof g.id==='string')&&(!g.rev||typeof g.rev==='string')))throw Error('Invalid board file.')
@@ -160,7 +160,7 @@ async function startBoard(value){
  goals=value?normalize(value):structuredClone(original)
  for(const g of goals){
   const o=original.find(c=>c.id===g.id)
-  if(o&&['title','cat','note','img','color','x','y','liked'].every(k=>g[k]===o[k]))g.rev=o.rev
+  if(o&&['title','cat','note','img','color','x','y','liked','year','fit'].every(k=>g[k]===o[k]))g.rev=o.rev
  }
  render();button.disabled=false;ready=true
  button.onclick=syncPanel

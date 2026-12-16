@@ -1,5 +1,6 @@
 const $=s=>document.querySelector(s), main=$('main'), dialog=$('dialog'), panel=$('#content'), query=$('#find input')
 const paths={
+photos:'M2 3h8v11H2zM14 3h8v6h-8zM14 13h8v8h-8zM2 18h8v3H2z',
 heart:'M20.6 5.8a5.5 5.5 0 0 0-7.8 0l-.8.8-.8-.8a5.5 5.5 0 0 0-7.8 7.8L12 22l8.6-8.4a5.5 5.5 0 0 0 0-7.8Z',
 search:'M17 17l5 5M19 10.7a8.3 8.3 0 1 1-16.6 0 8.3 8.3 0 0 1 16.6 0',
 close:'M5 5l14 14M5 19L19 5',
@@ -22,7 +23,7 @@ let goals=[
 ['Sail the Amalfi Coast','Travel','sail','Spend a day on the water, stopping at little towns along the coast.'],
 ['Write a book','Personal','','Put the stories I keep coming back to down on paper.','Butter']
 ].map(([title,cat,img,note,color])=>({title,cat,img:img?img+'.webp':'',note,color,x:50,y:50}))
-let filter='All goals',view='grid',db, timer
+let filter='All goals',view='photos',db, timer
 const mobile=matchMedia('(max-width:740px)'), motion=matchMedia('(prefers-reduced-motion:no-preference)')
 const btn=(el,name,html,fn,active)=>{let b=document.createElement('button');b.type='button';b.ariaLabel=name;b.innerHTML=html;b.onclick=fn;if(active!==undefined){b.classList.toggle('active',active);b.setAttribute('aria-pressed',active)}el.append(b);return b}
 function flash(s){clearTimeout(timer);$('#message').textContent=s;timer=setTimeout(()=>$('#message').textContent='',4000)}
@@ -41,27 +42,48 @@ function init(){
  }catch{render()}
 }
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('wait');observer.unobserve(e.target)}}),{rootMargin:'0px 0px 35px'})
+const years=$('#years')
+const categories=()=>[...new Set([...cats,...goals.map(g=>g.cat)])]
+const caption=g=>g.cat+(g.year?' · '+g.year:'')
+years.onchange=()=>render()
+try{const v=localStorage.getItem('eit-layout');if(['grid','photos','list'].includes(v))view=v}catch{}
 function render(){
  observer.disconnect()
  $('#filters').replaceChildren();$('#views').replaceChildren()
- for(let f of ['All goals',...cats.filter(c=>goals.some(g=>g.cat===c)),'Favourites']){
- btn($('#filters'),f,f==='Favourites'?icon('heart')+f:f,()=>{filter=f;render()},filter===f)
+ const previous=years.value
+ const values=[...new Set(goals.map(g=>g.year).filter(Boolean).map(String))].sort()
+ years.replaceChildren(new Option('All years',''),...values.map(y=>new Option(y,y)),new Option('No year','none'))
+ if(previous==='none'||values.includes(previous))years.value=previous
+ if(!['All goals','Favourites'].includes(filter)&&!goals.some(g=>g.cat===filter))filter='All goals'
+ for(let f of ['All goals',...categories().filter(c=>goals.some(g=>g.cat===c)),'Favourites']){
+ const tab=btn($('#filters'),f,f==='Favourites'?icon('heart'):'',()=>{filter=f;render()},filter===f)
+ tab.append(document.createTextNode(f))
  }
  const selected=$('#filters .active')
  if(selected)$('#filters').scrollLeft=Math.max(0,selected.offsetLeft-$('#filters').offsetLeft-$('#filters').clientWidth+selected.offsetWidth+8)
- for(let v of ['grid','list'])btn($('#views'),v+' view',icon(v),()=>{view=v;render()},view===v)
+ for(const [v,label] of Object.entries({photos:'Original proportions',grid:'Bento grid',list:'List view'})){
+  const control=btn($('#views'),label,icon(v),()=>{view=v;try{localStorage.setItem('eit-layout',v)}catch{}render()},view===v)
+  control.title=label
+ }
  main.className=view;main.replaceChildren()
- const shown=goals.filter(g=>(filter==='All goals'||g.cat===filter||filter==='Favourites'&&g.liked)&&(g.title+' '+g.note+' '+g.cat).toLowerCase().includes(query.value.toLowerCase().trim()))
- if(!shown.length){main.innerHTML='<div class="empty"><h2></h2></div>';$('.empty h2').textContent=query.value?'No matching goals':filter==='Favourites'?'Tap a heart to save a favourite':'Your first goal starts here';btn($('.empty'),'Add goal','Add goal',()=>edit());return}
- const masonry=mobile.matches&&view==='grid', heights=[0,0]
+ const shown=goals.filter(g=>(!years.value||(years.value==='none'?!g.year:String(g.year)===years.value))&&(filter==='All goals'||g.cat===filter||filter==='Favourites'&&g.liked)&&(g.title+' '+g.note+' '+g.cat).toLowerCase().includes(query.value.toLowerCase().trim()))
+ if(!shown.length){main.innerHTML='<div class="empty"><h2></h2></div>';$('.empty h2').textContent=query.value||years.value?'No matching goals':filter==='Favourites'?'Tap a heart to save a favourite':'Your first goal starts here';if(goals.length)btn($('.empty'),'Clear filters','Clear filters',()=>{reset();render()});else btn($('.empty'),'Add goal','Add goal',()=>edit());return}
+ const masonry=mobile.matches&&view!=='list', heights=[0,0]
  if(masonry)main.innerHTML='<div class="col"></div><div class="col"></div>'
  shown.forEach((g,i)=>{
  const a=document.createElement('article'),col=heights[0]<=heights[1]?0:1
- if(masonry){let h=g.color?54:[69,56,63,51,60][i%5];a.style.setProperty('--height',h+'vw');heights[col]+=h;main.children[col].append(a)}else main.append(a)
+ if(masonry){let h=view==='photos'?45/(g.color ? .84:g.ratio||1):g.color?54:[69,56,63,51,60][i%5];a.style.setProperty('--height',h+'vw');heights[col]+=h;main.children[col].append(a)}else main.append(a)
  if(g.color){a.className='paper'+(g.img?'':' blank');a.style.setProperty('--bg',colors[g.color][0]);a.style.setProperty('--tone',colors[g.color][1])}
+ if(view==='photos'){
+   const ratio=g.color?(i%2 ? .88:1.08):Number(g.ratio)||1
+   a.style.setProperty('--ratio',ratio)
+ }
+ if(g.fit==='fit'&&!g.color)a.classList.add('fit')
  const b=btn(a,g.title,'<small></small><span class="title"></span>',()=>detail(g,a));b.className='open'
- b.querySelector('small').textContent=g.cat;b.querySelector('.title').textContent=g.title
- if(g.img){let img=new Image;img.className='cover';img.src=g.img;img.alt='';img.style.objectPosition=g.x+'% '+g.y+'%';b.prepend(img)}
+ b.querySelector('small').textContent=caption(g);b.querySelector('.title').textContent=g.title
+ if(g.img){let img=new Image;img.className='cover'
+ if(view==='photos'&&!g.color)img.onload=()=>a.style.setProperty('--ratio',img.naturalWidth/img.naturalHeight)
+ img.src=g.img;img.alt='';img.style.objectPosition=g.x+'% '+g.y+'%';b.prepend(img)}
  btn(a,'Favourite '+g.title,icon('heart'),()=>{g.liked=!g.liked;g.rev=uuid();save()},!!g.liked).classList.add('heart')
  if(motion.matches&&a.getBoundingClientRect().top>innerHeight){a.classList.add('wait');observer.observe(a)}
  })
@@ -76,50 +98,97 @@ function show(anchor){
 function detail(g,a){
  panel.innerHTML='<section class="pad"><small></small><h2></h2><p></p><div class="row"></div></section>'
  if(g.img){let im=new Image;im.className='detail';im.src=g.img;im.alt='';im.style.objectPosition=g.x+'% '+g.y+'%';if(g.color){im.style.objectFit='contain';im.style.mixBlendMode='multiply';im.style.height='26vh';panel.style.background=colors[g.color][0]}panel.prepend(im)}
- panel.querySelector('small').textContent=g.cat;panel.querySelector('h2').textContent=g.title;panel.querySelector('p').textContent=g.note
+ panel.querySelector('small').textContent=caption(g);panel.querySelector('h2').textContent=g.title;panel.querySelector('p').textContent=g.note
  const row=panel.querySelector('.row')
  btn(row,'Edit goal','Edit goal',()=>edit(g)).className='primary'
  btn(row,'Favourite',icon('heart')+'<span></span>',()=>{g.liked=!g.liked;g.rev=uuid();save();detail(g)}).querySelector('span').textContent=g.liked?'Unfavourite':'Favourite'
  if(!dialog.open)show(a)
 }
-function reset(){filter='All goals';query.value='';$('#find').hidden=true}
+function reset(){years.value='';filter='All goals';query.value='';$('#find').hidden=true}
 function edit(old){
  panel.style.background=''
  const g=old?{...old}:{title:'',cat:'Personal',note:'',img:'',color:'Peach',x:50,y:50}
  panel.innerHTML=`<form><h2>${old?'Edit goal':'Add a goal'}</h2>
  <label>Goal<input required maxlength="100" name="goal" placeholder="What would you love to do?"></label>
- <label>Category<select name="category">${cats.map(c=>'<option>'+c+'</option>').join('')}</select></label>
+ <div class="row fields"><label>Category<select name="category"></select></label>
+ <label>Year (optional)<input name="year" inputmode="numeric" maxlength="4" pattern="[1-9][0-9]{3}" title="Enter a four-digit year or leave blank" placeholder="Any year"></label></div>
+ <label id="custom" hidden>New category<input name="customCat" maxlength="40" placeholder="e.g. Adventure"></label>
  <label>Note<textarea rows="3" placeholder="Why it matters, ideas, little details…"></textarea></label>
- <label>Cover photo<input type="file" accept="image/*"></label>
+ <div class="row upload"><label>Cover photo<input type="file" accept="image/*"></label><button type="button" id="paste">Paste image</button></div>
+ <div id="pasteHelp" role="status">Or copy an image and press Ctrl+V or ⌘V.</div>
  <div id="picture"><button type="button" id="remove">Remove cover</button><img alt="Cover preview" id="preview">
+ <label id="framing">Bento grid framing<select name="framing"><option value="fill">Fill card · crop to fit</option><option value="fit">Fit full image · keep borders</option></select></label>
  <div class="row" id="position"><label>Horizontal focus<input type="range" aria-label="Horizontal focus"></label><label>Vertical focus<input type="range" aria-label="Vertical focus"></label></div></div>
  <label id="tint">Paper colour<select>${Object.keys(colors).map(c=>'<option>'+c+'</option>').join('')}</select></label>
+ <label>Board position<select name="place"></select></label>
  <div class="row"><button class="primary">Save goal</button></div></form>`
  const f=$('form'),preview=$('#preview'),tint=$('#tint select'),[x,y]=f.querySelectorAll('[type=range]'),file=$('[type=file]')
+ const options=categories()
+ options.forEach(c=>f.category.add(new Option(c,c)))
+ f.category.add(new Option('+ New category',''))
+ f.category.onchange=()=>{
+  const custom=!f.category.value
+  $('#custom').hidden=!custom;f.customCat.required=custom
+  if(custom)f.customCat.focus()
+ }
+ f.customCat.oninput=()=>f.customCat.setCustomValidity('')
+ f.year.value=g.year||''
+ const rest=goals.filter(c=>c!==old)
+ f.place.add(new Option('1 · First','0'))
+ rest.forEach((card,i)=>f.place.add(new Option((i+2)+' · After '+card.title,i+1)))
+ f.place.value=old?goals.indexOf(old):0
+ f.elements.framing.value=g.fit||'fill'
+ f.elements.framing.onchange=refresh
  f.goal.value=g.title;f.category.value=g.cat;$('textarea').value=g.note;tint.value=g.color||'Peach'
  function refresh(){
  $('#picture').hidden=!g.img;$('#tint').hidden=!!g.img&&!g.color
- $('#position').style.display=g.color?'none':'flex'
+ $('#framing').hidden=!!g.color
+ const contain=g.color||f.elements.framing.value==='fit'
+ $('#position').style.display=contain?'none':'flex'
  if(g.img)preview.src=g.img
- preview.style.objectFit=g.color?'contain':'cover'
+ preview.style.objectFit=contain?'contain':'cover'
  x.value=g.x;y.value=g.y;preview.style.objectPosition=g.x+'% '+g.y+'%'
  }
  x.oninput=y.oninput=()=>{g.x=x.value;g.y=y.value;refresh()}
  $('#remove').onclick=()=>{g.img='';g.color=tint.value;file.value='';refresh()}
- file.onchange=async()=>{
- if(!file.files.length)return
- const submit=f.querySelector('.primary');submit.disabled=true;$('#remove').disabled=true;file.disabled=true
+ file.onchange=()=>{if(file.files.length)loadPhoto(file.files[0])}
+ f.onpaste=e=>{
+  const photo=Array.from(e.clipboardData?.files||[]).find(item=>item.type.startsWith('image/'))
+  if(photo){e.preventDefault();loadPhoto(photo)}
+ }
+ $('#paste').onclick=async()=>{
+  try{
+   for(const item of await navigator.clipboard.read()){
+    const type=item.types.find(t=>t.startsWith('image/'))
+    if(type)return loadPhoto(await item.getType(type))
+   }
+   $('#pasteHelp').textContent='Choose Copy image on the photo, then paste again.'
+  }catch{$('#pasteHelp').textContent='Use Ctrl+V or ⌘V inside this form, or choose a file.';f.goal.focus()}
+ }
+ async function loadPhoto(photo){
+ if(file.disabled)return
+ const help=f.querySelector('#pasteHelp'),remove=f.querySelector('#remove')
+ help.textContent='Preparing cover…'
+ const submit=f.querySelector('.primary');submit.disabled=true;remove.disabled=true;file.disabled=true
  try{
- const im=await createImageBitmap(file.files[0]),canvas=document.createElement('canvas'),ratio=Math.min(1,1600/Math.max(im.width,im.height))
- canvas.width=im.width*ratio;canvas.height=im.height*ratio;canvas.getContext('2d').drawImage(im,0,0,canvas.width,canvas.height);im.close()
+ const im=await createImageBitmap(photo),canvas=document.createElement('canvas'),ratio=Math.min(1,1600/Math.max(im.width,im.height))
+ canvas.width=Math.max(1,Math.round(im.width*ratio));canvas.height=Math.max(1,Math.round(im.height*ratio));canvas.getContext('2d').drawImage(im,0,0,canvas.width,canvas.height);im.close()
+ if(!f.isConnected)return
+ g.ratio=canvas.width/canvas.height;help.textContent='Cover ready. Original proportions shows the whole photo.'
  g.img=canvas.toDataURL('image/webp',.88);g.color=null;g.x=g.y=50;refresh()
  }catch{alert('Could not open that photo. Try a JPG or PNG.')}
- finally{submit.disabled=false;$('#remove').disabled=false;file.disabled=false}
+ finally{submit.disabled=false;remove.disabled=false;file.disabled=false;file.value=''}
  }
  if(old)btn(f.lastElementChild,'Delete goal','Delete goal',()=>{if(confirm('Delete this goal and its note?')){goals.splice(goals.indexOf(old),1);dialog.close();reset();save()}})
  f.onsubmit=e=>{e.preventDefault();if(!f.goal.value.trim()){f.goal.focus();return}
- g.title=f.goal.value.trim();g.note=$('textarea').value;g.cat=f.category.value;if(g.color)g.color=tint.value
- g.rev=uuid();if(old)Object.assign(old,g);else goals.unshift(g)
+ if(file.disabled)return
+ const cat=f.category.value||f.customCat.value.trim()
+ if(!cat||['all goals','favourites'].includes(cat.toLowerCase())){
+  f.customCat.setCustomValidity('Choose a different category name.');f.customCat.reportValidity();return
+ }
+ g.year=f.year.value;g.fit=f.elements.framing.value
+ g.title=f.goal.value.trim();g.note=$('textarea').value;g.cat=options.find(c=>c.toLowerCase()===cat.toLowerCase())||cat;if(g.color)g.color=tint.value
+ g.rev=uuid();goals=rest;goals.splice(Number(f.place.value),0,g)
  dialog.close();reset();save();if(!old)scrollTo(0,0)}
  refresh();if(!dialog.open)show();dialog.scrollTop=0;f.goal.focus()
 }

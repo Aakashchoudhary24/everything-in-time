@@ -145,3 +145,55 @@ footer{padding:18px 0}
  #add span{font-size:21px}
  h1{font-size:6.6vw}
 }
+
+/* Photo layout. A common height per row keeps every cover proportional. */
+.viewBar{display:flex;align-items:center;gap:12px;margin-left:auto;flex:none}
+#years{margin:0;font-size:14px;padding:8px 10px;width:auto;border-radius:18px;background-color:transparent}
+main.photos{display:flex;flex-wrap:wrap;align-items:flex-start;gap:4px}
+.photos article{border-radius:5px;aspect-ratio:var(--ratio);min-width:0;flex:var(--ratio) 1 calc(var(--ratio)*clamp(230px,21vw,340px));max-width:min(100%,calc(var(--ratio)*530px));container-type:inline-size}
+.photos .col{width:calc(50% - 2px);gap:4px}
+.photos .col article:nth-child(n){width:100%;max-width:none;height:auto;border-radius:5px}
+.photos .cover,.fit .cover,.detail,.list .cover{object-fit:contain}
+.photos .open:hover .cover,.fit .open:hover .cover{transform:none}
+.photos .open,.grid .fit .open{background-color:transparent}
+.grid .fit{background:#493f35}
+.photos .paper:not(.blank) .cover{position:static;height:0;flex:1;min-height:0;padding:6px}
+.photos .title{font-size:clamp(21px,8cqw,40px)!important;text-wrap:balance}
+.photos .open{padding:clamp(12px,6cqw,28px);gap:6px}
+.photos .paper .open{padding:clamp(10px,4cqw,20px)}
+.photos .empty{width:100%;padding:60px 0}
+article small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pad small{overflow-wrap:anywhere}
+#views button{flex-shrink:0}
+#filters{min-width:0}
+[hidden]{display:none!important}
+.fields label,.upload label{min-width:0;flex:1}
+.fields label:first-child{flex:1.6}
+.upload label{margin-bottom:0}
+#paste{border-radius:22px;padding:11px 14px;background:#f2ddcd;color:#853619;align-self:flex-end;font-size:14px}
+#pasteHelp{font-size:14px;margin:9px 0 17px;line-height:1.4}
+form .row:last-child{position:sticky;bottom:0;padding:10px 0;background:var(--paper) url(noise.png)}
+#preview{background:#ece4d7}
+@container (max-width:230px){
+ .photos .title{font-size:clamp(16px,11cqw,23px)!important;-webkit-line-clamp:2}
+ .photos .open{padding:9px;gap:4px}
+ .photos small{font-size:10px;letter-spacing:.08em}
+ .photos .heart{top:0;right:0}
+}
+@media(max-width:740px){
+ nav{flex-wrap:wrap;gap:6px}
+ #filters{width:100%}
+ .viewBar{width:100%;justify-content:space-between}
+ #years{font-size:14px;padding:6px 9px}
+ 
+ .photos .col article.paper{min-height:175px}
+ .photos .col article:not(.paper) .title{-webkit-line-clamp:2}
+ .fields label:first-child{flex:1.25}
+}
+@media(min-width:741px){
+ #filters{flex-wrap:wrap}
+ #filters button{padding:9px 13px}
+}
+#filters button{max-width:100%;overflow-wrap:anywhere;white-space:normal;flex-shrink:0}
+.photos article{min-height:94px}
+.photos .col article:not(.paper){min-height:88px}
