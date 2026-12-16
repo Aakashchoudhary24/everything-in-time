@@ -106,3 +106,42 @@ small{font-size:10px}.heart{top:2px;right:2px}.heart svg{width:19px}
 .grid .paper:not(.blank) .open:hover .cover{transform:scale(1.04)}
 @media(max-width:740px){.grid .paper:not(.blank) .cover{padding:10px 10px 0}.tools{flex-shrink:0}}
 @media(max-width:355px){h1{font-size:6.55vw}.tools .primary{padding:0 8px}.tools button{width:28px}} .blank .open:after{content:"✳︎";font-variant-emoji:text}
+
+/* Compact bento layout */
+header{padding:24px 0 19px}
+nav{padding:14px 0}
+h1 span{white-space:nowrap}
+main.grid{gap:4px}
+.grid article,.grid .col article:nth-child(n){border-radius:5px}
+.grid .col{gap:4px;width:calc(50% - 2px)}
+#back{color:inherit;text-underline-offset:4px;padding:14px 0 14px 14px}
+footer{padding:18px 0}
+#sync{position:relative}
+#sync[data-mark]:after{content:'';position:absolute;right:3px;top:6px;width:8px;height:8px;border-radius:50%;background:var(--rust)}
+#sync[data-mark=ok]:after{background:#46704e}
+#syncPanel .row{margin:15px 0;justify-content:start}
+#syncPanel button:not(.primary){text-decoration:underline;text-underline-offset:4px;padding:7px 0}
+#syncPanel p{font-size:15px}
+#syncPanel output{display:block;color:#853619;overflow-wrap:anywhere}
+@media(min-width:901px){
+ main.grid{grid-template-columns:repeat(28,minmax(0,1fr));grid-auto-rows:clamp(180px,17vw,270px)}
+ .grid article:nth-child(9n+1),.grid article:nth-child(9n+2){grid-area:span 2/span 8}
+ .grid article:nth-child(9n+3),.grid article:nth-child(9n+4),.grid article:nth-child(9n+6){grid-column:span 6}
+ .grid article:nth-child(9n+5){grid-column:span 12}
+ .grid article:nth-child(9n+7){grid-column:span 7}
+ .grid article:nth-child(9n+8){grid-column:span 15}
+ .grid article:nth-child(9n){grid-column:1/-1}
+ .grid article:nth-child(9n+4) .title,.grid article:nth-child(9n+6) .title{font-size:clamp(23px,2.1vw,35px)}
+ .open{padding:clamp(16px,1.6vw,27px)}
+ .grid .paper:not(.blank) .cover{padding:0 14px}
+}
+@media(max-width:740px){
+ header{padding:16px 0 13px}nav{padding:9px 0}h1{font-size:5.8vw}
+ .tools .primary{padding:0 9px}
+ .grid .col article:nth-child(n){border-radius:5px}
+}
+@media(max-width:420px){
+ #add{width:34px;font-size:0;gap:0;padding:0}
+ #add span{font-size:21px}
+ h1{font-size:6.6vw}
+}

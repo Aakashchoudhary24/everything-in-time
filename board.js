@@ -27,15 +27,16 @@ const mobile=matchMedia('(max-width:740px)'), motion=matchMedia('(prefers-reduce
 const btn=(el,name,html,fn,active)=>{let b=document.createElement('button');b.type='button';b.ariaLabel=name;b.innerHTML=html;b.onclick=fn;if(active!==undefined){b.classList.toggle('active',active);b.setAttribute('aria-pressed',active)}el.append(b);return b}
 function flash(s){clearTimeout(timer);$('#message').textContent=s;timer=setTimeout(()=>$('#message').textContent='',4000)}
 function save(){
+ boardChanged()
  render()
- try{let t=db.transaction('board','readwrite');t.objectStore('board').put(goals,'goals');t.onabort=()=>flash('Could not save. Check browser storage.')}
+ try{let t=db.transaction('board','readwrite');persistBoard(t.objectStore('board'));t.onabort=()=>flash('Could not save. Check browser storage.')}
  catch{flash('Storage unavailable. Changes are temporary.')}
 }
 function init(){
  try{
  let req=indexedDB.open('everythingintime',1)
  req.onupgradeneeded=()=>req.result.createObjectStore('board')
- req.onsuccess=()=>{db=req.result;let read=db.transaction('board').objectStore('board').get('goals');read.onsuccess=()=>{goals=read.result??goals;render()};read.onerror=()=>render()}
+ req.onsuccess=()=>{db=req.result;let read=db.transaction('board').objectStore('board').get('goals');read.onsuccess=()=>{startBoard(read.result)};read.onerror=()=>render()}
  req.onerror=()=>{render();flash('Browser storage is unavailable.')}
  }catch{render()}
 }
@@ -61,7 +62,7 @@ function render(){
  const b=btn(a,g.title,'<small></small><span class="title"></span>',()=>detail(g,a));b.className='open'
  b.querySelector('small').textContent=g.cat;b.querySelector('.title').textContent=g.title
  if(g.img){let img=new Image;img.className='cover';img.src=g.img;img.alt='';img.style.objectPosition=g.x+'% '+g.y+'%';b.prepend(img)}
- btn(a,'Favourite '+g.title,icon('heart'),()=>{g.liked=!g.liked;save()},!!g.liked).classList.add('heart')
+ btn(a,'Favourite '+g.title,icon('heart'),()=>{g.liked=!g.liked;g.rev=uuid();save()},!!g.liked).classList.add('heart')
  if(motion.matches&&a.getBoundingClientRect().top>innerHeight){a.classList.add('wait');observer.observe(a)}
  })
 }
@@ -78,7 +79,7 @@ function detail(g,a){
  panel.querySelector('small').textContent=g.cat;panel.querySelector('h2').textContent=g.title;panel.querySelector('p').textContent=g.note
  const row=panel.querySelector('.row')
  btn(row,'Edit goal','Edit goal',()=>edit(g)).className='primary'
- btn(row,'Favourite',icon('heart')+'<span></span>',()=>{g.liked=!g.liked;save();detail(g)}).querySelector('span').textContent=g.liked?'Unfavourite':'Favourite'
+ btn(row,'Favourite',icon('heart')+'<span></span>',()=>{g.liked=!g.liked;g.rev=uuid();save();detail(g)}).querySelector('span').textContent=g.liked?'Unfavourite':'Favourite'
  if(!dialog.open)show(a)
 }
 function reset(){filter='All goals';query.value='';$('#find').hidden=true}
@@ -118,14 +119,18 @@ function edit(old){
  if(old)btn(f.lastElementChild,'Delete goal','Delete goal',()=>{if(confirm('Delete this goal and its note?')){goals.splice(goals.indexOf(old),1);dialog.close();reset();save()}})
  f.onsubmit=e=>{e.preventDefault();if(!f.goal.value.trim()){f.goal.focus();return}
  g.title=f.goal.value.trim();g.note=$('textarea').value;g.cat=f.category.value;if(g.color)g.color=tint.value
- if(old)Object.assign(old,g);else goals.unshift(g)
+ g.rev=uuid();if(old)Object.assign(old,g);else goals.unshift(g)
  dialog.close();reset();save();if(!old)scrollTo(0,0)}
  refresh();if(!dialog.open)show();dialog.scrollTop=0;f.goal.focus()
 }
-dialog.onclose=()=>{panel.replaceChildren();panel.style.background=''}
+dialog.onclose=()=>{if(account)setTimeout(syncBoard,100);panel.replaceChildren();panel.style.background=''}
 dialog.onclick=e=>{if(e.target===dialog)dialog.close()}
 $('.close').onclick=()=>dialog.close()
 $('#add').onclick=()=>edit()
 $('#search').onclick=$('#find button').onclick=()=>{const box=$('#find');box.hidden=!box.hidden;if(!box.hidden)query.focus();else{query.value='';render()}}
 query.oninput=render;query.onkeydown=e=>{if(e.key==='Escape')$('#find button').click()}
+$('#back').onclick=e=>{
+ e.preventDefault()
+ window.scrollTo({top:0,left:0,behavior:motion.matches?'smooth':'instant'})
+}
 mobile.onchange=render;init()
