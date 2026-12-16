@@ -1,6 +1,6 @@
 // Only the public project URL and publishable key belong here.
-const projectURL = ''
-const publishableKey = ''
+const projectURL = 'https://nyechcjlyclypmtlblya.supabase.co'
+const publishableKey = 'sb_publishable_K5RfCV0AXkPelZ-lwtG2Fw_0JfA6MdH'
 const configured = !!(projectURL && publishableKey)
 const uuid = () => crypto.randomUUID()
 let account, client, original, guest, dirty=false, running=false, version=null, change=0
@@ -165,12 +165,13 @@ async function startBoard(value){
  render();button.disabled=false;ready=true
  button.onclick=syncPanel
  if(!configured)return
+ button.disabled=true
  try{
   const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm')
   client=createClient(projectURL,publishableKey)
   const {data}=await client.auth.getSession()
   if(data.session&&!dialog.open)await activate(data.session.user)
- }catch(e){statusText('Cloud unavailable. Using this device only.','pending')}
+ }catch(e){statusText('Cloud unavailable. Using this device only.','pending')}finally{button.disabled=false}
 }
 function syncPanel(){
  panel.innerHTML='<section id="syncPanel" class="pad"><h2>Sync and backup</h2><output aria-live="polite"></output><p></p><div id="actions" class="row"></div><div class="row" id="backup"></div></section>'
@@ -202,7 +203,7 @@ function syncPanel(){
     const details={email:form.email.value.trim(),password:form.password.value}
     const {data,error}=create?await client.auth.signUp(details):await client.auth.signInWithPassword(details)
     if(error)throw error
-    if(!data.session){out.textContent='Confirm your email, then sign in here.';return}
+    if(!data.session){out.textContent='Open the confirmation link in your email, then return to this page to sign in.';return}
     await activate(data.session.user)
    }catch(e){out.textContent=e.message}finally{form.inert=false}
   }
