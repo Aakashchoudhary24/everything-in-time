@@ -5,17 +5,46 @@ const configured = !!(projectURL && publishableKey)
 const uuid = () => crypto.randomUUID()
 let account, client, original, guest, dirty=false, running=false, version=null, change=0
 let savedVersions={}, syncText='Saved on this device', ready=false
-const cloudIcon='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19H6A5 5 0 0 1 5 9.1a7 7 0 0 1 13.4-.7A5.4 5.4 0 0 1 18 19H7Z"/></svg>'
-const button=document.getElementById('sync')
-button.innerHTML=cloudIcon
-button.disabled=true
+const colors={Peach:['#f5c6a7','#642e1e'],Sage:['#cdd5b9','#293f2b'],Butter:['#f4e4b3','#65481b'],Sky:['#c0d4df','#233f50'],Rose:['#efd1d1','#672e3f']}
+const cats=['Travel','Music','Fitness','Wishlist','Home','Personal']
+let goals=[
+['Switzerland','Travel','alps','Take the train into the Swiss Alps. Stay in a little wooden chalet, wake up early and walk through the valley before breakfast.'],
+['Learn to play the guitar','Music','guitar','Buy a natural wood acoustic and learn to play Here Without You from start to finish.'],
+['Run a marathon','Fitness','shoe','42.195 km. I want to remember that first slow kilometre on the treadmill when I cross the finish line.','Peach'],
+['Own a record player','Music','record','A turntable by the window and a small collection of albums I love enough to play all the way through.'],
+['Buy a superbike','Wishlist','bike','A black superbike and a long stretch of coastal road.'],
+['A home of my own','Home','home','Somewhere with a garden, a kitchen full of morning light and enough room for everyone to come over.','Sage'],
+['Spring in Kyoto','Travel','kyoto','Walk through the old streets at dusk when the lanterns come on.'],
+['Sail the Amalfi Coast','Travel','sail','Spend a day on the water, stopping at little towns along the coast.'],
+['Write a book','Personal','','Put the stories I keep coming back to down on paper.','Butter']
+].map(([title,cat,img,note,color])=>({title,cat,img:img?img+'.webp':'',note,color,x:50,y:50}))
+
+let db
+const skyRoot=document.querySelector('sky-nav').shadowRoot
+const button=skyRoot.querySelector('#cloud'), menu=skyRoot.querySelector('dialog')
+const boardPage=document.body.hasAttribute('data-board')
+const starters=structuredClone(goals)
+let taskState='',goalState='',cloudPromise
+async function connectSky(){
+ if(!cloudPromise)cloudPromise=import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm').then(async({createClient})=>{
+  client=createClient(projectURL,publishableKey)
+ }).catch(error=>{cloudPromise=null;throw error})
+ await cloudPromise
+ const {data,error}=await client.auth.getSession()
+ if(error)throw error
+ return data.session
+}
+function paintState(){
+ const text=[taskState,goalState].filter(Boolean).join(' · ')||'Saved on this device'
+ button.title=text+' · Sync and account'
+ if(taskState||goalState)button.dataset.mark=[taskState,goalState].filter(Boolean).every(x=>x.endsWith('synced'))?'ok':'pending'
+ menu.querySelector('output').textContent=text
+}
+window.taskStatus=msg=>{taskState=msg;paintState()}
 function statusText(text,mark){
  syncText=text
- button.title=text+' · Sync and backup'
- if(mark)button.dataset.mark=mark
- else delete button.dataset.mark
- const out=document.querySelector('#syncPanel output')
- if(out)out.textContent=text
+ goalState=mark==='ok'?'Goals synced':'Goals: '+text
+ paintState()
 }
 function stamp(g){
  if(!g.id)g.id=uuid()
@@ -99,7 +128,7 @@ function merge(local,remote,base){
 const revisions=list=>Object.fromEntries(list.map(g=>[g.id,g.rev]))
 async function syncBoard(){
  if(!account||running||!ready)return
- if(dialog.open&&!$('#syncPanel')&&!dirty)return
+ if(boardPage&&dialog.open&&!dirty)return
  running=true
  const owner=account.id
  const table=()=>client.from('eit_boards')
@@ -110,11 +139,12 @@ async function syncBoard(){
   if(head&&head.revision!==version){
    const {data,error}=await table().select('cards,revision').eq('owner_id',owner).single()
    if(error)throw error
-   if(dialog.open&&!$('#syncPanel')){statusText('Close the card to finish syncing','pending');return}
+   if(boardPage&&dialog.open){statusText('Close the card to finish syncing','pending');return}
    const remote=checked(data.cards)
    goals=dirty?merge(goals,remote,savedVersions):remote
    version=data.revision;savedVersions=revisions(remote)
-   render();await cache()
+   if(boardPage)render()
+   await cache()
   }
   if(dirty||!head){
    const snapshot=structuredClone(goals),rev=uuid(),seq=change
@@ -152,7 +182,7 @@ async function activate(user){
   if(dialog.open)dialog.close()
   ready=true
   await cache()
-  syncBoard()
+  await syncBoard()
  }finally{ready=true;button.disabled=false;main.inert=false;$('#add').disabled=false}
 }
 async function startBoard(value){
@@ -163,37 +193,83 @@ async function startBoard(value){
   if(o&&['title','cat','note','img','color','x','y','liked','year','fit'].every(k=>g[k]===o[k]))g.rev=o.rev
  }
  render();button.disabled=false;ready=true
- button.onclick=syncPanel
+ 
  if(!configured)return
  button.disabled=true
  try{
-  const {createClient}=await import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm')
-  client=createClient(projectURL,publishableKey)
-  const {data}=await client.auth.getSession()
-  if(data.session&&!dialog.open)await activate(data.session.user)
+  const session=await connectSky()
+  if(session&&!dialog.open)await activate(session.user)
  }catch(e){statusText('Cloud unavailable. Using this device only.','pending')}finally{button.disabled=false}
  if(location.hash==='#account'&&!dialog.open){history.replaceState(null,'',location.pathname);syncPanel()}
 }
-function syncPanel(){
- panel.innerHTML='<section id="syncPanel" class="pad"><h2>Sync and backup</h2><output aria-live="polite"></output><p></p><div id="actions" class="row"></div><div class="row" id="backup"></div></section>'
- const message=$('#syncPanel p'),actions=$('#actions'),out=$('#syncPanel output')
- out.textContent=syncText
- if(account){
-  message.textContent=account.email+' · Changes sync automatically. Your original device board stays separate.'
-  btn(actions,'Sync now','Sync now',syncBoard).className='primary'
-  btn(actions,'Import local goals','Import local goals',()=>{
+
+// Outside the board, refresh the signed-in cache only on explicit sync.
+async function refreshGoals(user){
+ if(boardPage){
+  if(!account)await activate(user)
+  else await syncBoard()
+  return
+ }
+ const local=await new Promise((resolve,reject)=>{
+  const req=indexedDB.open('everythingintime',1)
+  req.onupgradeneeded=()=>req.result.createObjectStore('board')
+  req.onerror=()=>reject(req.error)
+  req.onsuccess=()=>{
+   db=req.result
+   const read=db.transaction('board').objectStore('board').get('account:'+user.id)
+   read.onsuccess=()=>resolve(read.result)
+   read.onerror=()=>reject(read.error)
+  }
+ })
+ try{
+  original=starters.map((g,i)=>({...g,id:'starter-'+i,rev:'initial'}))
+  if(!local){
+   const {data,error}=await client.from('eit_boards').select('cards,revision').eq('owner_id',user.id).maybeSingle()
+   if(error)throw error
+   if(!data){goalState='No cloud board yet';paintState();return}
+   goals=checked(data.cards);version=data.revision;savedVersions=revisions(goals);dirty=false
+   account=user;await cache();statusText('Synced','ok')
+  }else{
+   ;({goals,version,savedVersions,dirty}=local)
+   account=user;ready=true;await syncBoard()
+  }
+ }finally{ready=false;account=null;db.close()}
+}
+function action(parent,name,fn){
+ const b=document.createElement('button')
+ b.textContent=name;b.onclick=fn;parent.append(b);return b
+}
+async function syncPanel(){
+ const out=menu.querySelector('output'),message=menu.querySelector('p'),actions=menu.querySelector('#actions'),box=menu.querySelector('#backup')
+ actions.replaceChildren();box.replaceChildren();message.textContent=''
+ if(!menu.open)menu.showModal()
+ out.textContent='Connecting…'
+ let session
+ try{session=await connectSky();paintState()}catch{out.textContent='Cloud unavailable. Reconnect and try again.'}
+ if(session){
+  if(!goalState&&!taskState)out.textContent='Signed in'
+  message.textContent=session.user.email+' · Tasks and goals sync with this account.'
+  action(actions,'Sync now',async()=>{
+   actions.inert=true;out.textContent='Syncing…'
+   try{
+    await Promise.all([window.syncTasks(),refreshGoals(session.user)])
+    paintState()
+   }catch{out.textContent='Could not finish syncing. Please retry.'}
+   finally{actions.inert=false}
+  }).className='primary'
+  if(boardPage&&account)action(actions,'Import local goals',()=>{
    const list=addMissing(guest,goals)
    if(list.length===goals.length){out.textContent='No new device goals.';return}
    if(confirm('Add '+(list.length-goals.length)+' local cards to your cloud board?')){goals=list;save()}
   })
-  btn(actions,'Sign out','Sign out',async()=>{
+  action(actions,'Sign out',async()=>{
    if(running||dirty){out.textContent='Finish syncing before signing out.';return}
    const {error}=await client.auth.signOut({scope:'local'})
    if(error){out.textContent=error.message;return}
    location.reload()
   })
  }else if(client){
-  message.textContent='Sign in on both devices. Your first sign-in copies this board to a new cloud account. Existing cloud boards open separately.'
+  message.textContent='Use the same account on each device to sync tasks and goals. Guest tasks stay separate until you import them.'
   actions.innerHTML='<form style="padding:0;width:100%"><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Password<input name="password" type="password" autocomplete="current-password" minlength="8" required></label><div class="row"><button class="primary">Sign in</button><button value="create">Create account</button></div></form>'
   const form=actions.querySelector('form')
   form.onsubmit=async e=>{
@@ -205,26 +281,31 @@ function syncPanel(){
     const {data,error}=create?await client.auth.signUp(details):await client.auth.signInWithPassword(details)
     if(error)throw error
     if(!data.session){out.textContent='Open the confirmation link in your email, then return to this page to sign in.';return}
-    await activate(data.session.user)
+    location.reload()
    }catch(e){out.textContent=e.message}finally{form.inert=false}
   }
  }else message.textContent=configured?'Reload to reconnect to the cloud.':'Cloud sync needs Supabase setup. To move goals now, download a backup and import it on your other device. Photos are included.'
- const box=$('#backup')
- btn(box,'Download backup','Download backup',()=>download(goals))
+ if(!boardPage)return
+ action(box,'Download goal backup',()=>download(goals))
  const file=document.createElement('input');file.type='file';file.accept='.json';file.hidden=true
- btn(box,'Import backup','Import backup',()=>file.click())
+ action(box,'Import goal backup',()=>file.click())
  file.onchange=async()=>{
   try{
    const list=checked(JSON.parse(await file.files[0].text()).cards)
    if(confirm('Replace the current board with '+list.length+' cards? Download a backup first if needed.')){
-    goals=list.map(g=>({...g,rev:uuid()}));reset();save();dialog.close()
+    goals=list.map(g=>({...g,rev:uuid()}));reset();save();menu.close()
    }
   }catch{out.textContent='Could not open that backup.'}
  }
- show()
+
 }
+button.onclick=syncPanel
+if(boardPage){
+button.disabled=true
 window.addEventListener('online',syncBoard)
 window.addEventListener('focus',syncBoard)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncBoard()})
 setInterval(()=>{if(!document.hidden)syncBoard()},30000)
 
+}
+window.skyClient=()=>client

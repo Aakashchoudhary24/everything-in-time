@@ -1,5 +1,3 @@
-const projectURL = 'https://nyechcjlyclypmtlblya.supabase.co'
-const publishableKey = 'sb_publishable_K5RfCV0AXkPelZ-lwtG2Fw_0JfA6MdH'
 const $=s=>document.querySelector(s)
 const today=()=>key(new Date())
 const key=d=>[d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')
@@ -33,7 +31,7 @@ function save(...changes){
  for(const item of changes)records[item.id]={item,pending:true}
  persist();render();sync()
 }
-function status(msg){if($('#status'))$('#status').textContent=msg}
+function status(msg){window.taskStatus(msg)}
 async function sync(){
  if(!user||!client||busy||owner()!==user)return
  busy=true
@@ -53,8 +51,8 @@ async function sync(){
    }
    persist();render()
   }while(Object.values(records).some(r=>r.pending))
-  status('Synced · Account ↗')
- }catch{status('Offline · Saved on this device')}
+  status('Tasks synced')
+ }catch{status('Tasks saved locally · Sync paused')}
  finally{busy=false}
 }
 function selectDay(value){
@@ -65,6 +63,7 @@ function render(){
  const day=$('#day')?selected:today(),list=tasks().filter(t=>t.date===day)
  const count=list.filter(t=>t.done).length,percent=list.length?100*count/list.length:0
  if(!$('#day')){
+  if(!$('#progress'))return
   $('#progress').textContent=list.length?count+' of '+list.length+' tasks done':'On my plate'
   $('#ring').style.setProperty('--done',percent+'%')
   return
@@ -193,13 +192,17 @@ window.addEventListener('storage',e=>{
  if(e.key===storage){records=read(storage);render()}
 })
 window.addEventListener('pageshow',()=>{if(owner()!==user)location.reload()})
-if(user){
+
+window.syncTasks=async()=>{
+ const session=await connectSky()
+ if(!session||session.user.id!==user){location.reload();return}
+ client=window.skyClient()
+ await sync()
+}
+if(user&&($('#day')||$('#progress'))){
  status('Connecting…')
- import('https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/+esm').then(({createClient})=>{
-  client=createClient(projectURL,publishableKey)
-  sync()
-  window.addEventListener('online',sync)
-  window.addEventListener('focus',sync)
-  setInterval(()=>{if(!document.hidden)sync()},30000)
- }).catch(()=>status('Offline · Saved on this device'))
+ window.syncTasks().catch(()=>status('Tasks saved locally · Sync paused'))
+ window.addEventListener('online',sync)
+ window.addEventListener('focus',sync)
+ setInterval(()=>{if(!document.hidden)sync()},30000)
 }

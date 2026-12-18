@@ -197,3 +197,6 @@ form .row:last-child{position:sticky;bottom:0;padding:10px 0;background:var(--pa
 #filters button{max-width:100%;overflow-wrap:anywhere;white-space:normal;flex-shrink:0}
 .photos article{min-height:94px}
 .photos .col article:not(.paper){min-height:88px}
+
+
+header#top{justify-content:flex-end;padding:4px 0 14px}

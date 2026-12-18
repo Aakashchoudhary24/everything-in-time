@@ -1,15 +1,15 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Everything, in time</title>
 <link rel="stylesheet" href="style.css">
-<body><sky-nav></sky-nav><script src="nav.js"></script>
-<header id="top"><h1><svg viewBox="0 0 50 50" aria-hidden="true" id="sun"></svg><span>Everything, <i>in</i> time</span></h1>
-<div class="tools"><button id="sync" aria-label="Sync and backup" title="Sync and backup"></button><button aria-label="Search goals" id="search"></button><button class="primary" id="add" aria-label="Add goal"><span>＋</span> Add goal</button></div></header>
+<body data-board><sky-nav></sky-nav><script src="nav.js"></script><script src="sync.js"></script><script type="module" src="plate.js"></script>
+<header id="top" aria-label="Goal controls">
+<div class="tools"><button aria-label="Search goals" id="search"></button><button class="primary" id="add" aria-label="Add goal"><span>＋</span> Add goal</button></div></header>
 <nav><div id="filters"></div><div class="viewBar"><select id="years" aria-label="Filter by year"></select><div class="tools" id="views"></div></div></nav>
 <div id="find" hidden><input type="search" placeholder="Search titles and notes" aria-label="Search titles and notes"><button aria-label="Close search"></button></div>
 <main></main>
 <footer><i>Everything, in time</i><a href="#top" id="back">Back to top</a></footer>
 <dialog aria-label="Goal"><button class="close" aria-label="Close"></button><div id="content"></div></dialog>
 <div role="status" id="message"></div>
-<script src="sync.js"></script>
+
 <script src="board.js"></script></html>
 

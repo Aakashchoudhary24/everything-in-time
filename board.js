@@ -7,23 +7,9 @@ close:'M5 5l14 14M5 19L19 5',
 grid:'M2 2h8v8H2zM14 2h8v8h-8zM2 14h8v8H2zM14 14h8v8h-8z',
 list:'M3 5h1m4 0h13M3 12h1m4 0h13M3 19h1m4 0h13'}
 const icon=n=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[n]+'"/></svg>'
-$('#sun').innerHTML=Array.from({length:18},(_,i)=>'<path transform="rotate('+i*20+' 25 25)" d="M25 17L25 '+(i%2?4:2)+'"/>').join('')
 $('#search').innerHTML=icon('search')
 $('.close').innerHTML=$('#find button').innerHTML=icon('close')
-const colors={Peach:['#f5c6a7','#642e1e'],Sage:['#cdd5b9','#293f2b'],Butter:['#f4e4b3','#65481b'],Sky:['#c0d4df','#233f50'],Rose:['#efd1d1','#672e3f']}
-const cats=['Travel','Music','Fitness','Wishlist','Home','Personal']
-let goals=[
-['Switzerland','Travel','alps','Take the train into the Swiss Alps. Stay in a little wooden chalet, wake up early and walk through the valley before breakfast.'],
-['Learn to play the guitar','Music','guitar','Buy a natural wood acoustic and learn to play Here Without You from start to finish.'],
-['Run a marathon','Fitness','shoe','42.195 km. I want to remember that first slow kilometre on the treadmill when I cross the finish line.','Peach'],
-['Own a record player','Music','record','A turntable by the window and a small collection of albums I love enough to play all the way through.'],
-['Buy a superbike','Wishlist','bike','A black superbike and a long stretch of coastal road.'],
-['A home of my own','Home','home','Somewhere with a garden, a kitchen full of morning light and enough room for everyone to come over.','Sage'],
-['Spring in Kyoto','Travel','kyoto','Walk through the old streets at dusk when the lanterns come on.'],
-['Sail the Amalfi Coast','Travel','sail','Spend a day on the water, stopping at little towns along the coast.'],
-['Write a book','Personal','','Put the stories I keep coming back to down on paper.','Butter']
-].map(([title,cat,img,note,color])=>({title,cat,img:img?img+'.webp':'',note,color,x:50,y:50}))
-let filter='All goals',view='photos',db, timer
+let filter='All goals',view='photos',timer
 const mobile=matchMedia('(max-width:740px)'), motion=matchMedia('(prefers-reduced-motion:no-preference)')
 const btn=(el,name,html,fn,active)=>{let b=document.createElement('button');b.type='button';b.ariaLabel=name;b.innerHTML=html;b.onclick=fn;if(active!==undefined){b.classList.toggle('active',active);b.setAttribute('aria-pressed',active)}el.append(b);return b}
 function flash(s){clearTimeout(timer);$('#message').textContent=s;timer=setTimeout(()=>$('#message').textContent='',4000)}
@@ -37,9 +23,9 @@ function init(){
  try{
  let req=indexedDB.open('everythingintime',1)
  req.onupgradeneeded=()=>req.result.createObjectStore('board')
- req.onsuccess=()=>{db=req.result;let read=db.transaction('board').objectStore('board').get('goals');read.onsuccess=()=>{startBoard(read.result)};read.onerror=()=>render()}
- req.onerror=()=>{render();flash('Browser storage is unavailable.')}
- }catch{render()}
+ req.onsuccess=()=>{db=req.result;let read=db.transaction('board').objectStore('board').get('goals');read.onsuccess=()=>{startBoard(read.result)};read.onerror=()=>startBoard()}
+ req.onerror=()=>{button.disabled=false;render();flash('Browser storage is unavailable.')}
+ }catch{button.disabled=false;render()}
 }
 const observer=new IntersectionObserver(entries=>entries.forEach(e=>{if(e.isIntersecting){e.target.classList.remove('wait');observer.unobserve(e.target)}}),{rootMargin:'0px 0px 35px'})
 const years=$('#years')
