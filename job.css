@@ -14,7 +14,7 @@ main button,main .actions a,main .quick a{font:14px Arial,sans-serif;padding:10p
 main button:hover{color:var(--accent)}
 main button.primary:hover{color:black;background:#e1ff9a}
 main a:not(#sections a){color:var(--accent)}
-main a:hover{text-decoration:underline}
+#view a:hover{text-decoration:underline}
 .filters{display:grid;grid-template-columns:minmax(240px,2fr) repeat(3,minmax(0,1fr));margin:20px 0 12px}
 .filters input,.filters select,#companySearch{margin:0;background:#252525;border:1px solid #414141}
 #companySearch{max-width:380px}
