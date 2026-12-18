@@ -1,13 +1,14 @@
 <!doctype html>
-<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Everything, in time</title>
-<link rel="stylesheet" href="style.css">
-<header id="top"><h1><svg viewBox="0 0 50 50" aria-hidden="true" id="sun"></svg><span>Everything, <i>in</i> time</span></h1>
-<div class="tools"><button id="sync" aria-label="Sync and backup" title="Sync and backup"></button><button aria-label="Search goals" id="search"></button><button class="primary" id="add" aria-label="Add goal"><span>＋</span> Add goal</button></div></header>
-<nav><div id="filters"></div><div class="viewBar"><select id="years" aria-label="Filter by year"></select><div class="tools" id="views"></div></div></nav>
-<div id="find" hidden><input type="search" placeholder="Search titles and notes" aria-label="Search titles and notes"><button aria-label="Close search"></button></div>
-<main></main>
-<footer><i>Everything, in time</i><a href="#top" id="back">Back to top</a></footer>
-<dialog aria-label="Goal"><button class="close" aria-label="Close"></button><div id="content"></div></dialog>
-<div role="status" id="message"></div>
-<script src="sync.js"></script>
-<script src="board.js"></script></html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>sky</title><link rel="stylesheet" href="sky.css">
+<body class="home">
+<canvas aria-hidden="true"></canvas>
+<sky-nav></sky-nav><script src="nav.js"></script>
+<main><div id="date"></div><div class="clock"><span id="time"></span><span id="seconds"></span></div></main>
+<footer><a href="on-my-plate.html"><span id="ring"></span><span id="progress">On my plate</span> ↗</a>
+<button id="wall" aria-label="Change background" title="Change background"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="3" width="20" height="18" rx="4"/><circle cx="8" cy="9" r="1.6"/><path d="m3 18 5-5 3 3 5-6 6 7"/></svg></button></footer>
+<dialog><form method="dialog"><button class="close" aria-label="Close">×</button><h2>ASCII background</h2>
+<label>Choose an image<input type="file" accept="image/*"></label>
+<label>Character size<input type="range" min="6" max="20" id="size"></label>
+<p>Saved in this browser.</p><button id="reset" type="button">Restore original</button> <button class="primary">Done</button></form></dialog>
+<script src="home.js"></script><script type="module" src="plate.js"></script></body></html>

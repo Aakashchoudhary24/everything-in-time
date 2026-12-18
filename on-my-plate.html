@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>On my plate · sky</title><link rel="stylesheet" href="sky.css"><link rel="stylesheet" href="plate.css">
+<body><sky-nav></sky-nav><script src="nav.js"></script>
+<main>
+<div class="line"><h1>ON MY PLATE</h1><button class="primary" id="new" aria-label="New task">+</button></div>
+<div class="line"><input id="day" type="date" aria-label="Select date"><button id="history">History ↗</button></div>
+<div id="days"></div>
+<div class="line filters"><div id="tabs"><button>All</button><button>Active</button><button>Done</button></div><span id="count"></span></div>
+<div id="meter"><div></div></div>
+<section id="cards"></section>
+<p><a href="everything-in-time.html#account" id="status">On this device · Sign in to sync ↗</a></p>
+</main>
+<dialog id="editor"><form>
+<button type="button" class="close" aria-label="Close">×</button><h2>New task</h2>
+<label>Task<input id="title" required maxlength="150" placeholder="What’s on your plate?" autofocus></label>
+<label>Date<input type="date" id="when" required></label>
+<div class="line"><label>Start (optional)<input type="time" id="start"></label><label>End (optional)<input type="time" id="end"></label></div>
+<label>Category<select id="category"></select></label>
+<input hidden id="custom" placeholder="New category name" maxlength="32" aria-label="New category name">
+<div id="subs"></div>
+<button id="plus" type="button">＋ Add subtask</button>
+<div class="line actions"><button type="button" id="delete">Delete</button><button class="primary">Save task</button></div>
+</form></dialog>
+<dialog id="past"><button class="close" aria-label="Close">×</button><h2>History</h2><div></div></dialog>
+<script type="module" src="plate.js"></script></body></html>

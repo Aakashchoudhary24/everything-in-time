@@ -172,6 +172,7 @@ async function startBoard(value){
   const {data}=await client.auth.getSession()
   if(data.session&&!dialog.open)await activate(data.session.user)
  }catch(e){statusText('Cloud unavailable. Using this device only.','pending')}finally{button.disabled=false}
+ if(location.hash==='#account'&&!dialog.open){history.replaceState(null,'',location.pathname);syncPanel()}
 }
 function syncPanel(){
  panel.innerHTML='<section id="syncPanel" class="pad"><h2>Sync and backup</h2><output aria-live="polite"></output><p></p><div id="actions" class="row"></div><div class="row" id="backup"></div></section>'
@@ -226,3 +227,4 @@ window.addEventListener('online',syncBoard)
 window.addEventListener('focus',syncBoard)
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)syncBoard()})
 setInterval(()=>{if(!document.hidden)syncBoard()},30000)
+

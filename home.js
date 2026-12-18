@@ -1,0 +1,54 @@
+if(/access_token=|[?&]code=|error_description=/.test(location.search+location.hash))location.replace('everything-in-time.html'+location.search+location.hash)
+const get=s=>document.querySelector(s)
+function tick(){
+ const now=new Date()
+ get('#date').textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})
+ get('#time').textContent=now.toTimeString().slice(0,5)
+ get('#seconds').textContent=now.toTimeString().slice(6,8)
+}
+tick();setInterval(tick,1000)
+const picture=new Image(),canvas=get('canvas'),slider=get('#size')
+slider.value=localStorage.skySize||9
+picture.onload=draw
+picture.src=localStorage.skyImage||'wind.webp'
+function draw(){
+ if(!picture.naturalWidth)return
+ const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio,2),size=+slider.value
+ const cols=Math.ceil(w/(size*.61)),rows=Math.ceil(h/size)
+ const sample=document.createElement('canvas')
+ sample.width=cols;sample.height=rows
+ const scale=Math.max(w/picture.width,h/picture.height)
+ const sw=w/scale,sh=h/scale
+ const ctx=sample.getContext('2d')
+ ctx.drawImage(picture,(picture.width-sw)*(localStorage.skyImage ? .5 : w<h ? .73 : .51),(picture.height-sh)/2,sw,sh,0,0,cols,rows)
+ const pixels=ctx.getImageData(0,0,cols,rows).data
+ canvas.width=w*d;canvas.height=h*d
+ const c=canvas.getContext('2d')
+ c.scale(d,d);c.font=size+'px monospace';c.textBaseline='top'
+ const chars=' .:;~-=+!x*#%M@'
+ for(let i=0;i<cols*rows;i++){
+  const r=pixels[i*4],g=pixels[i*4+1],b=pixels[i*4+2],v=.25*r+.65*g+.1*b
+  const x=i%cols*w/cols,y=Math.floor(i/cols)*h/rows
+  c.fillStyle='rgb('+r+','+g+','+b+')'
+  c.globalAlpha=.34;c.fillRect(x,y,w/cols+.3,h/rows+.3)
+  c.globalAlpha=.96
+  c.fillStyle='rgb('+(r*1.85+26)+','+(g*1.85+26)+','+(b*1.85+26)+')'
+  c.fillText(chars[Math.min(14,Math.floor(Math.sqrt(v/190)*14))],x,y)
+ }
+}
+let delay
+onresize=()=>{clearTimeout(delay);delay=setTimeout(draw,90)}
+get('#wall').onclick=()=>get('dialog').showModal()
+slider.oninput=()=>{localStorage.skySize=slider.value;draw()}
+get('#reset').onclick=()=>{localStorage.removeItem('skyImage');picture.src='wind.webp';slider.value=9;slider.oninput()}
+get('[type=file]').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return
+ try{
+  const img=await createImageBitmap(file),tmp=document.createElement('canvas'),ratio=Math.min(1,1600/Math.max(img.width,img.height))
+  tmp.width=img.width*ratio;tmp.height=img.height*ratio
+  tmp.getContext('2d').drawImage(img,0,0,tmp.width,tmp.height)
+  img.close();localStorage.skyImage=tmp.toDataURL('image/jpeg',.85);picture.src=localStorage.skyImage
+  get('dialog').close()
+ }catch{alert('Could not save this image. Try a smaller JPEG or PNG.')}
+ e.target.value=''
+}
