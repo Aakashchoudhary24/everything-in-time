@@ -1,0 +1,72 @@
+[hidden]{display:none!important}
+main{padding-bottom:70px}
+#sections,.row,.actions,.filters{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+#sections{border-bottom:1px solid #414141;gap:clamp(20px,4vw,60px);margin:4px 0 24px;flex-wrap:nowrap}
+#sections a{font-size:clamp(15px,2vw,30px);letter-spacing:-.04em;color:#aaa;padding:14px 0;border-bottom:3px solid transparent;white-space:nowrap}
+#sections a[aria-current],#sections a:hover{color:var(--accent);border-color:currentColor}
+.spread{justify-content:space-between}
+h2,h3,p{margin:0}
+h2{font-size:clamp(20px,2vw,28px);font-weight:500}
+h3{letter-spacing:-.03em;font-size:20px}
+p,small,summary,.muted{color:#bcbcb8;line-height:1.5}
+small{font-size:13px}
+main button,main .actions a,main .quick a{font:14px Arial,sans-serif;padding:10px 15px}
+main button:hover{color:var(--accent)}
+main button.primary:hover{color:black;background:#e1ff9a}
+main a:not(#sections a){color:var(--accent)}
+main a:hover{text-decoration:underline}
+.filters{display:grid;grid-template-columns:minmax(240px,2fr) repeat(3,minmax(0,1fr));margin:20px 0 12px}
+.filters input,.filters select,#companySearch{margin:0;background:#252525;border:1px solid #414141}
+#companySearch{max-width:380px}
+#info,.hint{font-size:13px;color:#bcbcb8;margin:12px 0}
+summary{cursor:pointer;font-size:14px}
+details{padding:14px 0;border-bottom:1px solid #414141}
+.quarters{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.quarters div{padding:16px;border-radius:16px;background:#292929;color:#ccc;font-size:14px;line-height:1.45}
+.quarters strong{display:block;color:#fff;margin-bottom:8px}
+#rows h2{margin:24px 0 12px}
+.list{display:grid;gap:10px}
+article{background:#252525;padding:20px;border-radius:20px;display:grid;align-items:start;grid-template-columns:1.2fr .85fr 1.75fr minmax(160px,.85fr);gap:22px;overflow-wrap:anywhere;line-height:1.4}
+article>div{min-width:0}
+article small,article strong{display:block}
+article strong{font-weight:500;color:#fff}
+article small{margin-top:6px}
+article p{font-size:15px}
+article .actions{gap:8px;align-items:stretch;flex-direction:column;text-align:center}
+article .actions a{background:var(--accent);border-radius:24px;color:#131313!important}
+.score,.tag,.mono{display:inline-block;background:#383838;color:var(--accent);border-radius:16px;padding:4px 10px;font-size:13px}
+.score{margin-bottom:8px}
+.due,.caution{color:#ffcc77}
+.empty{text-align:center;padding:50px 10px;color:#ccc}
+.entry{grid-template-columns:auto 1fr auto;align-items:center;margin-top:12px}
+.entry p{white-space:pre-line;margin-top:5px}
+.mono{font-size:22px;padding:0;width:48px;line-height:48px;text-align:center}
+.entry .quick{justify-content:flex-end}
+#companyCount{margin:22px 0 12px}
+textarea{display:block;width:100%;background:#191919;color:white;font:16px Arial;padding:12px;margin-top:6px;border-radius:12px;min-height:96px}
+#toast:not(:empty){position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:var(--accent);color:black;padding:12px 18px;border-radius:22px;width:max-content;max-width:90vw;z-index:3}
+@media(max-width:980px){
+ .filters{grid-template-columns:repeat(3,minmax(0,1fr))}
+ .filters input{grid-column:1/-1}
+ article{grid-template-columns:1.4fr 1fr;gap:16px}
+ article>div:nth-child(n+3){grid-column:1/-1}
+ article .actions{flex-direction:row;align-items:center;flex-wrap:wrap}
+ .entry{grid-template-columns:auto 1fr}
+ .entry .quick{justify-content:flex-start}
+ .quarters{grid-template-columns:1fr 1fr}
+}
+@media(max-width:600px){
+ #sections{justify-content:space-between;gap:5px;margin:0 0 16px}
+ #sections a{font-size:clamp(15px,4.5vw,21px);padding:12px 0}
+ .filters{gap:6px;margin-top:14px}
+ .filters select{font-size:13px;padding:11px 3px}
+ .row.spread>p{flex:1}
+ article{padding:16px;gap:13px;grid-template-columns:1.3fr 1fr}
+ article h3{font-size:18px}
+ article strong,article p{font-size:14px}
+ article .actions a,main button,main .quick a{font-size:13px;padding:10px 12px}
+ .quarters{grid-template-columns:1fr}
+ .entry{align-items:start}
+ .entry .quick{gap:6px}
+ #companySearch{max-width:none}
+}

@@ -248,7 +248,7 @@ async function syncPanel(){
  try{session=await connectSky();paintState()}catch{out.textContent='Cloud unavailable. Reconnect and try again.'}
  if(session){
   if(!goalState&&!taskState)out.textContent='Signed in'
-  message.textContent=session.user.email+' · Tasks and goals sync with this account.'
+  message.textContent=session.user.email+' · Tasks, jobs and goals sync with this account.'
   action(actions,'Sync now',async()=>{
    actions.inert=true;out.textContent='Syncing…'
    try{
@@ -269,7 +269,7 @@ async function syncPanel(){
    location.reload()
   })
  }else if(client){
-  message.textContent='Use the same account on each device to sync tasks and goals. Guest tasks stay separate until you import them.'
+  message.textContent='Use the same account on each device to sync tasks, jobs and goals. Guest records stay separate until you import them.'
   actions.innerHTML='<form style="padding:0;width:100%"><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Password<input name="password" type="password" autocomplete="current-password" minlength="8" required></label><div class="row"><button class="primary">Sign in</button><button value="create">Create account</button></div></form>'
   const form=actions.querySelector('form')
   form.onsubmit=async e=>{

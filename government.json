@@ -1,0 +1,365 @@
+{
+  "updated": "2026-12-18",
+  "plan": [
+    {
+      "group": "CSE & IT",
+      "org": "IBPS",
+      "role": "IT Officer · Scale I",
+      "stage": "Degree by cutoff",
+      "details": "Target the four-year CSE route. Check degree result date and professional knowledge syllabus.",
+      "source": "https://www.ibps.in/",
+      "window": "Check throughout 2027",
+      "status": "Watchlist"
+    },
+    {
+      "group": "CSE & IT",
+      "org": "ISRO",
+      "role": "Scientist / Engineer SC · Computer Science",
+      "stage": "Final year possible",
+      "details": "Watch for CS vacancies. Check marks, degree proof date and whether the route uses GATE or a written exam.",
+      "source": "https://www.isro.gov.in/CareerOpportunities.html",
+      "window": "Check throughout 2027",
+      "status": "Watchlist"
+    },
+    {
+      "group": "CSE & IT",
+      "org": "DRDO RAC",
+      "role": "Scientist B · Computer Science",
+      "stage": "Degree by cutoff",
+      "details": "Check for a first-class degree, accepted GATE CS years and discipline-specific vacancies.",
+      "source": "https://rac.gov.in/",
+      "window": "Check throughout 2027",
+      "status": "Watchlist"
+    },
+    {
+      "group": "CSE & IT",
+      "org": "NIC / NIELIT",
+      "role": "Scientist B / Scientific Officer",
+      "stage": "Degree by cutoff",
+      "details": "Check the precise branch list and experience criteria. Recruitment is vacancy-based.",
+      "source": "https://www.nielit.gov.in/recruitments",
+      "window": "Check throughout 2027",
+      "status": "Watchlist"
+    },
+    {
+      "group": "CSE & IT",
+      "org": "SEBI",
+      "role": "Grade A · Information Technology",
+      "stage": "Degree by cutoff",
+      "details": "Check the engineering qualification and IT stream paper. Compare the General stream before choosing.",
+      "source": "https://www.sebi.gov.in/department/human-resources-department-37/opportunity.html",
+      "window": "Check throughout 2027",
+      "status": "Watchlist"
+    },
+    {
+      "group": "CSE & IT",
+      "org": "Indian Navy",
+      "role": "SSC Executive · IT",
+      "stage": "Final year possible",
+      "details": "Check CSE listing, date of birth range, 60% degree and 60% English in X or XII against the new notice. Short Service Commission.",
+      "source": "https://www.joinindiannavy.gov.in/",
+      "window": "Check throughout 2027",
+      "status": "Watchlist"
+    },
+    {
+      "group": "Engineering & PSUs",
+      "org": "POWERGRID",
+      "role": "Engineer Trainee · Computer Science",
+      "stage": "Final year possible",
+      "details": "Requires qualifying GATE 2027 CS, 60% or equivalent through pre-final and final exams, and results by 31 Aug 2027. Separate employer application.",
+      "source": "https://powergrid.in/sites/default/files/job_opportunities_document/ET2027_Detailed_Advertisement_For%20Website_1.pdf",
+      "window": "Mar–Apr · tentative application window",
+      "status": "Notice issued"
+    },
+    {
+      "group": "Engineering & PSUs",
+      "org": "BEL",
+      "role": "Probationary Engineer · Computer Science",
+      "stage": "Degree by cutoff",
+      "details": "Look for CS openings without post-degree experience. Confirm the accepted degree title.",
+      "source": "https://bel-india.in/job-notifications/",
+      "window": "Check throughout 2027",
+      "status": "Watchlist"
+    },
+    {
+      "group": "Engineering & PSUs",
+      "org": "BARC",
+      "role": "OCES / DGFS · Computer Science",
+      "stage": "Final year possible",
+      "details": "CSE accepted. Check 60% aggregate or equivalent, CBT or eligible GATE CS score and medical fitness. Complete academic requirements before 31 Jul 2027. OCES proof due 31 Dec 2027. DGFS follows institute deadlines. Portal launch pending. Closing time unconfirmed.",
+      "source": "https://barc.gov.in/careers/vacancy30.pdf",
+      "window": "Portal scheduled for 18 Dec 2026 afternoon · Apply by 12 Jan 2027",
+      "status": "Notice issued"
+    },
+    {
+      "group": "Engineering & PSUs",
+      "org": "AAI",
+      "role": "Junior Executive · IT",
+      "stage": "Degree by cutoff",
+      "details": "Check whether CS is advertised and which GATE year is accepted.",
+      "source": "https://www.aai.aero/en/careers/recruitment",
+      "window": "Check throughout 2027",
+      "status": "Watchlist"
+    },
+    {
+      "group": "Defence & uniformed",
+      "org": "UPSC",
+      "role": "CDS I · Indian Naval Academy, IMA, OTA, AFA",
+      "stage": "Final year possible",
+      "details": "Engineering qualifies for INA. Degree proof due 1 Jan 2028 for INA and IMA, 13 Nov 2027 for AFA and 1 Apr 2028 for OTA. Check academy age limits, SSB documents and medical standards.",
+      "source": "https://upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf",
+      "window": "Apply by 22 Dec 2026 · Exam 11 Apr 2027",
+      "status": "Notice issued"
+    },
+    {
+      "group": "Defence & uniformed",
+      "org": "UPSC",
+      "role": "CDS II · Officer entry",
+      "stage": "Final year possible",
+      "details": "Check academy-specific birth dates and degree deadlines. Do not reuse the CDS I limits.",
+      "source": "https://www.upsc.gov.in/uploads/2026/06/Calendar-Year-2027-Engl-200526.pdf",
+      "window": "Apply 12 May–1 Jun · Exam 19 Sep",
+      "status": "UPSC calendar"
+    },
+    {
+      "group": "Defence & uniformed",
+      "org": "UPSC",
+      "role": "CAPF · Assistant Commandant",
+      "stage": "Final year possible",
+      "details": "Check provisional degree rules and physical and medical standards before applying.",
+      "source": "https://www.upsc.gov.in/uploads/2026/06/Calendar-Year-2027-Engl-200526.pdf",
+      "window": "Apply 17 Feb–9 Mar · Exam 4 Jul",
+      "status": "UPSC calendar"
+    },
+    {
+      "group": "Defence & uniformed",
+      "org": "Indian Air Force",
+      "role": "AFCAT 01 · Ground Duty Technical",
+      "stage": "Final year possible",
+      "details": "The extension gives no closing time. AE(L) accepts CSE with XII Physics and Maths. No current backlog. Final exam completion proof due 30 Nov 2027. Check marks, physical and medical standards.",
+      "source": "https://afcat.edcil.co.in/",
+      "window": "Extended to 18 Dec 2026 · Exam 31 Jan 2027",
+      "status": "Notice issued"
+    },
+    {
+      "group": "Defence & uniformed",
+      "org": "Indian Air Force",
+      "role": "AFCAT 02 · Technical / Administration",
+      "stage": "Final year possible",
+      "details": "Check branch and subject marks. Confirm commission type, degree proof and medical criteria.",
+      "source": "https://careerairforce.gov.in/notification",
+      "window": "Check throughout 2027",
+      "status": "Watchlist"
+    },
+    {
+      "group": "Defence & uniformed",
+      "org": "Indian Army",
+      "role": "TGC / SSC Tech · Engineering entry",
+      "stage": "Final year possible",
+      "details": "Watch separately for permanent and short service entries. Check listed streams, semester cutoffs and proof dates.",
+      "source": "https://joinindianarmy.nic.in/",
+      "window": "Check throughout 2027",
+      "status": "Watchlist"
+    },
+    {
+      "group": "Defence & uniformed",
+      "org": "SSC",
+      "role": "CPO · Sub-Inspector",
+      "stage": "Degree by cutoff",
+      "details": "Check physical standards and any driving licence requirement for Delhi Police.",
+      "source": "https://ssc.gov.in/for-candidates/examination-calendar",
+      "window": "Check throughout 2027",
+      "status": "Watchlist"
+    },
+    {
+      "group": "Any degree",
+      "org": "UPSC",
+      "role": "Civil Services · IAS, IPS, IRS and others",
+      "stage": "Final year possible",
+      "details": "Review the 2027 degree proof deadline and attempt rules. Start with the common preliminary exam.",
+      "source": "https://www.upsc.gov.in/uploads/2026/06/Calendar-Year-2027-Engl-200526.pdf",
+      "window": "Apply 13 Jan–2 Feb · Prelims 23 May · Mains from 20 Aug",
+      "status": "UPSC calendar"
+    },
+    {
+      "group": "Any degree",
+      "org": "UPSC",
+      "role": "Indian Forest Service",
+      "stage": "Final year possible",
+      "details": "Engineering is a qualifying route under prior rules. Shares the Civil Services prelims. Select IFoS explicitly and check medical standards.",
+      "source": "https://www.upsc.gov.in/uploads/2026/06/Calendar-Year-2027-Engl-200526.pdf",
+      "window": "Apply 13 Jan–2 Feb · Prelims 23 May · Mains from 21 Nov",
+      "status": "UPSC calendar"
+    },
+    {
+      "group": "Any degree",
+      "org": "SSC",
+      "role": "CGL · ASO, Inspector, Auditor",
+      "stage": "Degree by cutoff",
+      "details": "Target general graduate posts. Statistical posts have additional subject requirements.",
+      "source": "https://ssc.gov.in/for-candidates/examination-calendar",
+      "window": "Check throughout 2027",
+      "status": "Watchlist"
+    },
+    {
+      "group": "Any degree",
+      "org": "Railways",
+      "role": "RRB NTPC · Graduate posts",
+      "stage": "Degree by cutoff",
+      "details": "Check result cutoff, medical category, typing or aptitude tests for each post.",
+      "source": "https://www.rrbcdg.gov.in/",
+      "window": "Check throughout 2027",
+      "status": "Watchlist"
+    },
+    {
+      "group": "Banking & regulators",
+      "org": "IBPS",
+      "role": "PO / Management Trainee",
+      "stage": "Degree by cutoff",
+      "details": "Check graduation result date before registration. Prepare aptitude, reasoning and English.",
+      "source": "https://www.ibps.in/",
+      "window": "Check throughout 2027",
+      "status": "Watchlist"
+    },
+    {
+      "group": "Banking & regulators",
+      "org": "SBI",
+      "role": "Probationary Officer",
+      "stage": "Final year possible",
+      "details": "Check whether provisional final-year applications are allowed and when proof is due.",
+      "source": "https://sbi.co.in/web/careers/current-openings",
+      "window": "Check throughout 2027",
+      "status": "Watchlist"
+    },
+    {
+      "group": "Banking & regulators",
+      "org": "IBPS",
+      "role": "Customer Service Associate / RRB Office Assistant",
+      "stage": "Degree by cutoff",
+      "details": "Separate recruitment cycles. Check state language requirements and result dates.",
+      "source": "https://www.ibps.in/",
+      "window": "Check throughout 2027",
+      "status": "Watchlist"
+    },
+    {
+      "group": "Banking & regulators",
+      "org": "RBI",
+      "role": "Grade B · General",
+      "stage": "Degree by cutoff",
+      "details": "Check aggregate across semesters, conversion rules and attempt limits.",
+      "source": "https://opportunities.rbi.org.in/",
+      "window": "Check throughout 2027",
+      "status": "Watchlist"
+    },
+    {
+      "group": "Banking & regulators",
+      "org": "SEBI",
+      "role": "Grade A · General",
+      "stage": "Degree by cutoff",
+      "details": "Engineering degrees have qualified in earlier cycles. Verify the new eligibility list.",
+      "source": "https://www.sebi.gov.in/department/human-resources-department-37/opportunity.html",
+      "window": "Check throughout 2027",
+      "status": "Watchlist"
+    },
+    {
+      "group": "Banking & regulators",
+      "org": "NABARD",
+      "role": "Grade A · General / IT",
+      "stage": "Degree by cutoff",
+      "details": "Check stream, marks, vacancies and whether only one discipline can be selected.",
+      "source": "https://www.nabard.org/careers-notices1.aspx?cid=693&id=26",
+      "window": "Check throughout 2027",
+      "status": "Watchlist"
+    },
+    {
+      "group": "Class 10 / 12",
+      "org": "SSC",
+      "role": "CHSL · LDC / JSA / DEO",
+      "stage": "School qualification",
+      "details": "Class XII entry. Certain DEO posts require science and mathematics. Check skill test.",
+      "source": "https://ssc.gov.in/for-candidates/examination-calendar",
+      "window": "Check throughout 2027",
+      "status": "Watchlist"
+    },
+    {
+      "group": "Class 10 / 12",
+      "org": "SSC",
+      "role": "MTS / Havaldar",
+      "stage": "School qualification",
+      "details": "Class X entry. Check post-specific age and Havaldar physical standards.",
+      "source": "https://ssc.gov.in/for-candidates/examination-calendar",
+      "window": "Check throughout 2027",
+      "status": "Watchlist"
+    },
+    {
+      "group": "Class 10 / 12",
+      "org": "Railways",
+      "role": "RRB NTPC · Undergraduate posts",
+      "stage": "School qualification",
+      "details": "Class XII route. Check marks, typing requirements and age date.",
+      "source": "https://www.rrbcdg.gov.in/",
+      "window": "Check throughout 2027",
+      "status": "Watchlist"
+    },
+    {
+      "group": "Bihar state",
+      "org": "BPSC",
+      "role": "Integrated Combined Competitive Examination",
+      "stage": "Degree by cutoff",
+      "details": "Check post-specific minimum age, graduation date, state certificates and service preferences.",
+      "source": "https://bpsc.bihar.gov.in/",
+      "window": "Check throughout 2027",
+      "status": "Watchlist"
+    },
+    {
+      "group": "Bihar state",
+      "org": "BSSC",
+      "role": "Graduate Level / Secretariat roles",
+      "stage": "Degree by cutoff",
+      "details": "Check advertised posts, degree deadline and any computer or typing test.",
+      "source": "https://bssc.bihar.gov.in/",
+      "window": "Check throughout 2027",
+      "status": "Watchlist"
+    },
+    {
+      "group": "Bihar state",
+      "org": "BSSC",
+      "role": "Inter Level",
+      "stage": "School qualification",
+      "details": "Check intermediate qualifications, typing and post-specific requirements.",
+      "source": "https://bssc.bihar.gov.in/",
+      "window": "Check throughout 2027",
+      "status": "Watchlist"
+    },
+    {
+      "group": "Defence & uniformed",
+      "org": "UPSC",
+      "role": "CDS I · 2028 officer entry",
+      "stage": "Final year possible",
+      "details": "Check academy birth ranges, degree proof, SSB and medical standards when the notice appears.",
+      "source": "https://www.upsc.gov.in/examination-calendar/",
+      "window": "Check 2027 notices for 2028 · Dates unconfirmed",
+      "status": "Watchlist"
+    },
+    {
+      "group": "Engineering & PSUs",
+      "org": "UPSC",
+      "role": "Engineering Services · 2028 preliminary exam",
+      "stage": "Final year possible",
+      "details": "Check engineering degree rules and exam discipline. No dedicated CSE paper in prior cycles. Review service medical standards.",
+      "source": "https://www.upsc.gov.in/examination-calendar/",
+      "window": "Check 2027 notices for 2028 · Dates unconfirmed",
+      "status": "Watchlist"
+    },
+    {
+      "group": "Defence & uniformed",
+      "org": "Indian Air Force",
+      "role": "AFCAT 01 · 2028 officer entry",
+      "stage": "Final year possible",
+      "details": "Check AE(L) CSE eligibility, age, XII subjects, marks, degree deadline and medical standards.",
+      "source": "https://careerairforce.gov.in/",
+      "window": "Check 2027 notices for 2028 · Dates unconfirmed",
+      "status": "Watchlist"
+    }
+  ]
+}
