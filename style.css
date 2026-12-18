@@ -225,3 +225,15 @@ header#top{justify-content:flex-end;padding:4px 0 14px}
 @media(max-width:740px){
  #goalTotal{display:block;grid-area:2/1/3/3;font-size:13px;color:#716052;padding-left:6px}
 }
+
+@media(min-width:741px){
+ #goalTools{display:flex;align-items:center;gap:14px;border-top:1px solid var(--line);padding:10px 0 12px}
+ #goalTools nav{flex:1;min-width:0;padding:0}
+ #goalTools header#top{order:1;flex:none;padding:0;border:0}
+ #goalTools header .tools{gap:8px}
+ #goalTools #add{height:40px;padding:0 16px}
+}
+@media(min-width:741px) and (max-width:1150px){
+ #goalTools #filters{display:none}
+ #goalTools #goalCategory{display:block;width:auto;max-width:45%;margin:0;border-radius:20px;background:transparent;font-size:14px}
+}
