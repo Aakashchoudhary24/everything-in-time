@@ -9,7 +9,7 @@ main{padding-top:12px}
 #days button,#tabs button{border:0;padding:6px 0;color:#aaa;border-radius:0;text-transform:uppercase}
 #days button{font-size:clamp(31px,4vw,66px);letter-spacing:-.04em;margin-right:1vw}
 #days button.selected,#tabs button.selected,#days button:hover,#tabs button:hover{color:white}
-#days button.selected:after{content:'';border-radius:50%;width:9px;height:9px;background:#e548a2}
+#days button.selected:after{content:'';border-radius:50%;width:9px;height:9px;background:#b32580}
 #tabs button.selected{border-bottom:2px solid var(--accent)}
 #tabs{gap:20px}
 #count{font:14px monospace}
@@ -22,13 +22,13 @@ article .line{justify-content:flex-start;text-transform:uppercase;font-size:14px
 article .edit{margin-left:auto;font-size:28px;border:none;padding:0 4px}
 article .check{width:48px;height:36px;padding:0;border:2px solid;flex-shrink:0;font-size:24px}
 article h2{font-weight:400;line-height:.98;font-size:clamp(34px,4vw,72px);text-transform:uppercase;margin:24px 0}
-article.done{background:#303030!important;color:#eee}
+article.done{background:#1f1f1f!important;color:#eee}
 .done h2{text-decoration:line-through;color:#aaa}
 .done .check{color:var(--accent)}
 article label{display:flex;align-items:center;gap:10px;font-size:17px;cursor:pointer;margin:12px 0 0;padding-top:12px;border-top:1px solid #16161633}
 input[type=checkbox]{flex:none;width:21px;height:21px;margin:0;accent-color:#191919;cursor:pointer}
 :checked+span{text-decoration:line-through;opacity:.65}
-#empty{background:#fff95b;font-size:clamp(28px,4vw,60px);letter-spacing:-.04em;min-height:160px;border:0}
+#empty{background:#fef752;font-size:clamp(28px,4vw,60px);letter-spacing:-.04em;min-height:160px;border:0}
 main p{margin:28px 0}
 main p a:hover{text-decoration:underline}
 form .line label{width:48%;margin:0}
@@ -38,3 +38,39 @@ form .line label{width:48%;margin:0}
 #subs button{padding:8px}
 #past .line{width:100%;margin-bottom:8px}
 @media(max-width:600px){.filters,#history,#count{font-size:13px}#tabs{gap:13px}article{padding:20px}article h2{font-size:10vw}#day{font-size:14px}#days{margin-bottom:12px}}
+
+body{--accent:#bcef4b;background:#1f1f1f;color:#fff;font-family:"Helvetica Neue",Helvetica,Arial,sans-serif}
+#days{position:relative;scroll-snap-type:x proximity;overscroll-behavior-x:contain;gap:clamp(14px,2vw,30px);mask-image:linear-gradient(to right,#000 94%,transparent)}
+#days button{flex:none;color:#929292;font-size:clamp(36px,5vw,68px);scroll-snap-align:start;gap:7px;margin:0;font-variant-numeric:tabular-nums}
+#days button:focus-visible{outline-offset:-2px}
+#days button.selected:after{width:.19em;height:.19em}
+#cards{isolation:isolate}
+article{position:relative;color:#080808}
+article.berry{color:white}
+article.berry button{border-color:currentColor}
+article.done{border:1px solid #555;color:#fff}
+article.done h2{color:#999}
+article .line span{min-width:0}
+article .edit{height:40px;min-width:40px}
+article h2{font-weight:500;line-height:.93;letter-spacing:-.047em}
+article.timed h2{padding-left:46px;min-height:108px}
+.times{position:absolute;top:88px;left:24px;display:grid;text-align:center;font-size:23px;line-height:1}
+.times time+time:before{content:'';display:block;height:24px;width:1px;background:currentColor;opacity:.6;margin:5px auto}
+.times small{display:block;font-size:14px}
+@media(max-width:740px){
+ #cards{display:flex;flex-direction:column;gap:8px}
+ #cards article,#empty{width:100%}
+ article{padding:20px;border-radius:clamp(26px,9vw,42px)}
+ .times{top:84px;left:20px}
+ article h2{font-size:clamp(36px,11vw,62px);margin:24px 0 12px}
+ article.timed h2{padding-left:40px;min-height:112px}
+ #days{margin:8px 0 16px}
+ #days button{font-size:clamp(34px,10vw,52px)}
+ #day{min-width:0;max-width:43vw}
+ #meter{margin:12px 0 18px}
+ article label{min-height:40px}
+}
+@media(max-width:740px) and (min-height:580px) and (prefers-reduced-motion:no-preference){
+ #cards article:not(.long){position:sticky;top:8px}
+ #cards article:has(:focus-visible){z-index:1}
+}

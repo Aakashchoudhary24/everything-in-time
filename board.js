@@ -32,7 +32,9 @@ const years=$('#years')
 const categories=()=>[...new Set([...cats,...goals.map(g=>g.cat)])]
 const caption=g=>g.cat+(g.year?' · '+g.year:'')
 years.onchange=()=>render()
-try{const v=localStorage.getItem('eit-layout');if(['grid','photos','list'].includes(v))view=v}catch{}
+const goalCategory=$('#goalCategory')
+goalCategory.onchange=()=>{filter=goalCategory.value;render()}
+try{const v=localStorage.getItem('eit-layout');if(['grid','photos'].includes(v))view=v}catch{}
 function render(){
  observer.disconnect()
  $('#filters').replaceChildren();$('#views').replaceChildren()
@@ -41,20 +43,24 @@ function render(){
  years.replaceChildren(new Option('All years',''),...values.map(y=>new Option(y,y)),new Option('No year','none'))
  if(previous==='none'||values.includes(previous))years.value=previous
  if(!['All goals','Favourites'].includes(filter)&&!goals.some(g=>g.cat===filter))filter='All goals'
- for(let f of ['All goals',...categories().filter(c=>goals.some(g=>g.cat===c)),'Favourites']){
+ const choices=['All goals',...categories().filter(c=>goals.some(g=>g.cat===c)),'Favourites']
+ goalCategory.replaceChildren(...choices.map(c=>new Option(c,c)))
+ goalCategory.value=filter
+ for(const f of choices){
  const tab=btn($('#filters'),f,f==='Favourites'?icon('heart'):'',()=>{filter=f;render()},filter===f)
  tab.append(document.createTextNode(f))
  }
  const selected=$('#filters .active')
  if(selected)$('#filters').scrollLeft=Math.max(0,selected.offsetLeft-$('#filters').offsetLeft-$('#filters').clientWidth+selected.offsetWidth+8)
- for(const [v,label] of Object.entries({photos:'Original proportions',grid:'Bento grid',list:'List view'})){
+ for(const [v,label] of Object.entries({photos:'Original proportions',grid:'Bento grid'})){
   const control=btn($('#views'),label,icon(v),()=>{view=v;try{localStorage.setItem('eit-layout',v)}catch{}render()},view===v)
   control.title=label
  }
  main.className=view;main.replaceChildren()
  const shown=goals.filter(g=>(!years.value||(years.value==='none'?!g.year:String(g.year)===years.value))&&(filter==='All goals'||g.cat===filter||filter==='Favourites'&&g.liked)&&(g.title+' '+g.note+' '+g.cat).toLowerCase().includes(query.value.toLowerCase().trim()))
+ $('#goalTotal').textContent=shown.length+(shown.length===1?' goal':' goals')
  if(!shown.length){main.innerHTML='<div class="empty"><h2></h2></div>';$('.empty h2').textContent=query.value||years.value?'No matching goals':filter==='Favourites'?'Tap a heart to save a favourite':'Your first goal starts here';if(goals.length)btn($('.empty'),'Clear filters','Clear filters',()=>{reset();render()});else btn($('.empty'),'Add goal','Add goal',()=>edit());return}
- const masonry=mobile.matches&&view!=='list', heights=[0,0]
+ const masonry=mobile.matches, heights=[0,0]
  if(masonry)main.innerHTML='<div class="col"></div><div class="col"></div>'
  shown.forEach((g,i)=>{
  const a=document.createElement('article'),col=heights[0]<=heights[1]?0:1

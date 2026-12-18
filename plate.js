@@ -8,7 +8,7 @@ const owner=()=>JSON.parse(localStorage.getItem(authKey)||'null')?.user?.id
 const user=owner(), storage='plate-v1-'+(user||'guest')
 const read=k=>JSON.parse(localStorage.getItem(k)||'{}')
 let records=read(storage),selected=today(),filter=0,client,busy=false,editing
-const palette=['#fff859','#b787eb','#bdfa4a','#ff94c9','#ffae71','#9dbaff']
+const palette=['#fef752','#9d6bce','#bcef4b','#b32580','#ffffff']
 const items=()=>Object.values(records).map(r=>r.item).filter(t=>!t.deleted)
 const tasks=()=>items().filter(t=>t.date).sort((a,b)=>(a.start||'99').localeCompare(b.start||'99')||a.created-b.created)
 const categories=()=>[...new Set(['Personal','Work','Fitness','Study',...items().map(t=>t.cat)])]
@@ -59,6 +59,35 @@ function selectDay(value){
  if(!value)return
  selected=value;filter=0;render()
 }
+const reduced=matchMedia('(prefers-reduced-motion: reduce)')
+let railDay,railToday
+function renderDates(day){
+ const rail=$('#days')
+ if(railDay===day&&railToday===today())return
+ const previous=railDay,midnight=railToday!==today()
+ railDay=day;railToday=today()
+ const buttons=Array.from(rail.children)
+ let target=buttons.findIndex(b=>b.dataset.day===day)
+ const rebuild=target<12||target>buttons.length-32||midnight
+ if(rebuild){
+  rail.replaceChildren()
+  for(let i=-60;i<=60;i++){
+   const d=date(day);d.setDate(d.getDate()+i)
+   const v=key(d)
+   const b=btn(rail,v===railToday?'Today':String(d.getDate()),()=>selectDay(v))
+   b.dataset.day=v
+   b.title=d.toDateString();b.ariaLabel=b.title
+  }
+  target=60
+ }
+ Array.from(rail.children).forEach((b,i)=>{
+  b.classList.toggle('selected',i===target)
+  b.setAttribute('aria-pressed',String(i===target))
+  b.tabIndex=i===target?0:-1
+ })
+ const active=rail.children[target]
+ rail.scrollTo({left:active.offsetLeft,behavior:rebuild||!previous||reduced.matches?'instant':'smooth'})
+}
 function render(){
  const day=$('#day')?selected:today(),list=tasks().filter(t=>t.date===day)
  const count=list.filter(t=>t.done).length,percent=list.length?100*count/list.length:0
@@ -71,15 +100,7 @@ function render(){
  $('#day').value=day
  $('#count').textContent=count+' / '+list.length+' done'
  $('#meter div').style.width=percent+'%'
- const days=$('#days')
- days.replaceChildren()
- for(let i=-1;i<10;i++){
-  const d=date(day);d.setDate(d.getDate()+i)
-  const v=key(d)
-  const b=btn(days,v===today()?'Today':d.getDate(),()=>selectDay(v),i===0?'selected':'')
-  b.title=d.toDateString();b.ariaLabel=b.title
- }
- days.scrollLeft=day===today()?days.children[1].offsetLeft-days.children[0].offsetLeft:0
+ renderDates(day)
  Array.from($('#tabs').children).forEach((b,i)=>{
   b.classList.toggle('selected',filter===i)
   b.onclick=()=>{filter=i;render()}
@@ -87,12 +108,23 @@ function render(){
  const cards=$('#cards');cards.replaceChildren()
  for(const t of list.filter(t=>!filter||t.done===(filter===2))){
   const card=make('article',cards,undefined,t.done?'done':'')
-  card.style.background=palette[categories().indexOf(t.cat)%palette.length]
+  const shade=palette[categories().indexOf(t.cat)%palette.length]
+  card.style.background=shade
+  if(shade==='#b32580')card.classList.add('berry')
+  if(t.subs.length>2||t.title.length>50||t.subs.some(s=>s.title.length>40))card.classList.add('long')
   const row=make('div',card,undefined,'line')
   const toggle=btn(row,t.done?'✓':'',()=>save({...t,done:!t.done,subs:t.subs.map(s=>({...s,done:!t.done}))}),'check')
   toggle.ariaLabel=(t.done?'Reopen ':'Complete ')+t.title
   make('span',row,t.cat)
-  if(t.start||t.end)make('span',row,[t.start,t.end].filter(Boolean).join('–'))
+  if(t.start||t.end){
+   card.classList.add('timed')
+   const times=make('div',card,undefined,'times')
+   for(const value of [t.start,t.end].filter(Boolean)){
+    const time=make('time',times,value.slice(0,2))
+    time.dateTime=value;time.ariaLabel=value
+    make('small',time,value.slice(3))
+   }
+  }
   btn(row,'↗',()=>edit(t),'edit').ariaLabel='Edit '+t.title
   make('h2',card,t.title)
   if(t.subs.length)make('small',card,t.subs.filter(s=>s.done).length+' / '+t.subs.length+' subtasks')
@@ -132,6 +164,22 @@ function edit(t){
  $('#editor').showModal()
 }
 function setup(){
+ const rail=$('#days')
+ rail.onkeydown=e=>{
+  if(!['ArrowRight','ArrowLeft','Home'].includes(e.key))return
+  e.preventDefault()
+  const d=date(selected)
+  d.setDate(d.getDate()+(e.key==='ArrowRight'?1:-1))
+  selectDay(e.key==='Home'?today():key(d))
+  rail.querySelector('.selected').focus({preventScroll:true})
+ }
+ rail.addEventListener('wheel',e=>{
+  if(e.ctrlKey||e.shiftKey||Math.abs(e.deltaX)>Math.abs(e.deltaY)||!e.deltaY)return
+  if(e.deltaY<0?rail.scrollLeft<=0:rail.scrollLeft+rail.clientWidth>=rail.scrollWidth-1)return
+  e.preventDefault()
+  rail.scrollBy({left:Math.sign(e.deltaY)*Math.max(70,Math.abs(e.deltaY)),behavior:reduced.matches?'instant':'smooth'})
+ },{passive:false})
+
  $('#new').onclick=()=>edit()
  $('#day').onchange=e=>selectDay(e.target.value)
  $('#plus').onclick=()=>addSub()
