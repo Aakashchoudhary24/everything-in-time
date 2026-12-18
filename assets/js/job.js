@@ -52,7 +52,7 @@ async function refresh(type){
  try{if(!f.data)f.data=validate(type,JSON.parse(localStorage.getItem(key)))}catch{}
  const paint=()=>{if(type===tab)renderRows()}
  paint()
- for(const prefix of ['./',source,'https://raw.githubusercontent.com/Aakashchoudhary24/job-prep-dashboard/main/']){
+ for(const prefix of ['./data/',source,'https://raw.githubusercontent.com/Aakashchoudhary24/job-prep-dashboard/main/']){
   try{
    const r=await fetch(prefix+f.file,{cache:'no-store',signal:AbortSignal.timeout(9000),credentials:'omit'})
    if(!r.ok)throw Error()

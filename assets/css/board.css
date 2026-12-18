@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
 :root{--ink:#342a22;--rust:#a74527;--paper:#faf6ee;--line:#dcd3c5}
-body{margin:0 auto;width:90%;max-width:1440px;color:var(--ink);background:var(--paper) url(noise.png);font:16px Arial,sans-serif}
+body{color:var(--ink);background:var(--paper) url(../images/noise.png);font:16px Arial,sans-serif}
 button,input,textarea,select{font:inherit;color:inherit}
 button{border:0;padding:0;background:none;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;transition:.22s}
 button:hover{color:var(--rust)}
@@ -48,7 +48,7 @@ article:nth-child(9n+1) .title{font-size:clamp(32px,3.15vw,54px)}
 .heart{position:absolute;top:12px;right:12px;width:40px;height:40px;color:white;filter:drop-shadow(0 1px 3px #0005)}
 .heart:hover{color:white;transform:scale(1.15)}
 .heart.active svg{fill:currentColor}
-.paper{background:var(--bg) url(noise.png)}
+.paper{background:var(--bg) url(../images/noise.png)}
 .paper button{color:var(--tone);filter:none}
 .paper .open:before{display:none}
 .paper .cover{object-fit:contain;height:73%;top:-3%;mix-blend-mode:multiply;z-index:0;pointer-events:none}
@@ -65,7 +65,7 @@ main.list{display:block}
 .list .open:before{display:none}
 footer{padding:42px 0;font-size:14px}
 footer i{font:italic 21px Georgia}
-dialog{border:none;border-radius:22px;color:inherit;width:min(550px,94vw);max-height:90dvh;padding:0;background:var(--paper) url(noise.png)}
+dialog{border:none;border-radius:22px;color:inherit;width:min(550px,94vw);max-height:90dvh;padding:0;background:var(--paper) url(../images/noise.png)}
 dialog::backdrop{background:#21191088;backdrop-filter:blur(7px)}
 body:has(dialog[open]){overflow:hidden}
 .close{position:absolute;top:13px;right:13px;background:var(--paper);z-index:5}
@@ -84,10 +84,10 @@ input[type=range]{padding:0;accent-color:var(--rust)}
 #message:empty{display:none}
 .empty{grid-column:1/-1;text-align:center;align-self:center}
 @media(max-width:900px){
-body{width:94%}main{gap:10px}#filters button{padding:9px 12px}.open{padding:15px}.paper .cover{height:65%}
+main{gap:10px}#filters button{padding:9px 12px}.open{padding:15px}.paper .cover{height:65%}
 }
 @media(max-width:740px){
-header{padding:22px 0 18px;gap:3px}body{width:92%}h1{font-size:7.25vw}
+header{padding:22px 0 18px;gap:3px}h1{font-size:7.25vw}
 .tools{gap:2px}.tools button{width:32px}.tools .primary{font-size:13px;padding:0 12px;height:36px;gap:3px}.primary span{font-size:17px}
 nav{padding:13px 0;gap:6px}#filters button{font-size:14px}#views button{width:30px}
 main{display:flex;align-items:start}
@@ -172,7 +172,7 @@ article small{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:
 .upload label{margin-bottom:0}
 #paste{border-radius:22px;padding:11px 14px;background:#f2ddcd;color:#853619;align-self:flex-end;font-size:14px}
 #pasteHelp{font-size:14px;margin:9px 0 17px;line-height:1.4}
-form .row:last-child{position:sticky;bottom:0;padding:10px 0;background:var(--paper) url(noise.png)}
+form .row:last-child{position:sticky;bottom:0;padding:10px 0;background:var(--paper) url(../images/noise.png)}
 #preview{background:#ece4d7}
 @container (max-width:230px){
  .photos .title{font-size:clamp(16px,11cqw,23px)!important;-webkit-line-clamp:2}

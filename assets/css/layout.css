@@ -1,0 +1,8 @@
+/* Keep the navigation aligned on short pages and scrolling pages. */
+html{overflow-y:scroll}
+@supports (scrollbar-gutter:stable){
+ html{overflow-y:auto;scrollbar-gutter:stable}
+}
+body{margin:0 auto;width:90%;max-width:1520px}
+sky-nav{display:block;min-height:94px}
+@media(max-width:740px){sky-nav{min-height:72px}}

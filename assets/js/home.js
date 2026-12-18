@@ -10,7 +10,7 @@ tick();setInterval(tick,1000)
 const picture=new Image(),canvas=get('canvas'),slider=get('#size')
 slider.value=localStorage.skySize||9
 picture.onload=draw
-picture.src=localStorage.skyImage||'wind.webp'
+picture.src=localStorage.skyImage||'assets/images/wind.webp'
 function draw(){
  if(!picture.naturalWidth)return
  const w=innerWidth,h=innerHeight,d=Math.min(devicePixelRatio,2),size=+slider.value
@@ -40,7 +40,7 @@ let delay
 onresize=()=>{clearTimeout(delay);delay=setTimeout(draw,90)}
 get('#wall').onclick=()=>get('dialog').showModal()
 slider.oninput=()=>{localStorage.skySize=slider.value;draw()}
-get('#reset').onclick=()=>{localStorage.removeItem('skyImage');picture.src='wind.webp';slider.value=9;slider.oninput()}
+get('#reset').onclick=()=>{localStorage.removeItem('skyImage');picture.src='assets/images/wind.webp';slider.value=9;slider.oninput()}
 get('[type=file]').onchange=async e=>{
  const file=e.target.files[0];if(!file)return
  try{

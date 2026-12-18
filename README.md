@@ -1,33 +1,28 @@
-# Everything, in time
+# Sky
 
-A single-page goal board in HTML, CSS and vanilla JavaScript. The local board requires no build step. Cloud sync optionally loads Supabase JS from jsDelivr.
+[Open Sky](https://everything-in-time.vercel.app/) · [On my plate](https://everything-in-time.vercel.app/on-my-plate.html) · [Job](https://everything-in-time.vercel.app/job.html) · [Everything, in time](https://everything-in-time.vercel.app/everything-in-time.html)
 
-## Try it locally
+A personal dashboard built with vanilla JavaScript and Supabase. Vercel serves the static pages from the repository root. No build step is required.
 
-From the extracted folder, run `python3 -m http.server 8000` in WSL or `py -m http.server 8000` in Windows. Open http://localhost:8000/.
+## Layout
 
-## Deploy
+| Location | Purpose |
+| --- | --- |
+| Root HTML files | Stable page URLs and the legacy job redirect |
+| [assets/css](assets/css) | Shared layout, theme and page styles |
+| [assets/js](assets/js) | Navigation, account sync and page logic |
+| [assets/images](assets/images) | Default wallpaper, goal covers and texture |
+| [data](data) | Fallback job listings and government calendar |
+| [database](database) | Supabase schema and owner access rules |
 
-Extract the ZIP. Put the contents in the root of a new GitHub repository named `everything-in-time`. Check that `index.html` is alongside `board.js`, `style.css` and the image files. Push to `master`.
+## Local development
 
-- **GitHub Pages** — In Settings → Pages, choose Deploy from a branch. Select master and / (root), then save. Use the published URL shown in Pages. [Pages setup](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
-- **Vercel** — Import that repository as a new project. Use Other for the framework, leave the build command empty, and keep the default output directory. Deploy. [Static build settings](https://vercel.com/docs/builds/configure-a-build)
+Run `python3 -m http.server 8000` from the repository root and visit [localhost](http://localhost:8000/). Local testing uses a separate browser storage origin. Signing in connects to the configured production project.
 
-## Future address
+## Data and access
 
-Once you own aakashchoudhary.com, choose one host for goals.aakashchoudhary.com. Add the full subdomain to that project's domain settings first. Create a CNAME for goals at your DNS provider using the target supplied by the host. For GitHub Pages use your account's username.github.io address without a repository path. Verify HTTPS. Leave the root domain available for your portfolio.
+Public visitors can use the static pages in guest mode. Guest changes stay on their own device. Only the existing owner can sign in and sync private records. The app uses the publishable Supabase key. Never commit credentials, private backups or service keys.
 
-[GitHub custom domains](https://docs.github.com/en/pages/configuring-a-custom-domain-for-your-github-pages-site/managing-a-custom-domain-for-your-github-pages-site) · [Vercel custom domains](https://vercel.com/docs/domains/set-up-custom-domain)
+The live database is already configured. For a new project, apply [setup.sql](database/setup.sql) and [tasks.sql](database/tasks.sql), provision one verified account and initialize its board, then apply [owner-only.sql](database/owner-only.sql) once. The migration closes registration and binds access to that account ID.
 
-## Photos and sync
-
-Open the cloud icon on the device with your existing goals. Download a backup before moving to another device. The JSON file contains notes and compressed cover photos. Keep it private. Importing replaces the current board after confirmation.
-
-The local board uses IndexedDB and stays on its original browser and domain. A private cloud board requires a Supabase project.
-
-1. Run [setup.sql](setup.sql) in that project's SQL editor. This creates a table with access restricted by the signed-in user's ID.
-2. Set the project URL and publishable key at the top of [sync.js](sync.js). Never put a secret or service role key here. Set the project's authentication Site URL to your production URL and enable email/password sign-in.
-3. Deploy and use the cloud icon to create an account on the device holding your photos. Confirm the email if prompted and sign in. Wait for Synced before signing in with the same account elsewhere.
-4. When a cloud board already exists, use Import local goals to add device-only cards. A separate browser copy remains after sign-out. Use a trusted browser.
-
-Checks run on focus, on reconnect and every 30 seconds while visible. The board saves compressed images within one private JSON record. Every change sends a full snapshot, so this design is intended for small personal collections. Concurrent edits to the same card can produce a local copy. If sync pauses, keep your browser data, download a backup and retry.
+The board stores local images in IndexedDB. Task and job records share an account-specific sync queue. Job feeds refresh from the [original dashboard](https://github.com/Aakashchoudhary24/job-prep-dashboard) with local JSON fallbacks.

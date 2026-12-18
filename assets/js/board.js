@@ -1,3 +1,5 @@
+// Retain the original cover names in saved boards and backups.
+const coverURL=img=>/^[a-z]+[.]webp$/.test(img)?'assets/images/'+img:img
 const $=s=>document.querySelector(s), main=$('main'), dialog=$('dialog'), panel=$('#content'), query=$('#find input')
 const paths={
 photos:'M2 3h8v11H2zM14 3h8v6h-8zM14 13h8v8h-8zM2 18h8v3H2z',
@@ -75,7 +77,7 @@ function render(){
  b.querySelector('small').textContent=caption(g);b.querySelector('.title').textContent=g.title
  if(g.img){let img=new Image;img.className='cover'
  if(view==='photos'&&!g.color)img.onload=()=>a.style.setProperty('--ratio',img.naturalWidth/img.naturalHeight)
- img.src=g.img;img.alt='';img.style.objectPosition=g.x+'% '+g.y+'%';b.prepend(img)}
+ img.src=coverURL(g.img);img.alt='';img.style.objectPosition=g.x+'% '+g.y+'%';b.prepend(img)}
  btn(a,'Favourite '+g.title,icon('heart'),()=>{g.liked=!g.liked;g.rev=uuid();save()},!!g.liked).classList.add('heart')
  if(motion.matches&&a.getBoundingClientRect().top>innerHeight){a.classList.add('wait');observer.observe(a)}
  })
@@ -89,7 +91,7 @@ function show(anchor){
 }
 function detail(g,a){
  panel.innerHTML='<section class="pad"><small></small><h2></h2><p></p><div class="row"></div></section>'
- if(g.img){let im=new Image;im.className='detail';im.src=g.img;im.alt='';im.style.objectPosition=g.x+'% '+g.y+'%';if(g.color){im.style.objectFit='contain';im.style.mixBlendMode='multiply';im.style.height='26vh';panel.style.background=colors[g.color][0]}panel.prepend(im)}
+ if(g.img){let im=new Image;im.className='detail';im.src=coverURL(g.img);im.alt='';im.style.objectPosition=g.x+'% '+g.y+'%';if(g.color){im.style.objectFit='contain';im.style.mixBlendMode='multiply';im.style.height='26vh';panel.style.background=colors[g.color][0]}panel.prepend(im)}
  panel.querySelector('small').textContent=caption(g);panel.querySelector('h2').textContent=g.title;panel.querySelector('p').textContent=g.note
  const row=panel.querySelector('.row')
  btn(row,'Edit goal','Edit goal',()=>edit(g)).className='primary'
@@ -137,7 +139,7 @@ function edit(old){
  $('#framing').hidden=!!g.color
  const contain=g.color||f.elements.framing.value==='fit'
  $('#position').style.display=contain?'none':'flex'
- if(g.img)preview.src=g.img
+ if(g.img)preview.src=coverURL(g.img)
  preview.style.objectFit=contain?'contain':'cover'
  x.value=g.x;y.value=g.y;preview.style.objectPosition=g.x+'% '+g.y+'%'
  }

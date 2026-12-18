@@ -1,7 +1,11 @@
 <!doctype html>
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Everything, in time</title>
-<link rel="stylesheet" href="style.css">
-<body data-board><sky-nav></sky-nav><script src="nav.js"></script><script src="sync.js"></script><script type="module" src="plate.js"></script>
+<link rel="stylesheet" href="assets/css/board.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<body data-board><sky-nav></sky-nav>
+<script src="assets/js/nav.js"></script>
+<script src="assets/js/sync.js"></script>
+<script type="module" src="assets/js/plate.js"></script>
 <div id="goalTools"><header id="top" aria-label="Goal controls">
 <div class="tools"><button aria-label="Search goals" id="search"></button><button class="primary" id="add" aria-label="Add goal"><span>＋</span><span class="addText">Add goal</span></button></div></header>
 <nav aria-label="Goal filters"><select id="goalCategory" aria-label="Filter by category"></select><div id="filters"></div><div class="viewBar"><select id="years" aria-label="Filter by year"></select><span id="goalTotal"></span><div class="tools" id="views"></div></div></nav></div>
@@ -11,5 +15,4 @@
 <dialog aria-label="Goal"><button class="close" aria-label="Close"></button><div id="content"></div></dialog>
 <div role="status" id="message"></div>
 
-<script src="board.js"></script></html>
-
+<script src="assets/js/board.js"></script></html>

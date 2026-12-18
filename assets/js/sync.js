@@ -269,18 +269,17 @@ async function syncPanel(){
    location.reload()
   })
  }else if(client){
-  message.textContent='Use the same account on each device to sync tasks, jobs and goals. Guest records stay separate until you import them.'
-  actions.innerHTML='<form style="padding:0;width:100%"><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Password<input name="password" type="password" autocomplete="current-password" minlength="8" required></label><div class="row"><button class="primary">Sign in</button><button value="create">Create account</button></div></form>'
+  message.textContent='Sign in with the owner account to sync tasks, jobs and goals.'
+  actions.innerHTML='<form style="padding:0;width:100%"><label>Email<input name="email" type="email" autocomplete="email" required></label><label>Password<input name="password" type="password" autocomplete="current-password" minlength="8" required></label><div class="row"><button class="primary">Sign in</button></div></form>'
   const form=actions.querySelector('form')
   form.onsubmit=async e=>{
    e.preventDefault()
-   const create=e.submitter?.value==='create'
    form.inert=true;out.textContent='Connecting…'
    try{
     const details={email:form.email.value.trim(),password:form.password.value}
-    const {data,error}=create?await client.auth.signUp(details):await client.auth.signInWithPassword(details)
+    const {data,error}=await client.auth.signInWithPassword(details)
     if(error)throw error
-    if(!data.session){out.textContent='Open the confirmation link in your email, then return to this page to sign in.';return}
+    if(!data.session){out.textContent='Could not start a session. Please try again.';return}
     location.reload()
    }catch(e){out.textContent=e.message}finally{form.inert=false}
   }
