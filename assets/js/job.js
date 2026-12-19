@@ -24,7 +24,6 @@ const $=id=>document.getElementById(id)
 const store=window.jobStore
 const uid=()=>crypto.randomUUID()
 const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Kolkata'})
-const source='https://aakashchoudhary24.github.io/job-prep-dashboard/'
 const tabs=['govt-2027','companies','discover']
 const filters=Object.fromEntries(tabs.map(t=>[t,{query:''}]))
 const feeds={'govt-2027':{file:'government.json'},discover:{file:'openings.json'}}
@@ -52,19 +51,15 @@ async function refresh(type){
  try{if(!f.data)f.data=validate(type,JSON.parse(localStorage.getItem(key)))}catch{}
  const paint=()=>{if(type===tab)renderRows()}
  paint()
- for(const prefix of ['./data/',source,'https://raw.githubusercontent.com/Aakashchoudhary24/job-prep-dashboard/main/']){
-  try{
-   const r=await fetch(prefix+f.file,{cache:'no-store',signal:AbortSignal.timeout(9000),credentials:'omit'})
-   if(!r.ok)throw Error()
-   const data=validate(type,await r.json())
-   if(!f.data||data.updated>=f.data.updated)f.data=data
-   if(prefix!=='./'){
-    try{localStorage.setItem(key,JSON.stringify(f.data))}catch{}
-    f.warning='';break
-   }
-   paint()
-  }catch{f.warning=f.data?'Showing saved data. Refresh unavailable.':'Could not load this feed. Try Refresh.'}
- }
+ try{
+  const r=await fetch('./data/'+f.file,{cache:'no-store',signal:AbortSignal.timeout(9000),credentials:'omit'})
+  if(!r.ok)throw Error()
+  const data=validate(type,await r.json())
+  if(!f.data||data.updated>=f.data.updated){
+   f.data=data
+   try{localStorage.setItem(key,JSON.stringify(data))}catch{}
+  }else f.warning='Showing newer saved data.'
+ }catch{f.warning=f.data?'Showing saved data. Refresh unavailable.':'Could not load this feed. Try Refresh.'}
  f.busy=false;paint()
 }
 function menu(key,items,label){

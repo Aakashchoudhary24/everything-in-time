@@ -1,5 +1,21 @@
 {
-  "updated": "2026-12-18",
+  "updated": "2026-12-19",
+  "open": [
+    {
+      "group": "Defence & uniformed",
+      "org": "UPSC",
+      "role": "CDS I · Indian Naval Academy, IMA, OTA, AFA",
+      "stage": "Final year possible",
+      "details": "Engineering qualifies for INA. Degree proof due 1 Jan 2028 for INA and IMA, 13 Nov 2027 for AFA and 1 Apr 2028 for OTA. Check academy age limits, SSB documents and medical standards.",
+      "source": "https://upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf",
+      "window": "Apply by 22 Dec 2026 · Exam 11 Apr 2027",
+      "status": "Notice issued",
+      "apply": "https://upsconline.nic.in/",
+      "opens": "2026-12-02",
+      "closes": "2026-12-22T18:00:00+05:30",
+      "added": "2026-12-15"
+    }
+  ],
   "plan": [
     {
       "group": "CSE & IT",
@@ -88,7 +104,7 @@
       "stage": "Final year possible",
       "details": "CSE accepted. Check 60% aggregate or equivalent, CBT or eligible GATE CS score and medical fitness. Complete academic requirements before 31 Jul 2027. OCES proof due 31 Dec 2027. DGFS follows institute deadlines. Portal launch pending. Closing time unconfirmed.",
       "source": "https://barc.gov.in/careers/vacancy30.pdf",
-      "window": "Portal scheduled for 18 Dec 2026 afternoon · Apply by 12 Jan 2027",
+      "window": "Portal scheduled for 19 Dec 2026 afternoon · Apply by 12 Jan 2027",
       "status": "Notice issued"
     },
     {
@@ -100,6 +116,16 @@
       "source": "https://www.aai.aero/en/careers/recruitment",
       "window": "Check throughout 2027",
       "status": "Watchlist"
+    },
+    {
+      "group": "Engineering & PSUs",
+      "org": "Delhi Transco Limited",
+      "role": "Assistant Manager (Technical) Trainee",
+      "stage": "Degree by cutoff",
+      "details": "Preliminary notice DTL-CR-75-180926 requires a valid GATE 2027 score. Wait for confirmation of CS paper, eligible branches, vacancies, marks and degree result cutoff.",
+      "source": "https://www.dtl.gov.in/content/35_1_CurrentOpenings.aspx?format=Print",
+      "window": "After GATE 2027 results · Application dates pending",
+      "status": "Notice issued"
     },
     {
       "group": "Defence & uniformed",
@@ -136,9 +162,9 @@
       "org": "Indian Air Force",
       "role": "AFCAT 01 · Ground Duty Technical",
       "stage": "Final year possible",
-      "details": "The extension gives no closing time. AE(L) accepts CSE with XII Physics and Maths. No current backlog. Final exam completion proof due 30 Nov 2027. Check marks, physical and medical standards.",
+      "details": "For existing applicants. AE(L) accepts CSE with XII Physics and Maths. No current backlog. Final exam completion proof due 30 Nov 2027. Check marks, physical and medical standards.",
       "source": "https://afcat.edcil.co.in/",
-      "window": "Extended to 18 Dec 2026 · Exam 31 Jan 2027",
+      "window": "Application deadline passed 18 Dec 2026 · Exam 31 Jan 2027",
       "status": "Notice issued"
     },
     {
