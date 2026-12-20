@@ -1,0 +1,69 @@
+.healthTabs{display:flex;gap:4px;padding:4px;background:#272727;border-radius:28px;width:fit-content;margin:22px 0}
+.healthTabs a{padding:12px 20px;border-radius:24px;color:#ccc;font-size:15px;text-align:center}
+.healthTabs a[aria-current]{background:var(--accent);color:#171717}
+#training{max-width:870px;margin:24px auto 80px;overflow-wrap:anywhere}
+#training [hidden]{display:none!important}
+#training header,#training .row,#training summary,#training .timer{display:flex;align-items:center;justify-content:space-between;gap:10px}
+#training header,.row{flex-wrap:wrap}
+#training h1{font-size:clamp(36px,5vw,62px);font-weight:500;margin:0}
+#training h2,#training h3{margin:0;font-weight:500}
+#training h3{font-size:22px}
+#training small,#stamp{font:13px monospace;text-transform:uppercase;letter-spacing:.04em}
+#stamp{color:#bbb}
+#training p{line-height:1.5;margin:10px 0}
+#training .block,#training .hero,#training .move{background:#252625;border-radius:24px;padding:22px;margin:12px 0}
+#training .hero{background:var(--accent);color:#161715;padding:clamp(22px,4vw,40px)}
+#training .hero h2{font-size:clamp(54px,9vw,88px);letter-spacing:-.04em;margin:18px 0 8px}
+#training .hero p{color:inherit;font-size:17px}
+#training button,#training select{min-height:44px;font-size:16px;padding:10px 15px}
+#training select{margin:0;width:auto}
+#training .hero .row{margin-top:26px}
+#training .hero select{background:transparent;color:#161715;border-color:#19191988;color-scheme:light;border-radius:40px}
+#training .start{background:#191919;color:white;flex:1;max-width:300px}
+#training .pool{display:flex;gap:8px;flex-wrap:wrap;margin:18px 0 24px}
+.pool span{background:#343534;border-radius:18px;padding:9px 13px;font-size:14px}
+#training label{display:flex;align-items:center;gap:10px;font-size:16px}
+#training input[type=checkbox]{width:24px;height:24px;margin:0;flex:none}
+#training form label,#training .fields label{display:block}
+#training textarea{display:block;background:#171717;color:white;width:100%;border:1px solid #666;border-radius:14px;font:16px/1.5 Arial;padding:12px;margin:8px 0}
+#training .timer{position:sticky;top:6px;background:var(--accent);color:#171717;padding:15px 20px;border-radius:20px;z-index:5;font-variant-numeric:tabular-nums}
+.timer strong{display:block;font-size:clamp(22px,4vw,36px)}
+.timer .row{justify-content:flex-end!important}
+#training #skip{background:#191919;color:#fff}
+#training .toolbar{margin:20px 0}
+#training .toolbar span{margin-right:auto}
+#training .move{padding:0 18px;scroll-margin-top:110px}
+#training summary{cursor:pointer;padding:18px 0;font-size:18px;list-style:none}
+#training summary::-webkit-details-marker{display:none}
+#training summary b{flex:none}
+#training .move[open]{outline:1px solid #d1ff6688;padding-bottom:16px}
+#training .move[open] summary{color:var(--accent)}
+#training .set{display:grid;grid-template-columns:24px minmax(0,1fr) minmax(0,1fr) 42px 46px 36px;gap:6px;align-items:center;justify-items:center;margin:10px 0}
+#training .set input[type=number]{margin:0;padding:12px 2px;text-align:center;appearance:textfield}
+#training .set input::-webkit-inner-spin-button{appearance:none}
+#training .set button{padding:0;width:100%;font-size:22px}
+#training .set button:last-child{border:0;color:#aaa}
+#training .logged button:first-of-type{background:var(--accent);color:#111}
+#training .labels{color:#bbb;font:13px monospace;margin-top:20px}
+#training .lime{color:var(--accent)}
+#training .fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(105px,1fr));gap:10px}
+#training .fields label{margin:4px 0;font-size:14px}
+#training .past summary{padding:0}
+.past summary span{color:#ccc;font:13px monospace;text-align:right}
+.past summary:after{content:'+'}
+.past[open] summary:after{content:'−'}
+.record{border-top:1px solid #444;padding:14px 0 4px}
+@media(max-width:600px){
+ .healthTabs{width:100%;margin:16px 0}
+ .healthTabs a{flex:1;padding:12px 5px;font-size:14px}
+ #training{margin-top:12px}
+ #training .block,#training .timer{padding:16px}
+ #training .move{padding-inline:12px}
+ #training .set{grid-template-columns:18px 1fr 1fr 32px 42px 24px;gap:4px}
+ #training .set input{min-width:0}
+ #training .timer .row{max-width:120px;gap:4px}
+ #training .timer small{font-size:11px}
+ #training .toolbar span{font-size:14px}
+ #training button,#training select{padding:9px 12px}
+}
+@media(max-width:390px){#training .toolbar span{width:100%}#training .hero .row>*{width:100%;flex:auto;max-width:none}}

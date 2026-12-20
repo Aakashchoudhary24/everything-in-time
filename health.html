@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Training · sky</title>
+<link rel="manifest" href="/sky.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/sky-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/sky-180.png">
+<meta name="theme-color" content="#191919">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sky">
+<link rel="stylesheet" href="assets/css/sky.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/health.css">
+</head>
+<body>
+<sky-nav></sky-nav>
+<main id="training">
+ <header><h1>Health</h1><span id="stamp"></span></header>
+ <nav class="healthTabs" aria-label="Health"><a href="#">Training</a><a href="nutrition.html">Nutrition</a><a href="#history">History</a></nav>
+ <p id="device" hidden>Device only · Sign in before starting to sync across devices.</p>
+ <div id="work"></div>
+ <dialog id="editor">
+  <form>
+   <h2>Edit template</h2>
+   <label>Priority<input id="priority" maxlength="100"></label>
+   <label>Exercises · one per line<textarea id="names" rows="10" required></textarea></label>
+   <p>Changes apply to future workouts. Keep the same names to see previous sets.</p>
+   <div class="row"><button type="button" id="cancel">Cancel</button><button class="primary">Save template</button></div>
+  </form>
+ </dialog>
+</main>
+<script src="assets/js/nav.js"></script>
+<script src="assets/js/sync.js"></script>
+<script type="module" src="assets/js/training.js"></script>
+</body></html>

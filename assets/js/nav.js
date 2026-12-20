@@ -1,7 +1,7 @@
 customElements.define('sky-nav', class extends HTMLElement {
  connectedCallback(){
   const root=this.attachShadow({mode:'open'})
-  const links=['on-my-plate','nutrition','job','everything-in-time']
+  const links=['on-my-plate','health','job','everything-in-time']
   root.innerHTML=`<style>
   :host{display:block;position:relative;z-index:20}
   nav{display:flex;align-items:center;gap:clamp(16px,2.5vw,46px);padding:26px 0;font:15px Arial,sans-serif}
@@ -42,7 +42,7 @@ customElements.define('sky-nav', class extends HTMLElement {
   .row{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
   </style><nav aria-label="Main"><a class="brand" href="./" aria-label="Sky home"><svg viewBox="-16 -16 32 32" aria-hidden="true">${Array.from({length:12},(_,i)=>'<path transform="rotate('+i*30+')" stroke="currentColor" stroke-width="3.6" d="M0 0V-16"/>').join('')}</svg>sky</a><button id="hamburger" aria-label="Page menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21M3 12H21M3 19H21"/></svg></button><div id="links">${links.map(label=>{
    const path=label+'.html'
-   return '<a href="'+path+'" '+(location.pathname.endsWith('/'+path)?'aria-current="page"':'')+'>'+label+'</a>'
+   return '<a href="'+path+'" '+(location.pathname.endsWith('/'+path)||label==='health'&&location.pathname.endsWith('/nutrition.html')?'aria-current="page"':'')+'>'+label+'</a>'
   }).join('')}<button id="install" type="button" hidden>Install Sky</button></div><button id="cloud" aria-label="Sync and account" title="Sync and account"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19H6A5 5 0 0 1 5 9.1a7 7 0 0 1 13.4-.7A5.4 5.4 0 0 1 18 19H7Z"/></svg></button></nav>
   <dialog aria-label="Sync and account"><button class="close" aria-label="Close">×</button><h2>Sync and account</h2><output aria-live="polite"></output><p></p><div class="row" id="actions"></div><div class="row" id="backup"></div></dialog>`
   const toggle=root.querySelector('#hamburger')

@@ -1,5 +1,5 @@
 // Always fetch current pages. Keep personal data and account requests out of the worker.
-const pages=new Set(['/', '/index.html', '/on-my-plate.html', '/nutrition.html', '/job.html', '/everything-in-time.html'])
+const pages=new Set(['/', '/index.html', '/on-my-plate.html', '/health.html', '/nutrition.html', '/job.html', '/everything-in-time.html'])
 self.addEventListener('fetch',event=>{
  const request=event.request
  if(request.mode!=='navigate'||request.method!=='GET')return

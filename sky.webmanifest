@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Sky",
   "short_name": "Sky",
-  "description": "Your tasks, nutrition, job search and goals.",
+  "description": "Your tasks, training, nutrition, job search and goals.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -26,6 +26,10 @@
     {
       "name": "On My Plate",
       "url": "/on-my-plate.html"
+    },
+    {
+      "name": "Training",
+      "url": "/health.html"
     },
     {
       "name": "Nutrition",

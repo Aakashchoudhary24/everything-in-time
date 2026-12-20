@@ -14,12 +14,13 @@
 <link rel="stylesheet" href="assets/css/sky.css">
 <link rel="stylesheet" href="assets/css/layout.css">
 <link rel="stylesheet" href="assets/css/nutrition.css">
+<link rel="stylesheet" href="assets/css/health.css">
 </head>
 <body>
 <sky-nav></sky-nav>
 <main id="food-log">
   <header>
-    <h1>Nutrition</h1>
+    <h1>Health</h1>
     <div class="dates">
       <button id="prev" aria-label="Previous day">‹</button>
       <input type="date" id="when" aria-label="Log date" required>
@@ -27,6 +28,7 @@
       <button id="today">Today</button>
     </div>
   </header>
+  <nav class="healthTabs" aria-label="Health"><a href="health.html">Training</a><a aria-current="page" href="nutrition.html">Nutrition</a><a href="health.html#history">History</a></nav>
   <p id="local" hidden>Device only · Sign in before logging for estimates and sync.</p>
   <div class="dashboard">
    <div>
