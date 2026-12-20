@@ -1,0 +1,43 @@
+{
+  "id": "/",
+  "name": "Sky",
+  "short_name": "Sky",
+  "description": "Your tasks, nutrition, job search and goals.",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#191919",
+  "theme_color": "#191919",
+  "icons": [
+    {
+      "src": "/assets/icons/sky-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/icons/sky-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "On My Plate",
+      "url": "/on-my-plate.html"
+    },
+    {
+      "name": "Nutrition",
+      "url": "/nutrition.html"
+    },
+    {
+      "name": "Job",
+      "url": "/job.html"
+    },
+    {
+      "name": "Everything, in time",
+      "url": "/everything-in-time.html"
+    }
+  ]
+}

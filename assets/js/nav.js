@@ -11,7 +11,7 @@ customElements.define('sky-nav', class extends HTMLElement {
   nav div{margin-left:auto;display:flex;gap:clamp(18px,3.3vw,68px)}
   div a{padding:9px 0;border-bottom:1px solid transparent}
   a:hover,a[aria-current]{color:var(--accent,#b04a26);border-color:currentColor}
-  #hamburger{display:none}
+  #hamburger,#install{display:none}
   @media(max-width:740px){
    nav{padding:14px 0;gap:8px}
    #hamburger{display:grid;place-items:center;margin-left:auto;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer}
@@ -19,6 +19,7 @@ customElements.define('sky-nav', class extends HTMLElement {
    #hamburger[aria-expanded=true] path{d:path("M5 5L19 19M19 5L5 19")}
    #links{display:none;position:absolute;top:calc(100% - 6px);right:0;min-width:min(224px,85vw);padding:10px;gap:2px;background:var(--paper,#202020);border:1px solid #8885;border-radius:20px;box-shadow:0 14px 38px #0003}
    #hamburger[aria-expanded=true]+#links{display:grid}
+   #install:not([hidden]){display:block;background:none;color:var(--accent,#d1ff66);border:0;text-align:left;font:inherit;padding:14px;cursor:pointer}
    #links a{padding:14px;border:0;border-radius:12px;font-size:16px}
    #links a:is([aria-current],:hover){background:#8882}
   }
@@ -42,7 +43,7 @@ customElements.define('sky-nav', class extends HTMLElement {
   </style><nav aria-label="Main"><a class="brand" href="./" aria-label="Sky home"><svg viewBox="-16 -16 32 32" aria-hidden="true">${Array.from({length:12},(_,i)=>'<path transform="rotate('+i*30+')" stroke="currentColor" stroke-width="3.6" d="M0 0V-16"/>').join('')}</svg>sky</a><button id="hamburger" aria-label="Page menu" aria-expanded="false" aria-controls="links"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5H21M3 12H21M3 19H21"/></svg></button><div id="links">${links.map(label=>{
    const path=label+'.html'
    return '<a href="'+path+'" '+(location.pathname.endsWith('/'+path)?'aria-current="page"':'')+'>'+label+'</a>'
-  }).join('')}</div><button id="cloud" aria-label="Sync and account" title="Sync and account"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19H6A5 5 0 0 1 5 9.1a7 7 0 0 1 13.4-.7A5.4 5.4 0 0 1 18 19H7Z"/></svg></button></nav>
+  }).join('')}<button id="install" type="button" hidden>Install Sky</button></div><button id="cloud" aria-label="Sync and account" title="Sync and account"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 19H6A5 5 0 0 1 5 9.1a7 7 0 0 1 13.4-.7A5.4 5.4 0 0 1 18 19H7Z"/></svg></button></nav>
   <dialog aria-label="Sync and account"><button class="close" aria-label="Close">×</button><h2>Sync and account</h2><output aria-live="polite"></output><p></p><div class="row" id="actions"></div><div class="row" id="backup"></div></dialog>`
   const toggle=root.querySelector('#hamburger')
   const expanded=()=>toggle.getAttribute('aria-expanded')==='true'
@@ -54,6 +55,18 @@ customElements.define('sky-nav', class extends HTMLElement {
   this.events?.abort()
   this.events=new AbortController()
   const opts={signal:this.events.signal}
+  const install=root.querySelector('#install')
+  window.addEventListener('beforeinstallprompt',event=>{
+   if(!matchMedia('(max-width:740px)').matches)return
+   event.preventDefault()
+   install.hidden=false
+   install.onclick=()=>{
+    install.hidden=true
+    event.prompt()
+    install.onclick=null
+   }
+  },opts)
+  window.addEventListener('appinstalled',()=>{install.hidden=true;install.onclick=null},opts)
   const dismiss=e=>{if(expanded()&&!e.composedPath().includes(toggle)&&!e.composedPath().includes(root.querySelector('#links')))close()}
   document.addEventListener('pointerdown',dismiss,opts)
   document.addEventListener('focusin',dismiss,opts)
@@ -64,3 +77,7 @@ customElements.define('sky-nav', class extends HTMLElement {
  }
  disconnectedCallback(){this.events?.abort()}
 })
+
+if('serviceWorker' in navigator){
+ navigator.serviceWorker.register('/sky-sw.js').catch(error=>console.warn('Sky worker unavailable',error))
+}
