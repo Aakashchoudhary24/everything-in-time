@@ -1,4 +1,4 @@
-import {trainingStore as store} from './plate.js'
+import {trainingStore as store, foodStore} from './plate.js'
 
 const plans=[
  ['Push 1','Shoulders → triceps → chest',[
@@ -84,7 +84,7 @@ function start(i,core){
  const plan=template(i)
  live={id:uid(),kind:'session',slot:i,name:plan.name,priority:plan.priority,start:Date.now(),rest:60,until:0,
  moves:[...plan.names.map(n=>exercise(n)),...(core?template(6).names.map(n=>exercise(n,true)):[])],cardio:{}}
- slot=null;openMoves.clear();save()
+ defaults(live);slot=null;openMoves.clear();save()
 }
 function preview(){
  const last=finished()[0],i=slot??(last?(last.slot+1)%6:0),plan=template(i)
@@ -136,7 +136,7 @@ function moveCard(parent,m,index){
  card.open=openMoves.has(index)
  card.ontoggle=()=>{if(card.isConnected)card.open?openMoves.add(index):openMoves.delete(index)}
  const title=el(card,'summary')
- el(title,'span',m.name)
+ el(title,'span',(m.core?'Core · ':'')+m.name)
  const count=recorded(m).length
  el(title,'b',count?count+' ✓':'+',count?'lime':'')
  const prior=previous(m,live.start),pb=best(prior)
@@ -147,7 +147,7 @@ function moveCard(parent,m,index){
  }).disabled=!!count
  button(controls,'Remove',()=>{
   if(count&&!confirm('Remove this exercise and its completed sets?'))return
-  live.moves.splice(index,1);openMoves.clear();save()
+  arrange(live,sequence(live).filter(x=>x!==m));openMoves.clear();save()
  })
  if(pb)el(card,'p','Last · '+recorded(prior[0]).map(r=>setText(r,m.unit)).join(' / ')+'   •   Best · '+setText(pb,m.unit))
  const labels=box(card,'set labels')
@@ -178,7 +178,135 @@ function moveCard(parent,m,index){
  button(bottom,'+ Set',()=>{m.sets.push({...blank(),kg:m.sets.at(-1)?.kg||''});openMoves.add(index);save()})
  if(pb&&recorded(m).some(r=>beats(r,pb)))el(bottom,'strong','New best','lime')
 }
+// A treadmill position counts the strength/core movements before it.
+// Older sessions stored only a moves array and a separate cardio object.
+function sequence(s){
+ const rows=s.moves.slice()
+ rows.splice(s.treadmillAt??rows.length,0,null)
+ return rows
+}
+function arrange(s,rows){
+ s.treadmillAt=rows.indexOf(null)
+ s.moves=rows.filter(Boolean)
+}
+function weightFor(s){
+ const day=new Date(s.start).toLocaleDateString('sv-SE',{timeZone:'Asia/Kolkata'})
+ const stats=foodStore.stats()
+ const latest=stats.filter(x=>x.kind==='checkin'&&x.day<=day&&+x.kg>0).sort((a,b)=>b.day.localeCompare(a.day))[0]
+ return latest?.kg||stats.find(x=>x.kind==='plan'&&x.since<=day)?.initialKg||''
+}
+const cardioFields=[['walk','Walk km'],['run','Run km'],['minutes','Treadmill min'],['incline','Peak incline %'],['speed','Top km/h'],['kcal','Display kcal']]
+const hasCardio=c=>cardioFields.some(([k])=>+c[k]>0)
+function defaults(s){
+ s.cardio??={}
+ s.burn??={}
+ s.burn.kg??=weightFor(s)
+ s.burn.min??=60
+ s.burn.met??=3.5
+}
+function calories(s){
+ const b=s.burn,c=s.cardio
+ const lift=setsOf(s).length&&+b.min>0&&+b.kg>0?Math.round(b.min*b.met*b.kg/60):null
+ const treadmill=+c.kcal>0?Math.round(+c.kcal):null
+ const missing=(setsOf(s).length>0&&lift===null)||(hasCardio(c)&&treadmill===null)
+ return {lift,treadmill,total:missing||lift===null&&treadmill===null?null:(lift||0)+(treadmill||0)}
+}
+const kcal=n=>n==null?'—':n+' kcal'
+function energy(panel,s){
+ const {lift,treadmill,total}=calories(s)
+ panel.replaceChildren()
+ el(panel,'small','Estimated gym burn')
+ el(panel,'strong',total===null?'Pending':'≈ '+kcal(total))
+ el(panel,'div','Lifting '+kcal(lift)+'  ·  Treadmill '+kcal(treadmill))
+ const b=s.burn
+ if(lift!==null)el(panel,'p',b.min+' min lifting · '+b.kg+' kg · '+b.met+' MET')
+ if(hasCardio(s.cardio)&&!treadmill)el(panel,'p','Add the treadmill display kcal to complete the total.')
+ if(setsOf(s).length&&lift===null)el(panel,'p','Enter lifting minutes and body weight.')
+ if(s.end&&lift&&Number(b.min)+Number(s.cardio.minutes||0)>(s.end-s.start)/60000+1)el(panel,'p','Logged minutes exceed the session timer. Check lifting time.')
+ el(panel,'p','Rough total including rest during lifting. Uses the console reading as entered. No change to your food target or deficit.')
+}
+function entryFields(parent,obj,fields,refresh){
+ const grid=box(parent,'fields')
+ for(const [key,label] of fields){
+  const l=el(grid,'label',label)
+  const input=el(l,'input')
+  input.type='number';input.min='0';input.step='any';input.inputMode='decimal'
+  input.placeholder='–';input.value=obj[key]??''
+  input.oninput=()=>{
+   if(+input.value<0)input.value=''
+   obj[key]=input.value
+   refresh()
+  }
+ }
+}
+function liftFields(parent,s,refresh){
+ el(parent,'h3','Lifting')
+ el(parent,'p','Count the entire lifting block with breaks, excluding the treadmill. Default 60 min. Adjust for this session.')
+ entryFields(parent,s.burn,[['min','Lifting min'],['kg','Body kg']],refresh)
+ choose(parent,'Average lifting intensity',[[3.5,'Standard · 3.5 MET'],[6,'Vigorous · 6 MET']],s.burn.met,v=>{s.burn.met=+v;refresh()})
+}
+function treadmillFields(parent,s,refresh){
+ el(parent,'h3','Treadmill')
+ el(parent,'p','Plan · '+target(s.slot))
+ entryFields(parent,s.cardio,cardioFields,refresh)
+}
+let reopened=null
+function customize(s,history=false){
+ const dialog=$('#sessionEditor')
+ const content=$('#sessionContent')
+ content.replaceChildren()
+ const copy=structuredClone(s)
+ defaults(copy)
+ const rows=sequence(copy)
+ const list=box(content,'order')
+ function paint(){
+  list.replaceChildren()
+  rows.forEach((m,i)=>{
+   const line=box(list,'row')
+   const name=m?.name||'Treadmill'
+   el(line,'span',name,m?'':'lime')
+   for(const delta of [-1,1]){
+    const j=i+delta
+    const b=button(line,delta<0?'↑':'↓',()=>{
+     rows.splice(j,0,rows.splice(i,1)[0])
+     paint()
+     list.children[j].scrollIntoView({block:'nearest'})
+    })
+    b.disabled=j<0||j>=rows.length
+    b.setAttribute('aria-label','Move '+name+(delta<0?' up':' down'))
+   }
+  })
+ }
+ paint()
+ if(history){
+  const preview=box(content,'energy')
+  const refresh=()=>energy(preview,copy)
+  liftFields(content,copy,refresh)
+  treadmillFields(content,copy,refresh)
+  refresh()
+ }
+ $('#sessionTitle').textContent=history?'Edit session':'Reorder session'
+ $('#sessionApply').onclick=()=>{
+  const current=sessionList().find(x=>x.id===copy.id)
+  if(!current||current.updated!==s.updated||current.end!==s.end){
+   dialog.close()
+   return alert('This workout changed. Reopen it to edit the latest version.')
+  }
+  arrange(copy,rows)
+  dialog.close()
+  if(history){
+   reopened=copy.id
+   store.save({...copy,updated:Date.now()})
+  }else{
+   live=copy;openMoves.clear();save()
+  }
+ }
+ dialog.showModal()
+}
+$('#sessionCancel').onclick=()=>$('#sessionEditor').close()
+
 function workout(){
+ defaults(live)
  const bar=box(root,'timer')
  const left=box(bar,'')
  el(left,'small',live.name+' · '+setsOf(live).length+' sets')
@@ -193,24 +321,28 @@ function workout(){
   const name=prompt('Exercise name')?.trim()
   if(!name)return
   let idx=live.moves.findIndex(m=>normal(m.name)===normal(name))
-  if(idx<0)idx=live.moves.push(exercise(name))-1
+  if(idx<0){
+   const rows=sequence(live)
+   const move=exercise(name)
+   rows.splice(rows.indexOf(null),0,move)
+   arrange(live,rows)
+   idx=live.moves.indexOf(move)
+   openMoves.clear()
+  }
   openMoves.add(idx);save();$('#move-'+idx)?.scrollIntoView({block:'center'})
  })
+ button(controls,'Reorder',()=>customize(live))
  el(root,'p',live.priority)
  el(root,'p','Dumbbells: kg per hand. Barbell: total kg. For one-sided work enter reps per side. Leave kg blank for bodyweight. Check Fail only if you reached failure.')
  const list=box(root,'moves')
- live.moves.forEach((m,i)=>{
-  if(m.core&&!live.moves[i-1]?.core)el(list,'h3','Core')
-  moveCard(list,m,i)
- })
- const cardio=box(root)
- el(cardio,'h3','Treadmill')
- el(cardio,'p','Plan · '+target(live.slot))
- const fields=box(cardio,'fields')
- for(const [key,name] of [['walk','Walk km'],['run','Run km'],['minutes','Total min'],['incline','Peak incline %'],['speed','Top km/h']]){
-  const l=el(fields,'label',name)
-  number(l,name,live.cardio[key],v=>live.cardio[key]=v)
+ const estimate=box(root,'energy')
+ const refresh=()=>{save(true);energy(estimate,live)}
+ for(const m of sequence(live)){
+  if(m)moveCard(list,m,live.moves.indexOf(m))
+  else treadmillFields(box(list),live,refresh)
  }
+ energy(estimate,live)
+ if(live.moves.length)liftFields(box(root),live,refresh)
  const end=box(root,'row toolbar')
  button(end,'Discard',()=>{
   if(confirm('Discard this workout without advancing the rotation?')){
@@ -218,10 +350,11 @@ function workout(){
   }
  })
  button(end,'Finish workout',()=>{
-  if(!setsOf(live).length&&!['walk','run','minutes'].some(k=>+live.cardio[k]>0))return alert('Complete a set or record cardio first.')
+  if(!setsOf(live).length&&!['walk','run','minutes','kcal'].some(k=>+live.cardio[k]>0))return alert('Complete a set or record cardio first.')
   const missed=live.moves.some(m=>m.sets.some(r=>!r.done&&(r.qty||r.kg||r.failure)))
   if(!confirm((missed?'Unchecked sets will be dropped. ':'')+'Finish '+live.name+' and advance to '+plans[(live.slot+1)%6][0]+'?'))return
   const result={...live,end:Date.now(),until:0,moves:live.moves.map(m=>({...m,sets:recorded(m)})).filter(m=>m.sets.length)}
+  result.treadmillAt=sequence(live).slice(0,sequence(live).indexOf(null)).filter(m=>recorded(m).length).length
   live=null;slot=null;openMoves.clear();store.save(result)
   location.hash='history'
   window.scrollTo(0,0)
@@ -229,17 +362,32 @@ function workout(){
  tick()
 }
 function summary(s,parent,compact=false){
+ s=structuredClone(s)
+ defaults(s)
  const panel=el(parent,'details','','block past')
  const title=el(panel,'summary')
- el(title,'strong',(compact?'Last · ':'')+s.name)
+ const head=box(title,'session-name')
+ el(head,'strong',(compact?'Last · ':'')+s.name)
+ const total=calories(s).total
+ if(total||hasCardio(s.cardio))el(head,'small',[total?'≈ '+kcal(total):'',hasCardio(s.cardio)?'Treadmill'+(+s.cardio.minutes?' · '+s.cardio.minutes+' min':''):''].filter(Boolean).join(' · '),'lime')
  el(title,'span',dateLabel(s.start))
  const sets=setsOf(s),prs=recordsFor(s)
  el(panel,'p',clock(Math.floor((s.end-s.start)/1000))+' · '+sets.length+' sets · '+sets.filter(r=>r.failure).length+' to failure')
  if(prs.length)el(panel,'p','New best · '+prs.map(m=>m.name).join(', '),'lime')
- const c=s.cardio
- const cardio=[['walk','km walk'],['run','km run'],['minutes','min'],['incline','% incline'],['speed','km/h peak']].filter(([k])=>+c[k]).map(([k,v])=>c[k]+' '+v)
- if(cardio.length)el(panel,'p',cardio.join(' · '))
- for(const m of s.moves){
+ energy(box(panel,'energy'),s)
+ button(panel,'Edit burn, treadmill & order',()=>customize(s,true))
+ for(const m of sequence(s)){
+  if(!m){
+   const treadmill=box(panel,'record treadmill')
+   el(treadmill,'strong','Treadmill','lime')
+   const grid=box(treadmill,'metrics')
+   for(const [key,name] of cardioFields){
+    const cell=box(grid,'')
+    el(cell,'small',name)
+    el(cell,'b',String(s.cardio[key]??'')||'—')
+   }
+   continue
+  }
   const data=box(panel,'record')
   el(data,'strong',m.name)
   el(data,'p',m.sets.map(r=>setText(r,m.unit)).join(' / '))
@@ -263,7 +411,7 @@ function render(force=false){
   const list=finished()
   if(live)button(root,'Resume '+live.name,()=>location.hash='','primary')
   if(!list.length)el(root,'p','Completed sessions will appear here.')
-  list.forEach((s,i)=>{summary(s,root).open=i===0})
+  list.forEach((s,i)=>{summary(s,root).open=reopened?s.id===reopened:i===0})
  }else if(live)workout()
  else preview()
  tick()

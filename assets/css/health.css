@@ -67,3 +67,29 @@
  #training button,#training select{padding:9px 12px}
 }
 @media(max-width:390px){#training .toolbar span{width:100%}#training .hero .row>*{width:100%;flex:auto;max-width:none}}
+
+#training .session-name small{display:block;letter-spacing:0;font-size:12px;margin-top:7px}
+#training .session-name{flex:1}
+#training .energy{background:#162216;border:1px solid #3c5033;border-radius:20px;padding:18px;margin:16px 0}
+#training .energy strong{display:block;font:500 clamp(28px,5vw,42px) Arial;letter-spacing:-.03em;color:var(--accent);margin:6px 0}
+#training .energy p{font-size:13px;margin:8px 0 0}
+#training .treadmill{background:#30322e;margin:16px 0;padding:16px;border-radius:18px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:16px}
+.metrics b{display:block;font:22px monospace;margin-top:6px}
+#training .metrics small{color:#cdd0c9;font-size:12px}
+#training .past>button{margin-bottom:14px}
+#sessionEditor{max-height:90dvh;padding:0 18px 0;overscroll-behavior:contain}
+#sessionEditor h2{padding:18px 0}
+#sessionEditor .order .row{padding:6px 0;border-bottom:1px solid #444;flex-wrap:nowrap}
+#sessionEditor .order span{flex:1;min-width:0}
+#sessionEditor .order button{min-width:44px;padding:6px;font-size:21px}
+#sessionEditor button:disabled{opacity:.25}
+#sessionEditor .buttons{position:sticky;bottom:0;background:#242424;padding:14px 0}
+#sessionEditor h3{margin-top:18px}
+#training .fields label{min-width:0}
+@media(max-width:520px){
+ #training .metrics{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #training .toolbar span{width:100%}
+ #training .toolbar{justify-content:flex-start}
+ #training .toolbar button,#training .toolbar select{font-size:14px;padding:8px}
+}
