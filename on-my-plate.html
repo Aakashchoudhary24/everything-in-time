@@ -22,8 +22,11 @@
 <label>Task<input id="title" required maxlength="150" placeholder="What’s on your plate?" autofocus></label>
 <label>Date<input type="date" id="when" required></label>
 <div class="line"><label>Start (optional)<input type="time" id="start"></label><label>End (optional)<input type="time" id="end"></label></div>
-<label>Category<select id="category"></select></label>
-<input hidden id="custom" placeholder="New category name" maxlength="32" aria-label="New category name">
+<label>Life area (optional)<select id="category"></select></label>
+<input hidden id="custom" placeholder="New area name" maxlength="32" aria-label="New area name">
+<label>Tags (optional, comma-separated)<input id="tags" maxlength="240" placeholder="backend, python" autocomplete="off"></label>
+<label>Goal (optional)<select id="goal"></select></label>
+<input hidden id="goal-name" maxlength="120" placeholder="e.g. Land my first developer job" aria-label="New task goal">
 <div id="subs"></div>
 <button id="plus" type="button">＋ Add subtask</button>
 <div class="line actions"><button type="button" id="delete">Delete</button><button class="primary">Save task</button></div>

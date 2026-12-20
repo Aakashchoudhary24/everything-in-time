@@ -8,10 +8,81 @@ const owner=()=>JSON.parse(localStorage.getItem(authKey)||'null')?.user?.id
 const user=owner(), storage='plate-v1-'+(user||'guest')
 const read=k=>JSON.parse(localStorage.getItem(k)||'{}')
 let records=read(storage),selected=today(),filter=0,client,busy=false,editing
-const palette=['#fef752','#9d6bce','#bcef4b','#b32580','#ffffff']
 const items=()=>Object.values(records).map(r=>r.item).filter(t=>!t.deleted&&t.scope!=="job"&&t.scope!=="food")
 const tasks=()=>items().filter(t=>t.date).sort((a,b)=>(a.start||'99').localeCompare(b.start||'99')||a.created-b.created)
-const categories=()=>[...new Set(['Personal','Work','Fitness','Study',...items().map(t=>t.cat)])]
+const areas=new Map([
+ ['Career','#9d6bce'],['Health','#bcef4b'],['Learning','#b32580'],
+ ['Finance','#8fd6c6'],['Relationships','#ffacbb'],['Personal','#fef752'],
+ ['Leisure','#9ecbff'],['Creation','#ffae72']
+])
+const aliases=new Map([['work','Career'],['job prep','Career'],['job','Career'],['study','Learning'],['fitness','Health']])
+for(const name of areas.keys())aliases.set(name.toLowerCase(),name)
+function areaOf(t){
+ const name=t?.cat?.trim()||''
+ return aliases.get(name.toLowerCase())??name
+}
+const categories=()=>[...new Set([...areas.keys(),...items().map(areaOf).filter(Boolean)])]
+function parseTags(text){
+ return [...new Set(text.split(/[,#\n]/).map(s=>s.trim().toLowerCase()).filter(Boolean))]
+}
+
+// Keep the board read-only here. Task snapshots preserve names even if a goal is removed.
+let boardNames=new Map(),loadedRevision
+function cachedBoard(){
+ return new Promise((resolve,reject)=>{
+  const req=indexedDB.open('everythingintime',1)
+  req.onupgradeneeded=()=>req.result.createObjectStore('board')
+  req.onerror=()=>reject(req.error)
+  req.onsuccess=()=>{
+   const db=req.result
+   const read=db.transaction('board').objectStore('board').get(user?'account:'+user:'goals')
+   db.close()
+   read.onsuccess=()=>resolve(read.result)
+   read.onerror=()=>reject(read.error)
+  }
+ })
+}
+function showBoard(cards){
+ boardNames=new Map((cards||[]).filter(g=>g.id&&g.title).map(g=>[g.id,g.title]))
+ if($('#editor').open)goalOptions($('#goal').value)
+ render()
+}
+async function loadBoard(){
+ const local=await cachedBoard().catch(()=>null)
+ if(local?.dirty)loadedRevision=undefined
+ if(owner()!==user)return
+ if(!user||local?.dirty||loadedRevision===undefined)showBoard(user?local?.goals:local)
+ if(!user||local?.dirty)return
+ try{
+  const session=await connectSky()
+  if(session?.user.id!==user)return
+  const table=window.skyClient().from('eit_boards')
+  const {data,error}=await table.select('revision').eq('owner_id',user).maybeSingle()
+  if(error||!data||data.revision===loadedRevision)return
+  if(data.revision===local?.version){
+   loadedRevision=data.revision
+   showBoard(local.goals)
+   return
+  }
+  const result=await window.skyClient().from('eit_boards').select('cards').eq('owner_id',user).maybeSingle()
+  if(!result.error&&result.data&&owner()===user){
+   loadedRevision=data.revision
+   showBoard(result.data.cards)
+  }
+ }catch{ /* Offline users can still link cached goals. */ }
+}
+function goalOptions(value){
+ const select=$('#goal')
+ const names=new Map(boardNames)
+ for(const t of [editing,...tasks()]){
+  if(t?.goalId&&!names.has(t.goalId))names.set(t.goalId,t.goalTitle)
+ }
+ select.replaceChildren(new Option('No goal',''))
+ for(const [id,title] of names)select.add(new Option(title,id))
+ select.add(new Option('＋ Name a goal for tasks','new'))
+ select.value=value||''
+ $('#goal-name').hidden=select.value!=='new'
+}
 function make(tag,parent,text,cls){
  const el=document.createElement(tag)
  if(text!==undefined)el.textContent=text
@@ -122,14 +193,15 @@ function render(){
  const cards=$('#cards');cards.replaceChildren()
  for(const t of list.filter(t=>!filter||t.done===(filter===2))){
   const card=make('article',cards,undefined,t.done?'done':'')
-  const shade=palette[categories().indexOf(t.cat)%palette.length]
+  const area=areaOf(t)
+  const shade=areas.get(area)||'#ffffff'
   card.style.background=shade
   if(shade==='#b32580')card.classList.add('berry')
   if(t.subs.length>2||t.title.length>50||t.subs.some(s=>s.title.length>40))card.classList.add('long')
   const row=make('div',card,undefined,'line')
   const toggle=btn(row,t.done?'✓':'',()=>save({...t,done:!t.done,subs:t.subs.map(s=>({...s,done:!t.done}))}),'check')
   toggle.ariaLabel=(t.done?'Reopen ':'Complete ')+t.title
-  make('span',row,t.cat)
+  if(area)make('span',row,area)
   if(t.start||t.end){
    card.classList.add('timed')
    const times=make('div',card,undefined,'times')
@@ -141,6 +213,12 @@ function render(){
   }
   btn(row,'↗',()=>edit(t),'edit').ariaLabel='Edit '+t.title
   make('h2',card,t.title)
+  if(t.goalId||t.tags?.length){
+   const meta=make('div',card,undefined,'metadata')
+   if(t.goalId)make('span',meta,'↳ '+(boardNames.get(t.goalId)||t.goalTitle),'target')
+   for(const tag of t.tags||[])make('span',meta,'#'+tag)
+   if(t.tags?.length>3||t.goalId)card.classList.add('long')
+  }
   if(t.subs.length)make('small',card,t.subs.filter(s=>s.done).length+' / '+t.subs.length+' subtasks')
   t.subs.forEach((s,i)=>{
    const l=make('label',card),box=make('input',l)
@@ -171,9 +249,12 @@ function edit(t){
  $('#when').value=t?.date||selected
  for(const k of ['start','end'])$('#'+k).value=t?.[k]||''
  const cat=$('#category')
- cat.replaceChildren(...categories().map(c=>new Option(c,c)),new Option('＋ New category',''))
- cat.value=t?.cat||'Personal'
+ cat.replaceChildren(new Option('No area',''),...categories().map(c=>new Option(c,c)),new Option('＋ New area','__add__'))
+ cat.value=areaOf(t)
  $('#custom').value='';cat.onchange()
+ $('#tags').value=(t?.tags||[]).join(', ')
+ $('#goal-name').value=''
+ goalOptions(t?.goalId)
  $('#subs').replaceChildren();t?.subs.forEach(addSub)
  $('#editor').showModal()
 }
@@ -203,21 +284,33 @@ function setup(){
    save({id:editing.id,deleted:true});$('#editor').close()
   }
  }
+ $('#goal').onchange=()=>{
+  $('#goal-name').hidden=$('#goal').value!=='new'
+  if(!$('#goal-name').hidden)$('#goal-name').focus()
+ }
  $('#category').onchange=()=>{
-  $('#custom').hidden=!!$('#category').value
+  $('#custom').hidden=$('#category').value!=='__add__'
   if(!$('#custom').hidden)$('#custom').focus()
  }
  $('#editor form').onsubmit=e=>{
   e.preventDefault()
-  const title=$('#title').value.trim(),cat=$('#category').value||$('#custom').value.trim()
-  if(!title||!cat)return alert('Enter a task and category.')
+  const title=$('#title').value.trim()
+  const custom=$('#category').value==='__add__'
+  const cat=areaOf({cat:custom?$('#custom').value:$('#category').value})
+  if(!title)return alert('Enter a task.')
+  if(custom&&(!cat||cat==='__add__'))return alert('Enter an area or select No area.')
+  const tags=parseTags($('#tags').value)
+  const choice=$('#goal').value
+  const goalId=choice==='new'?uid():choice
+  const goalTitle=choice==='new'?$('#goal-name').value.trim():choice?$('#goal').selectedOptions[0].text:''
+  if(goalId&&!goalTitle)return alert('Name your goal or select No goal.')
   const start=$('#start').value,end=$('#end').value
   if(start&&end&&start>=end)return alert('End time must be after start time.')
   const subs=Array.from($('#subs').children,row=>({title:row.children[1].value.trim(),done:row.children[0].checked})).filter(s=>s.title)
   const done=subs.length?subs.every(s=>s.done):editing?.done||false
   selected=$('#when').value;filter=0
-  const task={id:editing?.id||uid(),created:editing?.created||Date.now(),title,date:selected,start,end,cat,done,subs}
-  if(!categories().includes(cat))save({id:uid(),cat},task)
+  const task={...editing,id:editing?.id||uid(),created:editing?.created||Date.now(),title,date:selected,start,end,cat,tags,goalId,goalTitle,done,subs}
+  if(cat&&!categories().includes(cat))save({id:uid(),cat},task)
   else save(task)
   $('#editor').close()
  }
@@ -240,7 +333,11 @@ function setup(){
   })
  }
 }
-if($('#day'))setup()
+if($('#day')){
+ setup()
+ loadBoard()
+ window.addEventListener('focus',loadBoard)
+}
 render()
 let last=today()
 setInterval(()=>{

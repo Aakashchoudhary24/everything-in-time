@@ -74,3 +74,9 @@ article.timed h2{padding-left:46px;min-height:108px}
  #cards article:not(.long){position:sticky;top:8px}
  #cards article:has(:focus-visible){z-index:1}
 }
+
+.metadata{display:flex;gap:6px;flex-wrap:wrap;margin:16px 0;font-size:14px}
+.metadata span{max-width:100%;border:1px solid currentColor;border-radius:18px;padding:5px 10px}
+.metadata .target{width:100%;border:0;padding:0;margin-bottom:4px;font-size:16px}
+#editor select{max-width:100%;text-overflow:ellipsis}
+#editor .actions{position:sticky;bottom:-26px;background:#242424;padding:12px 0}
