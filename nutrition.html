@@ -1,8 +1,39 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content='width=device-width,initial-scale=1'><title>Nutrition · sky</title>
-<link rel=stylesheet href="assets/css/sky.css">
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nutrition · sky</title>
+<link rel="stylesheet" href="assets/css/sky.css">
 <link rel="stylesheet" href="assets/css/layout.css">
-<body><sky-nav></sky-nav>
+<link rel="stylesheet" href="assets/css/nutrition.css">
+</head>
+<body>
+<sky-nav></sky-nav>
+<main id="food-log">
+  <header>
+    <h1>Nutrition</h1>
+    <div class="dates">
+      <button id="prev" aria-label="Previous day">‹</button>
+      <input type="date" id="when" aria-label="Log date" required>
+      <button id="next" aria-label="Next day">›</button>
+      <button id="today">Today</button>
+    </div>
+  </header>
+  <form>
+    <label>Food<input id="food" placeholder="e.g. Boiled eggs" required maxlength="120" pattern=".*\S.*"></label>
+    <label>Amount<input id="amount" placeholder="3, half a bowl, 200 g…" required maxlength="100" pattern=".*\S.*"></label>
+    <label>Time eaten<input id="time" type="time" required></label>
+    <button class="primary">+ Add entry</button>
+    <button type="button" id="cancel" hidden>Cancel</button>
+  </form>
+  <p id="local" hidden>Saved on this device only. Sign in before logging to sync across devices.</p>
+  <div class="summary" aria-live="polite"><h2></h2><span id="count"></span></div>
+  <ol></ol>
+  <p id="empty">No food logged for this day.</p>
+</main>
 <script src="assets/js/nav.js"></script>
 <script src="assets/js/sync.js"></script>
-<script type="module" src="assets/js/plate.js"></script><h1>Nutrition</h1><p>Coming soon</p>
-</body></html>
+<script type="module" src="assets/js/nutrition.js"></script>
+</body>
+</html>

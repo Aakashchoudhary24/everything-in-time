@@ -9,7 +9,7 @@ const user=owner(), storage='plate-v1-'+(user||'guest')
 const read=k=>JSON.parse(localStorage.getItem(k)||'{}')
 let records=read(storage),selected=today(),filter=0,client,busy=false,editing
 const palette=['#fef752','#9d6bce','#bcef4b','#b32580','#ffffff']
-const items=()=>Object.values(records).map(r=>r.item).filter(t=>!t.deleted&&t.scope!=="job")
+const items=()=>Object.values(records).map(r=>r.item).filter(t=>!t.deleted&&t.scope!=="job"&&t.scope!=="food")
 const tasks=()=>items().filter(t=>t.date).sort((a,b)=>(a.start||'99').localeCompare(b.start||'99')||a.created-b.created)
 const categories=()=>[...new Set(['Personal','Work','Fitness','Study',...items().map(t=>t.cat)])]
 function make(tag,parent,text,cls){
@@ -51,8 +51,8 @@ async function sync(){
    }
    persist();render()
   }while(Object.values(records).some(r=>r.pending))
-  status('Tasks and jobs synced')
- }catch{status('Tasks and jobs saved locally · Sync paused')}
+  status('Tasks, jobs and food synced')
+ }catch{status('Tasks, jobs and food saved locally · Sync paused')}
  finally{busy=false}
 }
 function selectDay(value){
@@ -95,7 +95,13 @@ window.jobStore={
  guest:()=>user?jobItems(read('plate-v1-guest')):[],
  save:changes=>save(...changes.map(item=>({...item,scope:'job'})))
 }
+export const foodStore={
+ signedIn:!!user,
+ list:()=>Object.values(records).map(r=>r.item).filter(t=>t.scope==='food'&&!t.deleted),
+ save:item=>save({...item,scope:'food'})
+}
 function render(){
+ if($('#food-log')){window.dispatchEvent(new Event('fooddata'));return}
  if($('#sections')){window.dispatchEvent(new Event('jobdata'));return}
  const day=$('#day')?selected:today(),list=tasks().filter(t=>t.date===day)
  const count=list.filter(t=>t.done).length,percent=list.length?100*count/list.length:0
@@ -226,7 +232,7 @@ function setup(){
   $('#past').showModal()
  }
  if(user){
-  const local=Object.values(read('plate-v1-guest')).map(r=>r.item).filter(t=>!t.deleted&&t.scope!=="job"&&!records[t.id])
+  const local=Object.values(read('plate-v1-guest')).map(r=>r.item).filter(t=>!t.deleted&&t.scope!=="job"&&t.scope!=="food"&&!records[t.id])
   if(local.some(t=>t.date))btn($('main'),'Import device tasks',e=>{
    if(confirm('Copy local tasks and categories to your signed-in account?')){
     save(...local.filter(t=>!records[t.id]));e.target.remove()
@@ -255,9 +261,9 @@ window.syncTasks=async()=>{
  client=window.skyClient()
  await sync()
 }
-if(user&&($('#day')||$('#progress')||$('#sections'))){
+if(user&&($('#day')||$('#progress')||$('#sections')||$('#food-log'))){
  status('Connecting…')
- window.syncTasks().catch(()=>status('Tasks and jobs saved locally · Sync paused'))
+ window.syncTasks().catch(()=>status('Tasks, jobs and food saved locally · Sync paused'))
  window.addEventListener('online',sync)
  window.addEventListener('focus',sync)
  setInterval(()=>{if(!document.hidden)sync()},30000)

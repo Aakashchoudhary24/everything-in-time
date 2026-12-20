@@ -248,7 +248,7 @@ async function syncPanel(){
  try{session=await connectSky();paintState()}catch{out.textContent='Cloud unavailable. Reconnect and try again.'}
  if(session){
   if(!goalState&&!taskState)out.textContent='Signed in'
-  message.textContent=session.user.email+' · Tasks, jobs and goals sync with this account.'
+  message.textContent=session.user.email+' · Tasks, jobs, food and goals sync with this account.'
   action(actions,'Sync now',async()=>{
    actions.inert=true;out.textContent='Syncing…'
    try{
