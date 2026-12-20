@@ -8,7 +8,7 @@ const owner=()=>JSON.parse(localStorage.getItem(authKey)||'null')?.user?.id
 const user=owner(), storage='plate-v1-'+(user||'guest')
 const read=k=>JSON.parse(localStorage.getItem(k)||'{}')
 let records=read(storage),selected=today(),filter=0,client,busy=false,editing
-const items=()=>Object.values(records).map(r=>r.item).filter(t=>!t.deleted&&t.scope!=="job"&&t.scope!=="food")
+const items=()=>Object.values(records).map(r=>r.item).filter(t=>!t.deleted&&t.scope!=="job"&&t.scope!=="food"&&t.scope!=="nutrition")
 const tasks=()=>items().filter(t=>t.date).sort((a,b)=>(a.start||'99').localeCompare(b.start||'99')||a.created-b.created)
 const areas=new Map([
  ['Career','#9d6bce'],['Health','#bcef4b'],['Learning','#b32580'],
@@ -168,6 +168,8 @@ window.jobStore={
 }
 export const foodStore={
  signedIn:!!user,
+ stats:()=>Object.values(records).map(r=>r.item).filter(t=>t.scope==='nutrition'&&!t.deleted),
+ checkin:item=>save({...item,scope:'nutrition',kind:'checkin'}),
  list:()=>Object.values(records).map(r=>r.item).filter(t=>t.scope==='food'&&!t.deleted),
  save:item=>save({...item,scope:'food'})
 }
@@ -325,7 +327,7 @@ function setup(){
   $('#past').showModal()
  }
  if(user){
-  const local=Object.values(read('plate-v1-guest')).map(r=>r.item).filter(t=>!t.deleted&&t.scope!=="job"&&t.scope!=="food"&&!records[t.id])
+  const local=Object.values(read('plate-v1-guest')).map(r=>r.item).filter(t=>!t.deleted&&t.scope!=="job"&&t.scope!=="food"&&t.scope!=="nutrition"&&!records[t.id])
   if(local.some(t=>t.date))btn($('main'),'Import device tasks',e=>{
    if(confirm('Copy local tasks and categories to your signed-in account?')){
     save(...local.filter(t=>!records[t.id]));e.target.remove()

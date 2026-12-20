@@ -27,17 +27,39 @@
       <button id="today">Today</button>
     </div>
   </header>
-  <form>
+  <p id="local" hidden>Device only · Sign in before logging for estimates and sync.</p>
+  <div class="dashboard">
+   <div>
+    <section class="panel">
+     <div class="top"><span id="caption">Estimated intake</span><div id="period"><button data-days="1">Day</button><button data-days="7">7D</button><button data-days="30">30D</button></div></div>
+     <div class="readout"><div id="digits" role="img"></div><span>kcal</span></div>
+     <div class="pair"><div>Daily target<b id="target"></b></div><div id="left"></div></div>
+     <progress id="energy" aria-label="Energy target"></progress>
+     <div id="macros"></div>
+     <p id="coverage"></p>
+    </section>
+    <section id="balance"><div class="top"><span>Energy balance</span><span id="maintenance"></span></div><strong id="result"></strong><div id="reason"></div></section>
+    <section class="panel"><div class="top">Morning weight <span id="goal"></span></div>
+     <form id="weigh"><input type="number" inputmode="decimal" step="0.1" min="1" max="600" required aria-label="Morning weight in kilograms" placeholder="Weight in kg"><button>Save kg</button></form>
+     <div id="chart"></div><p id="trend"></p></section>
+   </div>
+   <section class="panel log">
+    <div class="summary"><h2></h2><span id="count"></span></div>
+    <button id="add">＋ Log food</button>
+    <ol></ol>
+    <p id="empty">No food logged for this day.</p>
+    <label id="finish"><input type="checkbox"> All food and drinks logged</label>
+    <p id="review">Estimates arrive at 6 AM IST for the previous day. Tap a meal’s estimate for portion assumptions.</p>
+   </section>
+  </div>
+  <dialog id="entry"><h2>Log food</h2><form id="meal">
     <label>Food<input id="food" placeholder="e.g. Boiled eggs" required maxlength="120" pattern=".*\S.*"></label>
     <label>Amount<input id="amount" placeholder="3, half a bowl, 200 g…" required maxlength="100" pattern=".*\S.*"></label>
     <label>Time eaten<input id="time" type="time" required></label>
     <button class="primary">+ Add entry</button>
-    <button type="button" id="cancel" hidden>Cancel</button>
+    <button type="button" id="cancel">Cancel</button>
   </form>
-  <p id="local" hidden>Saved on this device only. Sign in before logging to sync across devices.</p>
-  <div class="summary" aria-live="polite"><h2></h2><span id="count"></span></div>
-  <ol></ol>
-  <p id="empty">No food logged for this day.</p>
+  </dialog>
 </main>
 <script src="assets/js/nav.js"></script>
 <script src="assets/js/sync.js"></script>
