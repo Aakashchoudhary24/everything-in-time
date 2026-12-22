@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-21",
+  "updated": "2026-12-22",
   "open": [
     {
       "group": "Defence & uniformed",
@@ -8,7 +8,7 @@
       "stage": "Final year possible",
       "details": "INA requires an engineering degree. Final-year applicants need a college or university certificate at SSB confirming they can provide degree proof by the deadline. Proof due 13 Nov 2027 for AFA, 1 Jan 2028 for IMA and INA, 1 Apr 2028 for OTA. Check academy age, physical and medical standards.",
       "source": "https://upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf",
-      "window": "Apply by 22 Dec 2026 · Exam 11 Apr 2027",
+      "window": "Apply by 22 Dec 2026, 6 pm IST · Exam 11 Apr 2027",
       "status": "Notice issued",
       "apply": "https://upsconline.nic.in/",
       "opens": "2026-12-02",
@@ -102,9 +102,9 @@
       "org": "BARC",
       "role": "OCES / DGFS · Computer Science",
       "stage": "Final year possible",
-      "details": "CSE accepted. Check 60% aggregate or equivalent, CBT or eligible GATE CS score and medical fitness. Complete academic requirements before 31 Jul 2027. OCES proof due 31 Dec 2027. DGFS follows institute deadlines. The application portal moved its launch to 21 Dec. Closing time unconfirmed.",
-      "source": "https://barc.gov.in/careers/vacancy30.pdf",
-      "window": "Portal scheduled for 21 Dec 2026 afternoon · Apply by 12 Jan 2027",
+      "details": "CSE accepted. Check 60% aggregate or equivalent, CBT or eligible GATE CS score and medical fitness. Complete academic requirements before 31 Jul 2027. OCES proof due 31 Dec 2027. DGFS follows institute deadlines. The portal lists 21 Dec as the start but still displays an opening-soon message. Confirm registration availability. No closing hour published.",
+      "source": "https://www.barcocesexam.in/engineering/index.html",
+      "window": "Registration listed for 21 Dec 2026–12 Jan 2027 · CBT 13–14 Mar 2027 (tentative)",
       "status": "Notice issued"
     },
     {
@@ -134,7 +134,7 @@
       "stage": "Final year possible",
       "details": "INA requires an engineering degree. Final-year applicants need a college or university certificate at SSB confirming they can provide degree proof by the deadline. Proof due 13 Nov 2027 for AFA, 1 Jan 2028 for IMA and INA, 1 Apr 2028 for OTA. Check academy age, physical and medical standards.",
       "source": "https://upsc.gov.in/uploads/2026/09/Notif-CDSE-I-27-Engl-02122027.pdf",
-      "window": "Apply by 22 Dec 2026 · Exam 11 Apr 2027",
+      "window": "Apply by 22 Dec 2026, 6 pm IST · Exam 11 Apr 2027",
       "status": "Notice issued"
     },
     {
@@ -274,6 +274,16 @@
       "stage": "Degree by cutoff",
       "details": "Check aggregate across semesters, conversion rules and attempt limits.",
       "source": "https://opportunities.rbi.org.in/",
+      "window": "Check throughout 2027",
+      "status": "Watchlist"
+    },
+    {
+      "group": "Banking & regulators",
+      "org": "RBI",
+      "role": "Grade A · General",
+      "stage": "Degree by cutoff",
+      "details": "Watch for a fresh 2027 notice. The 2026 cycle required a degree by 1 Dec 2026 and 55% aggregate for the undergraduate route. Recheck age, marks and result cutoff for the next cycle.",
+      "source": "https://www.rbi.org.in/Scripts/bs_viewcontent.aspx?Id=5241",
       "window": "Check throughout 2027",
       "status": "Watchlist"
     },
