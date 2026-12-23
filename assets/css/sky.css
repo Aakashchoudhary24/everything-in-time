@@ -11,8 +11,9 @@ canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
 .home main::before{content:"";position:absolute;inset:-5% -2%;background:#030604a6;filter:blur(24px);z-index:-1;pointer-events:none}
 #date,.caption,#time{font:clamp(12px,1.1vw,18px) monospace;letter-spacing:.055em;text-transform:uppercase}
 .countdown{position:relative;margin:clamp(14px,2vw,32px) 0}
-.countdown pre{margin:0;font:bold min(1.27vw,3vh,27px)/.91 monospace;letter-spacing:0}
-.countdown b,.caption{color:var(--accent)}
+.digits{display:flex;align-items:center;font:500 min(12.8vw,21vh,218px)/.9 Arial,sans-serif;font-variant-numeric:tabular-nums;letter-spacing:-.035em;margin-left:-.035em;text-shadow:0 2px 16px #0008}
+.digits i{font:inherit;font-size:.72em;letter-spacing:0;margin:0 .065em 0 .12em;transform:translateY(-.05em)}
+.digits i,.caption{color:var(--accent)}
 .caption{letter-spacing:.16em}
 .remaining{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #time{margin-left:auto;margin-right:16px;text-shadow:0 1px 5px black}
@@ -29,7 +30,7 @@ label{display:block;margin:16px 0;font-size:14px}
 input,select{width:100%;min-width:0;display:block;margin-top:6px;border:1px solid #555;border-radius:12px;background:#181818;padding:12px;font-size:16px;color-scheme:dark;accent-color:var(--accent)}
 p{color:#bcbcb8;font-size:14px}
 @media(max-width:740px){
- .countdown pre{font-size:min(1.95vw,3vh)}
+ .digits{font-size:min(20.5vw,18vh)}
  .home main{transform:translateY(-20vh)}
 }
 @media(max-height:520px){.home main{transform:none}.countdown{margin:10px 0}}
