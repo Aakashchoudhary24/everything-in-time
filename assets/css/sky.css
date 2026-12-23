@@ -7,10 +7,15 @@ button:hover,footer a:hover{border-color:currentColor}
 button.primary{background:var(--accent);color:#141414;border:0}
 .home{background:#070a09;display:flex;flex-direction:column;height:100dvh;min-height:360px}
 canvas{position:fixed;inset:0;width:100%;height:100%;z-index:-1}
-.home main{margin:auto 0;transform:translateY(-6vh);text-shadow:0 3px 30px #0006}
-#date{font:clamp(13px,1.25vw,21px) monospace;letter-spacing:.055em;text-transform:uppercase;margin:0 0 1vw .5vw}
-.clock{display:flex;align-items:baseline;font-size:clamp(80px,12vw,228px);letter-spacing:-.076em;line-height:1;margin-left:-.035em}
-#seconds{font: .19em monospace;color:var(--accent);letter-spacing:-.04em;margin-left:.55em}
+.home main{margin:auto 0;transform:translateY(-5vh);position:relative;width:fit-content;text-shadow:0 1px 5px #000}
+.home main::before{content:"";position:absolute;inset:-5% -2%;background:#030604a6;filter:blur(24px);z-index:-1;pointer-events:none}
+#date,.caption,#time{font:clamp(12px,1.1vw,18px) monospace;letter-spacing:.055em;text-transform:uppercase}
+.countdown{position:relative;margin:clamp(14px,2vw,32px) 0}
+.countdown pre{margin:0;font:bold min(1.27vw,3vh,27px)/.91 monospace;letter-spacing:0}
+.countdown b,.caption{color:var(--accent)}
+.caption{letter-spacing:.16em}
+.remaining{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#time{margin-left:auto;margin-right:16px;text-shadow:0 1px 5px black}
 footer{display:flex;align-items:center;justify-content:space-between;padding:0 0 max(4vh,20px)}
 footer a,footer button{background:#0c110eb3;backdrop-filter:blur(8px);font-size:14px;height:46px}
 #ring{width:17px;height:17px;background:conic-gradient(var(--accent) var(--done,0%),#ffffff55 0);border-radius:50%;mask:radial-gradient(transparent 46%,black 48%)}
@@ -23,5 +28,9 @@ h2{margin:6px 0 26px;letter-spacing:-.04em}
 label{display:block;margin:16px 0;font-size:14px}
 input,select{width:100%;min-width:0;display:block;margin-top:6px;border:1px solid #555;border-radius:12px;background:#181818;padding:12px;font-size:16px;color-scheme:dark;accent-color:var(--accent)}
 p{color:#bcbcb8;font-size:14px}
-@media(max-width:700px){.clock{font-size:23vw}.home main{transform:translateY(-18vh)}#date{margin-bottom:10px}}
-@media(max-height:520px){.home main{transform:none}.clock{font-size:16vh}}
+@media(max-width:740px){
+ .countdown pre{font-size:min(1.95vw,3vh)}
+ .home main{transform:translateY(-20vh)}
+}
+@media(max-height:520px){.home main{transform:none}.countdown{margin:10px 0}}
+@media(max-width:360px){footer a{padding:8px;gap:6px;font-size:12px}#time{margin-right:8px}}

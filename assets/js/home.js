@@ -1,12 +1,41 @@
 if(/access_token=|[?&]code=|error_description=/.test(location.search+location.hash))location.replace('everything-in-time.html'+location.search+location.hash)
 const get=s=>document.querySelector(s)
+// Each digit is a five-column stencil, drawn two characters wide per cell.
+const digits=[
+ ['01110','10001','10001','10001','10001','10001','01110'],
+ ['00100','01100','00100','00100','00100','00100','01110'],
+ ['01110','10001','00001','00010','00100','01000','11111'],
+ ['11110','00001','00001','01110','00001','00001','11110'],
+ ['00010','00110','01010','10010','11111','00010','00010'],
+ ['11111','10000','10000','11110','00001','00001','11110'],
+ ['01110','10000','10000','11110','10001','10001','01110'],
+ ['11111','00001','00010','00100','01000','01000','01000'],
+ ['01110','10001','10001','01110','10001','10001','01110'],
+ ['01110','10001','10001','01111','00001','00001','01110']
+]
+function renderTimer(value){
+ return digits[0].map((_,row)=>Array.from(value,ch=>{
+  if(ch===':')return row===2||row===4?'<b>@@</b>':'  '
+  return digits[ch][row].replaceAll('0','  ').replaceAll('1','@#')
+ }).join(' ')).join('\n')
+}
+const dateFormat=new Intl.DateTimeFormat('en-GB',{weekday:'long',day:'numeric',month:'long'})
 function tick(){
  const now=new Date()
- get('#date').textContent=now.toLocaleDateString('en-GB',{weekday:'long',day:'numeric',month:'long'})
+ const midnight=new Date(now)
+ midnight.setHours(24,0,0,0)
+ const left=Math.ceil((midnight-now)/1000)
+ const parts=[Math.floor(left/3600),Math.floor(left/60)%60,left%60]
+ const value=parts.map(n=>String(n).padStart(2,'0')).join(':')
+ get('#date').textContent=dateFormat.format(now)
  get('#time').textContent=now.toTimeString().slice(0,5)
- get('#seconds').textContent=now.toTimeString().slice(6,8)
+ get('.countdown pre').innerHTML=renderTimer(value)
+ get('.remaining').textContent=parts[0]+' hours '+parts[1]+' minutes '+parts[2]+' seconds'
 }
-tick();setInterval(tick,1000)
+tick()
+setInterval(tick,1000)
+document.addEventListener('visibilitychange',tick)
+window.addEventListener('pageshow',tick)
 const picture=new Image(),canvas=get('canvas'),slider=get('#size')
 slider.value=localStorage.skySize||9
 picture.onload=draw
