@@ -1,6 +1,36 @@
 {
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "jobs": [
+    {
+      "company": "JotPsych",
+      "role": "Product Engineer",
+      "type": "Contract",
+      "pay": "US$3,500–5,500/month (India)",
+      "amount": 3500,
+      "unit": "USD/month",
+      "fit": 8,
+      "match": "Remote in India. Build full-stack features with AI coding agents, from UI to database and prompts.",
+      "gap": "Full-time contract with four hours of US Eastern overlap daily, customer calls and frequent weekend work.",
+      "posted": "",
+      "added": "2026-12-24",
+      "expires": "",
+      "url": "https://jotpsych.com/careers-engineer-remote"
+    },
+    {
+      "company": "Vortizo AI",
+      "role": "Data Analytics Intern",
+      "type": "Internship",
+      "pay": "₹35,000/month",
+      "amount": 35000,
+      "unit": "INR/month",
+      "fit": 7,
+      "match": "Remote internship open to students and freshers. Clean datasets, validate results and report trends.",
+      "gap": "Six months. Requires spreadsheet skills. Registration closes at midnight IST as 8 January begins.",
+      "posted": "",
+      "added": "2026-12-24",
+      "expires": "2027-01-08",
+      "url": "https://unstop.com/internships/data-analytics-internship-vortizo-ai-1850804"
+    },
     {
       "company": "Zenotalent",
       "role": "Python Developer Intern",
