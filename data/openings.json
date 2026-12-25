@@ -1,6 +1,36 @@
 {
-  "updated": "2026-12-24",
+  "updated": "2026-12-25",
   "jobs": [
+    {
+      "company": "HRise",
+      "role": "AI Product Intern, Agentic Colleagues",
+      "type": "Internship",
+      "pay": "₹35,000/month",
+      "amount": 35000,
+      "unit": "INR/month",
+      "fit": 9,
+      "match": "Build and test AI agents remotely with Python, LLM APIs, retrieval and evaluation. Engineering students welcome.",
+      "gap": "Six months. IIT or comparable college required, 8.0 CGPA preferred. Closes at 00:00 IST on 6 January.",
+      "posted": "",
+      "added": "2026-12-25",
+      "expires": "2027-01-06",
+      "url": "https://unstop.com/internships/ai-product-internship-hrise-1884143"
+    },
+    {
+      "company": "SKT AI LABS",
+      "role": "Frontend Engineer",
+      "type": "Internship",
+      "pay": "US$13k–34k/year",
+      "amount": 13000,
+      "unit": "USD/year",
+      "fit": 9,
+      "match": "Worldwide remote React and TypeScript internship. Personal projects count and freshers can apply.",
+      "gap": "Account must be at least seven days old. Confirm internship duration and monthly payout.",
+      "posted": "2026-12-25",
+      "added": "2026-12-25",
+      "expires": "",
+      "url": "https://wellfound.com/jobs/5389624-frontend-engineer"
+    },
     {
       "company": "JotPsych",
       "role": "Product Engineer",
@@ -133,23 +163,8 @@
       "gap": "Six months. Specific framework and hours unspecified. Deadline at 00:00 IST.",
       "posted": "",
       "added": "2026-12-22",
-      "expires": "2026-12-25",
+      "expires": "2026-12-28",
       "url": "https://unstop.com/internships/full-stack-internship-zenotalent-1857275"
-    },
-    {
-      "company": "Zenotalent",
-      "role": "AI Intern",
-      "type": "Internship",
-      "pay": "₹35,000/month",
-      "amount": 35000,
-      "unit": "INR/month",
-      "fit": 9,
-      "match": "Evaluate AI workflows, prepare data and document experiments. Students welcome.",
-      "gap": "Six months. Model stack unspecified. Deadline at 00:00 IST.",
-      "posted": "",
-      "added": "2026-12-22",
-      "expires": "2026-12-25",
-      "url": "https://unstop.com/internships/ai-intern-zenotalent-1857235"
     },
     {
       "company": "Vortizo AI",
