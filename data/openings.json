@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-26",
   "jobs": [
     {
       "company": "HRise",
@@ -165,21 +165,6 @@
       "added": "2026-12-22",
       "expires": "2026-12-28",
       "url": "https://unstop.com/internships/full-stack-internship-zenotalent-1857275"
-    },
-    {
-      "company": "Vortizo AI",
-      "role": "Machine Learning Intern",
-      "type": "Internship",
-      "pay": "₹35,000/month",
-      "amount": 35000,
-      "unit": "INR/month",
-      "fit": 9,
-      "match": "Train and evaluate models, prepare data and test ML workflows.",
-      "gap": "Six months. Full-time availability required. Deadline at 00:00 IST.",
-      "posted": "",
-      "added": "2026-12-22",
-      "expires": "2026-12-26",
-      "url": "https://unstop.com/internships/machine-learning-internship-vortizo-ai-1839856"
     },
     {
       "company": "Zenotalent",
