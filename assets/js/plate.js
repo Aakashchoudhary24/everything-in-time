@@ -8,7 +8,7 @@ const owner=()=>JSON.parse(localStorage.getItem(authKey)||'null')?.user?.id
 const user=owner(), storage='plate-v1-'+(user||'guest')
 const read=k=>JSON.parse(localStorage.getItem(k)||'{}')
 let records=read(storage),selected=today(),filter=0,client,busy=false,editing
-const items=()=>Object.values(records).map(r=>r.item).filter(t=>!t.deleted&&t.scope!=="job"&&t.scope!=="food"&&t.scope!=="nutrition"&&t.scope!=="training")
+const items=()=>Object.values(records).map(r=>r.item).filter(t=>!t.deleted&&t.scope!=="job"&&t.scope!=="food"&&t.scope!=="nutrition"&&t.scope!=="training"&&t.scope!=="routine")
 const tasks=()=>items().filter(t=>t.date).sort((a,b)=>(a.start||'99').localeCompare(b.start||'99')||a.created-b.created)
 const areas=new Map([
  ['Career','#9d6bce'],['Health','#bcef4b'],['Learning','#b32580'],
@@ -122,8 +122,8 @@ async function sync(){
    }
    persist();render()
   }while(Object.values(records).some(r=>r.pending))
-  status('Tasks, jobs and health synced')
- }catch{status('Tasks, jobs and health saved locally · Sync paused')}
+  status('Tasks, routine, jobs and health synced')
+ }catch{status('Tasks, routine, jobs and health saved locally · Sync paused')}
  finally{busy=false}
 }
 function selectDay(value){
@@ -186,7 +186,12 @@ export const foodStore={
  list:()=>Object.values(records).map(r=>r.item).filter(t=>t.scope==='food'&&!t.deleted),
  save:item=>save({...item,scope:'food'})
 }
+export const routineStore={
+ list:()=>Object.values(records).map(r=>r.item).filter(t=>t.scope==='routine'&&!t.deleted),
+ save:item=>save({...item,scope:'routine'})
+}
 function render(){
+ if($('#routine')){window.dispatchEvent(new Event('routinedata'));return}
  if($('#training')){window.dispatchEvent(new Event('trainingdata'));return}
  if($('#food-log')){window.dispatchEvent(new Event('fooddata'));return}
  if($('#sections')){window.dispatchEvent(new Event('jobdata'));return}
@@ -341,7 +346,7 @@ function setup(){
   $('#past').showModal()
  }
  if(user){
-  const local=Object.values(read('plate-v1-guest')).map(r=>r.item).filter(t=>!t.deleted&&t.scope!=="job"&&t.scope!=="food"&&t.scope!=="nutrition"&&t.scope!=="training"&&!records[t.id])
+  const local=Object.values(read('plate-v1-guest')).map(r=>r.item).filter(t=>!t.deleted&&t.scope!=="job"&&t.scope!=="food"&&t.scope!=="nutrition"&&t.scope!=="training"&&t.scope!=="routine"&&!records[t.id])
   if(local.some(t=>t.date))btn($('main'),'Import device tasks',e=>{
    if(confirm('Copy local tasks and categories to your signed-in account?')){
     save(...local.filter(t=>!records[t.id]));e.target.remove()
@@ -374,9 +379,9 @@ window.syncTasks=async()=>{
  client=window.skyClient()
  await sync()
 }
-if(user&&($('#day')||$('#progress')||$('#sections')||$('#food-log')||$('#training'))){
+if(user&&($('#routine')||$('#day')||$('#progress')||$('#sections')||$('#food-log')||$('#training'))){
  status('Connecting…')
- window.syncTasks().catch(()=>status('Tasks, jobs and health saved locally · Sync paused'))
+ window.syncTasks().catch(()=>status('Tasks, routine, jobs and health saved locally · Sync paused'))
  window.addEventListener('online',sync)
  window.addEventListener('focus',sync)
  setInterval(()=>{if(!document.hidden)sync()},30000)
