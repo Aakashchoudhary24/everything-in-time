@@ -1,6 +1,36 @@
 {
-  "updated": "2026-12-26",
+  "updated": "2026-12-27",
   "jobs": [
+    {
+      "company": "Leading Bird Company",
+      "role": "Software Engineer Intern (AI + Full-Stack)",
+      "type": "Internship",
+      "pay": "₹75,000/month",
+      "amount": 75000,
+      "unit": "INR/month",
+      "fit": 10,
+      "match": "Remote in India. Build AI features with retrieval and tool calling. Python or TypeScript projects count, and React or Next.js helps.",
+      "gap": "Three to six months during IST working hours. Provide a project link and explain a technical challenge.",
+      "posted": "",
+      "added": "2026-12-27",
+      "expires": "",
+      "url": "https://wellfound.com/jobs/3755587-software-engineer-intern-ai-full-stack"
+    },
+    {
+      "company": "Mercor",
+      "role": "Bilingual Hindi Generalist Expert — AI Safety",
+      "type": "Contract",
+      "pay": "US$18–22/hour",
+      "amount": 18,
+      "unit": "USD/hour",
+      "fit": 7,
+      "match": "Remote part-time AI safety evaluation. India preferred and a degree in progress is accepted.",
+      "gap": "Requires native or near-native Hindi and business-level written English. Project duration can vary.",
+      "posted": "",
+      "added": "2026-12-27",
+      "expires": "",
+      "url": "https://work.mercor.com/jobs/list_AAABoGol-kkiUPOQvn1CsZFO/bilingual-hindi-generalist-expert-ai-safety"
+    },
     {
       "company": "HRise",
       "role": "AI Product Intern, Agentic Colleagues",
@@ -45,21 +75,6 @@
       "added": "2026-12-24",
       "expires": "",
       "url": "https://jotpsych.com/careers-engineer-remote"
-    },
-    {
-      "company": "Vortizo AI",
-      "role": "Data Analytics Intern",
-      "type": "Internship",
-      "pay": "₹35,000/month",
-      "amount": 35000,
-      "unit": "INR/month",
-      "fit": 7,
-      "match": "Remote internship open to students and freshers. Clean datasets, validate results and report trends.",
-      "gap": "Six months. Requires spreadsheet skills. Registration closes at midnight IST as 8 January begins.",
-      "posted": "",
-      "added": "2026-12-24",
-      "expires": "2027-01-08",
-      "url": "https://unstop.com/internships/data-analytics-internship-vortizo-ai-1850804"
     },
     {
       "company": "Zenotalent",
@@ -182,21 +197,6 @@
       "url": "https://unstop.com/internships/data-science-internship-zenotalent-1863488"
     },
     {
-      "company": "Vortizo AI",
-      "role": "Data Science Intern",
-      "type": "Internship",
-      "pay": "₹25,000/month",
-      "amount": 25000,
-      "unit": "INR/month",
-      "fit": 8,
-      "match": "Prepare datasets and evaluate analytical models under guidance. Open to students.",
-      "gap": "Six months. Confirm tools and weekly hours. Deadline at 00:00 IST.",
-      "posted": "",
-      "added": "2026-12-22",
-      "expires": "2026-12-31",
-      "url": "https://unstop.com/internships/data-science-internship-vortizo-ai-1844077"
-    },
-    {
       "company": "Zenotalent",
       "role": "Data Analytics Intern",
       "type": "Internship",
@@ -210,21 +210,6 @@
       "added": "2026-12-22",
       "expires": "2026-12-31",
       "url": "https://unstop.com/internships/data-analytics-internship-zenotalent-1870914"
-    },
-    {
-      "company": "Vortizo AI",
-      "role": "AI Intern",
-      "type": "Internship",
-      "pay": "₹35,000/month",
-      "amount": 35000,
-      "unit": "INR/month",
-      "fit": 9,
-      "match": "Test AI workflows and prepare experiment data for model evaluation. Freshers welcome.",
-      "gap": "Six months. Specific models and tools unspecified. Deadline at 00:00 IST.",
-      "posted": "",
-      "added": "2026-12-22",
-      "expires": "2027-01-07",
-      "url": "https://unstop.com/internships/ai-intern-vortizo-ai-1848656"
     },
     {
       "company": "Devtrack.live",
