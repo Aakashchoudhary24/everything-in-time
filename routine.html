@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Routine · sky</title>
+<link rel="manifest" href="/sky.webmanifest">
+<link rel="icon" type="image/png" sizes="192x192" href="/assets/icons/sky-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/assets/icons/sky-180.png">
+<meta name="theme-color" content="#191919">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Sky">
+<link rel="stylesheet" href="assets/css/sky.css">
+<link rel="stylesheet" href="assets/css/layout.css">
+<link rel="stylesheet" href="assets/css/routine.css">
+<body><sky-nav></sky-nav>
+<script src="assets/js/nav.js"></script>
+<script src="assets/js/sync.js"></script>
+<main id="routine">
+ <header>
+  <div><small>Daily routine · IST</small><h1 id="heading"></h1></div>
+  <div class="tools"><button id="prev" aria-label="Previous day">‹</button><input type="date" id="pick" aria-label="Routine date"><button id="next" aria-label="Next day">›</button><button id="today">Today</button><button id="past" aria-expanded="false" aria-controls="log">History</button></div>
+ </header>
+ <section id="log" hidden><h2>History</h2><p>Select a date to review or update it.</p><div id="entries"></div></section>
+ <div class="grid">
+  <section><div class="pair"><h2>Checklist</h2><span id="count"></span></div><div id="tasks"></div>
+  <p>Check a block for full credit or select the time to log part of it.</p></section>
+  <aside>
+   <section aria-live="polite"><small>Daily hours</small><div id="daily"></div><p>Study and training only. Breaks and personal routines count towards the checklist.</p></section>
+   <section><div class="pair"><h2>Prep goals</h2><span id="elapsed"></span></div><p>27 Dec 2026 – 10 Apr 2027</p><div id="goals"></div><p>Academic hours include tech, CDS and revision. Each minute counts once.</p></section>
+   <a class="jump" href="#roadmap">Tech roadmap ↓</a>
+  </aside>
+ </div>
+ <div class="grid" id="roadmap">
+  <section><small>Python backend</small><h2>Tech phases</h2><ol>
+   <li data-start="2026-12-28"><small>28 Dec – 17 Jan</small><h3>Foundations</h3>Finish Boot.dev data structures. Practise Python, OOP and NeetCode 250. Write SQL queries in PostgreSQL and explain HTTP, REST and JSON.</li>
+   <li data-start="2027-01-18"><small>18 Jan – 14 Feb</small><h3>Backend engineering</h3>Build a FastAPI service with SQLAlchemy, PostgreSQL, authentication, permissions and indexes. Test with pytest and run it with Git, Linux and Docker.</li>
+   <li data-start="2027-02-15"><small>15 Feb – 14 Mar</small><h3>Ship a backend project</h3>Add Redis caching, queues, workers, logging and error handling. Deploy through CI/CD and explain concurrency, async I/O and design tradeoffs.</li>
+   <li data-start="2027-03-15"><small>15 Mar – 31 Mar</small><h3>Applied AI and interviews</h3>Integrate an LLM API, embeddings, vector search and RAG. Refine your résumé and practise mock interviews.</li>
+   <li data-start="2027-04-01"><small>1 Apr – 10 Apr</small><h3>CDS priority</h3>Keep technical practice to review and maintenance. Focus on timed papers and correcting mistakes before 11 April.</li>
+  </ol></section>
+  <section><small>Skill map</small><h2>From Python to interviews</h2>
+   <a href="assets/images/skillmap.svg"><img src="assets/images/skillmap.svg" alt="Python branches into DSA, SQL and HTTP. SQL and HTTP lead to FastAPI, testing, deployment, a backend project and AI integration. These and DSA converge on interview readiness."></a>
+  </section>
+ </div>
+</main>
+<script type="module" src="assets/js/routine.js"></script>
+</body></html>
