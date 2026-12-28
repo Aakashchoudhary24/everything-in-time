@@ -2,7 +2,7 @@
   "id": "/",
   "name": "Sky",
   "short_name": "Sky",
-  "description": "Your tasks, training, nutrition, job search and goals.",
+  "description": "Your tasks, routine, CDS prep, job search and goals.",
   "start_url": "/",
   "scope": "/",
   "display": "standalone",
@@ -28,12 +28,12 @@
       "url": "/on-my-plate.html"
     },
     {
-      "name": "Training",
-      "url": "/health.html"
+      "name": "Routine",
+      "url": "/routine.html"
     },
     {
-      "name": "Nutrition",
-      "url": "/nutrition.html"
+      "name": "CDS",
+      "url": "/job.html#cds"
     },
     {
       "name": "Job",

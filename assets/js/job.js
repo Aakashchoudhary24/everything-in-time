@@ -1,3 +1,4 @@
+import {validateCDS,renderCDS} from './cds.js'
 const esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function portalURL(value){
   const raw=value.trim();
@@ -24,9 +25,9 @@ const $=id=>document.getElementById(id)
 const store=window.jobStore
 const uid=()=>crypto.randomUUID()
 const today=()=>new Date().toLocaleDateString('sv-SE',{timeZone:'Asia/Kolkata'})
-const tabs=['govt-2027','companies','discover']
+const tabs=['govt-2027','cds','companies','discover']
 const filters=Object.fromEntries(tabs.map(t=>[t,{query:''}]))
-const feeds={'govt-2027':{file:'government.json'},discover:{file:'openings.json'}}
+const feeds={cds:{file:'cds.json'},'govt-2027':{file:'government.json'},discover:{file:'openings.json'}}
 const companies=()=>store.all().filter(c=>c.kind==='company')
 const statuses=()=>store.all().filter(c=>c.kind==='status')
 const link=(url,text)=>'<a target="_blank" rel="noopener noreferrer" href="'+esc(portalURL(url))+'">'+esc(text)+' ↗</a>'
@@ -38,6 +39,7 @@ function msg(text){
  clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',3400)
 }
 function validate(type,data){
+ if(type==='cds')return validateCDS(data)
  if(type==='discover')return parseFeed(data)
  if(!/^\d{4}-\d\d-\d\d$/.test(data.updated)||!Array.isArray(data.plan)||!data.plan.length||
  !data.plan.every(j=>['org','role','source','group','stage','details','window','status'].every(k=>typeof j[k]==='string')&&j.source.startsWith('https://')&&portalURL(j.source)))throw Error()
@@ -71,6 +73,7 @@ function show(){
   if(a.hash==='#'+tab)a.setAttribute('aria-current','page')
   else a.removeAttribute('aria-current')
  }
+ if(tab==='cds'){renderRows();refresh(tab);return}
  const gov=tab==='govt-2027'
  $('view').innerHTML=tab==='companies'?directory():`
  <div class="row spread"><p>${gov?'Government recruitment · January–December 2027':'Remote roles open to India · Estimated fit out of 10'}</p><button id="refresh">Refresh</button></div>
@@ -87,6 +90,7 @@ function show(){
  renderRows();refresh(tab)
 }
 function renderRows(){
+ if(tab==='cds')return renderCDS($('view'),feeds.cds,()=>refresh('cds'),esc,today())
  if(tab==='companies')return renderCompanies()
  const f=feeds[tab],o=filters[tab],gov=tab==='govt-2027'
  $('refresh').disabled=f.busy||false

@@ -70,3 +70,19 @@ textarea{display:block;width:100%;background:#191919;color:white;font:16px Arial
  .entry .quick{gap:6px}
  #companySearch{max-width:none}
 }
+.cds select{width:auto;margin:0;padding:9px;background:#252525;font-size:14px}
+.cds>p{font-size:14px;margin:8px 0 18px}
+.briefs,.choices{display:grid;gap:12px;grid-template-columns:repeat(2,minmax(0,1fr))}
+.briefs article{display:flex;flex-direction:column;gap:10px}
+.briefs small,#practice span{color:var(--accent);font-size:14px}
+.briefs a{margin-top:auto;font-size:14px}
+#practice{max-width:880px;margin:32px auto 0}
+#practice progress{width:100%;accent-color:var(--accent);height:7px;margin:12px 0 24px}
+#practice fieldset{min-width:0;margin:0 0 24px;padding:0;border:0}
+#practice legend{line-height:1.45;margin-bottom:12px}
+.choices button{justify-content:start;text-align:left;border-radius:12px;line-height:1.5}
+.choices button:disabled{cursor:default;color:#aaa;border-color:#444}
+.choices .right:disabled{border-color:var(--accent);color:var(--accent)}
+.choices .wrong:disabled{color:#ffa99e;border-color:currentColor}
+#practice p{font-size:15px;margin-top:12px}
+@media(max-width:680px){.briefs,.choices{grid-template-columns:1fr}#sections a{font-size:clamp(13px,4vw,18px)}}

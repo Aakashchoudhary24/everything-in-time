@@ -166,34 +166,12 @@ window.jobStore={
  guest:()=>user?jobItems(read('plate-v1-guest')):[],
  save:changes=>save(...changes.map(item=>({...item,scope:'job'})))
 }
-let trainingUpload
-export const trainingStore={
- signedIn:!!user,
- list:()=>Object.values(records).map(r=>r.item).filter(t=>t.scope==='training'&&!t.deleted),
- save(item,draft=false){
-  const copy=structuredClone({...item,scope:'training'})
-  if(!draft)return save(copy)
-  records[item.id]={item:copy,pending:true}
-  persist()
-  clearTimeout(trainingUpload)
-  trainingUpload=setTimeout(sync,800)
- }
-}
-export const foodStore={
- signedIn:!!user,
- stats:()=>Object.values(records).map(r=>r.item).filter(t=>t.scope==='nutrition'&&!t.deleted),
- checkin:item=>save({...item,scope:'nutrition',kind:'checkin'}),
- list:()=>Object.values(records).map(r=>r.item).filter(t=>t.scope==='food'&&!t.deleted),
- save:item=>save({...item,scope:'food'})
-}
 export const routineStore={
  list:()=>Object.values(records).map(r=>r.item).filter(t=>t.scope==='routine'&&!t.deleted),
  save:item=>save({...item,scope:'routine'})
 }
 function render(){
  if($('#routine')){window.dispatchEvent(new Event('routinedata'));return}
- if($('#training')){window.dispatchEvent(new Event('trainingdata'));return}
- if($('#food-log')){window.dispatchEvent(new Event('fooddata'));return}
  if($('#sections')){window.dispatchEvent(new Event('jobdata'));return}
  const day=$('#day')?selected:today(),list=tasks().filter(t=>t.date===day)
  const count=list.filter(t=>t.done).length,percent=list.length?100*count/list.length:0
@@ -379,7 +357,7 @@ window.syncTasks=async()=>{
  client=window.skyClient()
  await sync()
 }
-if(user&&($('#routine')||$('#day')||$('#progress')||$('#sections')||$('#food-log')||$('#training'))){
+if(user&&($('#routine')||$('#day')||$('#progress')||$('#sections'))){
  status('Connecting…')
  window.syncTasks().catch(()=>status('Tasks, routine, jobs and health saved locally · Sync paused'))
  window.addEventListener('online',sync)

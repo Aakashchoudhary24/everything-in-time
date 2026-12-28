@@ -1,0 +1,29 @@
+{
+  "updated": "2026-12-28",
+  "days": [{
+    "date": "2026-12-28",
+    "briefs": [
+      {
+        "topic": "Defence · Indian Navy",
+        "title": "Autonomous vehicle completes deep dive in the Arabian Sea",
+        "summary": "DRDO’s Naval Science and Technological Laboratory completed three days of trials in December. The Navy and Cochin Shipyard joined the tests of the High Endurance Autonomous Underwater Vehicle.",
+        "source": "Ministry of Defence",
+        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2355199&lang=1&reg=48"
+      },
+      {
+        "topic": "Current affairs · Space",
+        "title": "Gaganyaan G1 module passes environmental tests",
+        "summary": "On 27 December, ISRO completed testing at the UR Rao Satellite Centre in Bengaluru. Engineers used over 450 sensors to check how the orbital module handled vibrations stronger than those expected during launch.",
+        "source": "ISRO",
+        "url": "https://www.isro.gov.in/OrbitalModuleforG1.html"
+      }
+    ],
+    "quiz": [
+      {"question":"Where did DRDO conduct the December deep-dive trials?","options":["Bay of Bengal","Arabian Sea","Andaman Sea","Gulf of Mannar"],"answer":1,"why":"The Naval Science and Technological Laboratory carried out the three-day trials in the Arabian Sea."},
+      {"question":"Which centre hosted the environmental tests for the G1 orbital module?","options":["Vikram Sarabhai Space Centre","Satish Dhawan Space Centre","Space Applications Centre","UR Rao Satellite Centre"],"answer":3,"why":"The tests took place at the UR Rao Satellite Centre in Bengaluru."},
+      {"question":"A vessel covers 72 nautical miles in 4 hours. How long will it take to cover 45 nautical miles at the same speed?","options":["2 h","2 h 15 min","2 h 30 min","3 h"],"answer":2,"why":"Speed is 72 ÷ 4 = 18 knots. At that speed, 45 ÷ 18 = 2.5 hours."},
+      {"question":"Choose the correct verb. Each of the officers ___ a copy of the report.","options":["has","have","are having","were given"],"answer":0,"why":"The subject is ‘each’, which takes a singular verb. The plural noun ‘officers’ belongs to the prepositional phrase."},
+      {"question":"A test applies 1.48 times the expected vibration level. By what percentage does it exceed the expected level?","options":["14.8%","32%","48%","148%"],"answer":2,"why":"Subtract the baseline of 1 from 1.48 and multiply the difference by 100."}
+    ]
+  }]
+}
