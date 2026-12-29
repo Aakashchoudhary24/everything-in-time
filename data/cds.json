@@ -1,29 +1,164 @@
 {
-  "updated": "2026-12-28",
-  "days": [{
-    "date": "2026-12-28",
-    "briefs": [
-      {
-        "topic": "Defence · Indian Navy",
-        "title": "Autonomous vehicle completes deep dive in the Arabian Sea",
-        "summary": "DRDO’s Naval Science and Technological Laboratory completed three days of trials in December. The Navy and Cochin Shipyard joined the tests of the High Endurance Autonomous Underwater Vehicle.",
-        "source": "Ministry of Defence",
-        "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2355199&lang=1&reg=48"
-      },
-      {
-        "topic": "Current affairs · Space",
-        "title": "Gaganyaan G1 module passes environmental tests",
-        "summary": "On 27 December, ISRO completed testing at the UR Rao Satellite Centre in Bengaluru. Engineers used over 450 sensors to check how the orbital module handled vibrations stronger than those expected during launch.",
-        "source": "ISRO",
-        "url": "https://www.isro.gov.in/OrbitalModuleforG1.html"
-      }
-    ],
-    "quiz": [
-      {"question":"Where did DRDO conduct the December deep-dive trials?","options":["Bay of Bengal","Arabian Sea","Andaman Sea","Gulf of Mannar"],"answer":1,"why":"The Naval Science and Technological Laboratory carried out the three-day trials in the Arabian Sea."},
-      {"question":"Which centre hosted the environmental tests for the G1 orbital module?","options":["Vikram Sarabhai Space Centre","Satish Dhawan Space Centre","Space Applications Centre","UR Rao Satellite Centre"],"answer":3,"why":"The tests took place at the UR Rao Satellite Centre in Bengaluru."},
-      {"question":"A vessel covers 72 nautical miles in 4 hours. How long will it take to cover 45 nautical miles at the same speed?","options":["2 h","2 h 15 min","2 h 30 min","3 h"],"answer":2,"why":"Speed is 72 ÷ 4 = 18 knots. At that speed, 45 ÷ 18 = 2.5 hours."},
-      {"question":"Choose the correct verb. Each of the officers ___ a copy of the report.","options":["has","have","are having","were given"],"answer":0,"why":"The subject is ‘each’, which takes a singular verb. The plural noun ‘officers’ belongs to the prepositional phrase."},
-      {"question":"A test applies 1.48 times the expected vibration level. By what percentage does it exceed the expected level?","options":["14.8%","32%","48%","148%"],"answer":2,"why":"Subtract the baseline of 1 from 1.48 and multiply the difference by 100."}
-    ]
-  }]
+  "updated": "2026-12-29",
+  "days": [
+    {
+      "date": "2026-12-29",
+      "briefs": [
+        {
+          "topic": "Defence · Indian Navy",
+          "title": "INS Amini commissioned at Visakhapatnam",
+          "summary": "On 18 December 2026, the Navy commissioned INS Amini, the fifth of eight shallow-water anti-submarine craft in the series built by Garden Reach Shipbuilders and Engineers (GRSE). Its name links naval affairs to geography. Amini is an island in Lakshadweep.",
+          "source": "Ministry of Defence",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351516&lang=1&reg=19"
+        },
+        {
+          "topic": "India · Economy",
+          "title": "PAIMANA tracks 1,940 central infrastructure projects",
+          "summary": "On 28 December 2026, the Ministry of Statistics and Programme Implementation released its November figures. Road transport and highways accounted for 962 projects, about half the total, but only 24% of revised project costs. Check which total a percentage refers to.",
+          "source": "MoSPI · November report (PDF)",
+          "url": "https://static.pib.gov.in/WriteReadData/specificdocs/documents/2026/dec/doc_10874_20261228_16013801.pdf#page=2"
+        },
+        {
+          "topic": "International affairs · Trade",
+          "title": "India and the US outline an interim trade agreement",
+          "summary": "On 15 December 2026, India reported that negotiations on an interim agreement were largely complete. The bilateral trade target is $500 billion by 2030. For comparison, 2025 merchandise trade was $149 billion, while goods and services together approached $250 billion.",
+          "source": "Press Information Bureau",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2349658&lang=1&reg=3"
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which pairing correctly identifies INS Amini’s builder and role?",
+          "options": [
+            "Cochin Shipyard — fleet replenishment",
+            "GRSE — shallow-water anti-submarine warfare",
+            "Mazagon Dock — submarine rescue",
+            "GRSE — carrier aviation"
+          ],
+          "answer": 1,
+          "why": "GRSE built Amini for anti-submarine operations in shallow coastal waters. It is the fifth craft in GRSE’s eight-ship series."
+        },
+        {
+          "question": "Which channel separates Minicoy from the rest of Lakshadweep?",
+          "options": [
+            "Eight Degree Channel",
+            "Ten Degree Channel",
+            "Nine Degree Channel",
+            "Duncan Passage"
+          ],
+          "answer": 2,
+          "why": "The Nine Degree Channel lies north of Minicoy. The Eight Degree Channel lies to its south, between Minicoy and the Maldives."
+        },
+        {
+          "question": "Which Indian export to the US counts as trade in services but falls outside merchandise trade?",
+          "options": [
+            "Remote accounting for a US client",
+            "Cotton yarn",
+            "Aircraft parts",
+            "Packaged tea"
+          ],
+          "answer": 0,
+          "why": "Accounting is a service. Yarn, aircraft parts and tea are physical goods and count as merchandise."
+        },
+        {
+          "question": "‘Road projects dominate the portfolio.’ A second sentence adds, ‘This holds only when projects are counted by number.’ What does the second sentence do?",
+          "options": [
+            "Contradicts the claim outright",
+            "Confirms the claim without restriction",
+            "Contrasts two unrelated claims",
+            "Qualifies the claim by limiting its scope"
+          ],
+          "answer": 3,
+          "why": "‘Only when’ limits the circumstances in which the claim holds. A qualification narrows a claim while allowing it to remain true within that limit."
+        },
+        {
+          "question": "A portfolio contains 962 road projects out of 1,940 projects. If only new road projects are added, how many must be added for roads to account for exactly half the portfolio?",
+          "options": [
+            "8",
+            "16",
+            "24",
+            "32"
+          ],
+          "answer": 1,
+          "why": "Each addition increases both counts. Solving 2(962 + x) = 1,940 + x gives x = 16. The resulting share is 978 out of 1,956."
+        }
+      ]
+    },
+    {
+      "date": "2026-12-28",
+      "briefs": [
+        {
+          "topic": "Defence · Indian Navy",
+          "title": "Autonomous vehicle completes deep dive in the Arabian Sea",
+          "summary": "DRDO’s Naval Science and Technological Laboratory completed three days of trials in December. The Navy and Cochin Shipyard joined the tests of the High Endurance Autonomous Underwater Vehicle.",
+          "source": "Ministry of Defence",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2355199&lang=1&reg=48"
+        },
+        {
+          "topic": "Current affairs · Space",
+          "title": "Gaganyaan G1 module passes environmental tests",
+          "summary": "On 27 December, ISRO completed testing at the UR Rao Satellite Centre in Bengaluru. Engineers used over 450 sensors to check how the orbital module handled vibrations stronger than those expected during launch.",
+          "source": "ISRO",
+          "url": "https://www.isro.gov.in/OrbitalModuleforG1.html"
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Where did DRDO conduct the December deep-dive trials?",
+          "options": [
+            "Bay of Bengal",
+            "Arabian Sea",
+            "Andaman Sea",
+            "Gulf of Mannar"
+          ],
+          "answer": 1,
+          "why": "The Naval Science and Technological Laboratory carried out the three-day trials in the Arabian Sea."
+        },
+        {
+          "question": "Which centre hosted the environmental tests for the G1 orbital module?",
+          "options": [
+            "Vikram Sarabhai Space Centre",
+            "Satish Dhawan Space Centre",
+            "Space Applications Centre",
+            "UR Rao Satellite Centre"
+          ],
+          "answer": 3,
+          "why": "The tests took place at the UR Rao Satellite Centre in Bengaluru."
+        },
+        {
+          "question": "A vessel covers 72 nautical miles in 4 hours. How long will it take to cover 45 nautical miles at the same speed?",
+          "options": [
+            "2 h",
+            "2 h 15 min",
+            "2 h 30 min",
+            "3 h"
+          ],
+          "answer": 2,
+          "why": "Speed is 72 ÷ 4 = 18 knots. At that speed, 45 ÷ 18 = 2.5 hours."
+        },
+        {
+          "question": "Choose the correct verb. Each of the officers ___ a copy of the report.",
+          "options": [
+            "has",
+            "have",
+            "are having",
+            "were given"
+          ],
+          "answer": 0,
+          "why": "The subject is ‘each’, which takes a singular verb. The plural noun ‘officers’ belongs to the prepositional phrase."
+        },
+        {
+          "question": "A test applies 1.48 times the expected vibration level. By what percentage does it exceed the expected level?",
+          "options": [
+            "14.8%",
+            "32%",
+            "48%",
+            "148%"
+          ],
+          "answer": 2,
+          "why": "Subtract the baseline of 1 from 1.48 and multiply the difference by 100."
+        }
+      ]
+    }
+  ]
 }
