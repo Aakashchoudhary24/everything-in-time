@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "jobs": [
     {
       "company": "Vortizo AI",
@@ -123,7 +123,7 @@
     },
     {
       "company": "Rezifi",
-      "role": "Frontend Web Developer",
+      "role": "React.js Developer",
       "type": "Full-time",
       "pay": "₹20L – ₹30L a year",
       "amount": 2000000,
@@ -138,7 +138,7 @@
     },
     {
       "company": "Rezifi",
-      "role": "Gen AI Engineer",
+      "role": "Generative AI Developer",
       "type": "Full-time",
       "pay": "₹20L – ₹30L a year",
       "amount": 2000000,
@@ -153,7 +153,7 @@
     },
     {
       "company": "Rezifi",
-      "role": "React Full Stack Developer",
+      "role": "Full Stack Node.js Developer",
       "type": "Full-time",
       "pay": "₹20L – ₹30L a year",
       "amount": 2000000,
@@ -168,7 +168,7 @@
     },
     {
       "company": "Rezifi",
-      "role": "Node.js Developer",
+      "role": "Backend Node.js Developer",
       "type": "Full-time",
       "pay": "₹20L – ₹30L a year",
       "amount": 2000000,
@@ -663,7 +663,7 @@
     },
     {
       "company": "Rezifi",
-      "role": "Fresher AI Developer",
+      "role": "AI Engineer Fresher",
       "type": "Full-time",
       "pay": "₹8L – ₹10L a year",
       "amount": 800000,
@@ -678,7 +678,7 @@
     },
     {
       "company": "Rezifi",
-      "role": "Fresher Software Developer",
+      "role": "Full Stack Developer Fresher",
       "type": "Full-time",
       "pay": "₹8L – ₹10L a year",
       "amount": 800000,
@@ -708,7 +708,7 @@
     },
     {
       "company": "Rezifi",
-      "role": "Fresher Back End Developer",
+      "role": "Backend Developer Fresher",
       "type": "Full-time",
       "pay": "₹8L – ₹10L a year",
       "amount": 800000,
@@ -768,7 +768,7 @@
     },
     {
       "company": "Rezifi",
-      "role": "Fresher React JS Developer",
+      "role": "Frontend Developer Fresher",
       "type": "Full-time",
       "pay": "₹8L – ₹10L a year",
       "amount": 800000,
