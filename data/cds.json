@@ -1,6 +1,89 @@
 {
-  "updated": "2026-12-29",
+  "updated": "2026-12-30",
   "days": [
+    {
+      "date": "2026-12-30",
+      "briefs": [
+        {
+          "topic": "Defence · Maritime security",
+          "title": "Mazagon Dock launches two Coast Guard patrol vessels",
+          "summary": "On 29 December 2026, Mazagon Dock launched Parakram and Prashast in Mumbai for the Indian Coast Guard. Their duties will include fisheries protection and patrols in India’s exclusive economic zone. Launch and delivery are separate milestones. The shipyard expects to deliver both vessels in 2027.",
+          "source": "PSU Watch",
+          "url": "https://psuwatch.com/defencewatch/mdl-launches-1st-two-fast-patrol-vessels-for-indian-coast-guard-delivery-planned-in-2027"
+        },
+        {
+          "topic": "India · Economy",
+          "title": "Industrial production rises 2.8% year on year",
+          "summary": "On 28 December 2026, the statistics ministry released its quick estimate for November. The Index of Industrial Production (IIP) rose 2.8% compared with November 2025. The index uses 2022–23 as its base year. The growth rate compares the same month across two years.",
+          "source": "MoSPI via PIB",
+          "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2355902&lang=1&reg=1"
+        },
+        {
+          "topic": "International affairs · United Nations",
+          "title": "How the UN chose a caretaker Secretary-General",
+          "summary": "On 21 December 2026, the Security Council recommended Catherine Pollard in Resolution 2846. The General Assembly appointed her on 23 December for 1 January to 28 February 2027. Remember the order under Article 97 of the UN Charter. The Council recommends and the Assembly appoints.",
+          "source": "UN General Assembly · Council recommendation (PDF)",
+          "url": "https://www.un.org/pga/wp-content/uploads/sites/111/2026/12/PGA81-Letter-Caretaker-Secretary-General-21-December-2026.pdf#page=1"
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which statement correctly describes the 29 December 2026 milestone for Parakram and Prashast?",
+          "options": [
+            "The Navy commissioned them as survey ships.",
+            "The Coast Guard took delivery of both vessels.",
+            "Mazagon Dock launched them for the Coast Guard.",
+            "The Navy transferred them to the Coast Guard."
+          ],
+          "answer": 2,
+          "why": "The two fast patrol vessels entered the water at Mumbai. Delivery to the Coast Guard was still expected in 2027."
+        },
+        {
+          "question": "Which comparison gives the reported 2.8% year-on-year growth in India’s November 2026 IIP?",
+          "options": [
+            "November 2026 against November 2025",
+            "November 2026 against October 2026",
+            "November 2026 against the 2022–23 average",
+            "April–November 2026 against April–November 2025"
+          ],
+          "answer": 0,
+          "why": "Year-on-year growth for a monthly index compares the same month one year apart. The base year sets the scale of the index."
+        },
+        {
+          "question": "Under Article 97 of the UN Charter, which body formally appoints the Secretary-General, and on whose recommendation?",
+          "options": [
+            "Security Council on the General Assembly’s recommendation",
+            "General Assembly on the Economic and Social Council’s recommendation",
+            "Security Council on the International Court of Justice’s recommendation",
+            "General Assembly on the Security Council’s recommendation"
+          ],
+          "answer": 3,
+          "why": "The Security Council recommends a candidate. The General Assembly makes the appointment, as it did for Catherine Pollard."
+        },
+        {
+          "question": "Choose the grammatically correct sentence.",
+          "options": [
+            "Hardly had the vessel left port than the fog descended.",
+            "Hardly had the vessel left port when the fog descended.",
+            "Hardly the vessel had left port when the fog descended.",
+            "Hardly had the vessel leave port when the fog descended."
+          ],
+          "answer": 1,
+          "why": "A sentence beginning with ‘hardly’ takes inversion here (‘had the vessel left’) and pairs with ‘when’. ‘No sooner’ pairs with ‘than’."
+        },
+        {
+          "question": "A launch travels 36 km downstream in 2 hours and returns along the same route in 3 hours. If the current is constant and the engine maintains the same speed through the water, what is the speed of the current?",
+          "options": [
+            "2 km/h",
+            "6 km/h",
+            "3 km/h",
+            "15 km/h"
+          ],
+          "answer": 2,
+          "why": "The downstream and upstream speeds are 18 and 12 km/h. Their difference is twice the speed of the current, so the current flows at (18 − 12) ÷ 2 = 3 km/h."
+        }
+      ]
+    },
     {
       "date": "2026-12-29",
       "briefs": [
