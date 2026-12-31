@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+  <meta charset="utf-8" /><meta
+    name="viewport"
+    content="width=device-width,initial-scale=1"
+  />
+  <title>Chess · sky</title>
+  <link rel="manifest" href="/sky.webmanifest" />
+  <link
+    rel="icon"
+    type="image/png"
+    sizes="192x192"
+    href="/assets/icons/sky-192.png"
+  />
+  <link
+    rel="apple-touch-icon"
+    sizes="180x180"
+    href="/assets/icons/sky-180.png"
+  />
+  <meta name="theme-color" content="#191919" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-title" content="Sky" />
+
+  <link rel="stylesheet" href="assets/css/chess.css" />
+  <link rel="stylesheet" href="assets/css/layout.css" />
+  <body>
+    <sky-nav></sky-nav>
+    <script src="assets/js/nav.js"></script>
+    <script src="assets/js/sync.js"></script>
+    <header>
+      <div>
+        <strong
+          ><svg viewBox="0 0 40 40">
+            <rect width="40" height="40" rx="11" fill="#154838" />
+            <path
+              d="M9 32h23v-3H9zm3-5c0-5 11-7 9-12l-8 6-5-4 9-9 1-5 5 4q10 2 8 20"
+              fill="#c7f59c"
+            />
+            <circle cx="17" cy="12" r="1.4" fill="#154838" /></svg
+          >Tempo</strong
+        >
+        <nav></nav>
+        <div id="account"></div>
+      </div>
+    </header>
+    <main>
+      <div id="title" class="row"></div>
+      <div id="notice" role="status"></div>
+      <div id="filters"></div>
+      <div id="content">Loading your games…</div>
+      <footer>
+        Tempo &nbsp; / &nbsp; Private chess studio &nbsp; · &nbsp; Chess.com
+        archives &nbsp; · &nbsp; Lichess openings &nbsp; · &nbsp;
+        <a href="https://github.com/nmrugg/stockfish.js">Stockfish 18</a>
+      </footer>
+    </main>
+    <dialog id="imports">
+      <div class="row">
+        <h2>Import games</h2>
+        <button onclick="$('imports').close()">Close</button>
+      </div>
+      <hr />
+      <p>
+        Fetch completed games for suncity_2407. Existing games and reviews stay
+        saved.
+      </p>
+      <br />
+      <div class="controls">
+        <button onclick="sync(false)" class="primary">
+          Latest two archives</button
+        ><button onclick="sync(true)">Full history</button>
+      </div>
+      <hr />
+      <p>Or choose a PGN file containing your finished games (up to 15 MB).</p>
+      <br /><input
+        style="width: 100%"
+        type="file"
+        accept=".pgn,.txt"
+        onchange="upload(this)"
+      />
+    </dialog>
+    <script type="module" src="assets/js/plate.js"></script>
+    <script src="assets/js/chess-rules.js"></script>
+    <script src="assets/js/chess-engine.js"></script>
+    <script src="assets/js/chess-store.js"></script>
+    <script src="assets/js/chess.js"></script>
+  </body>
+</html>

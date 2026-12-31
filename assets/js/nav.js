@@ -1,7 +1,7 @@
 customElements.define('sky-nav', class extends HTMLElement {
  connectedCallback(){
   const root=this.attachShadow({mode:'open'})
-  const links=['on-my-plate','routine','job','everything-in-time']
+  const links=['on-my-plate','routine','job','chess','everything-in-time']
   root.innerHTML=`<style>
   :host{display:block;position:relative;z-index:20}
   nav{display:flex;align-items:center;gap:clamp(16px,2.5vw,46px);padding:26px 0;font:15px Arial,sans-serif}
@@ -12,7 +12,7 @@ customElements.define('sky-nav', class extends HTMLElement {
   div a{padding:9px 0;border-bottom:1px solid transparent}
   a:hover,a[aria-current]{color:var(--accent,#b04a26);border-color:currentColor}
   #hamburger,#install{display:none}
-  @media(max-width:840px){
+  @media(max-width:960px){
    nav{padding:14px 0;gap:8px}
    #hamburger{display:grid;place-items:center;margin-left:auto;width:44px;height:44px;border:0;background:none;color:inherit;cursor:pointer}
    #hamburger svg{width:24px;height:24px;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;color:inherit}
@@ -57,7 +57,7 @@ customElements.define('sky-nav', class extends HTMLElement {
   const opts={signal:this.events.signal}
   const install=root.querySelector('#install')
   window.addEventListener('beforeinstallprompt',event=>{
-   if(!matchMedia('(max-width:840px)').matches)return
+   if(!matchMedia('(max-width:960px)').matches)return
    event.preventDefault()
    install.hidden=false
    install.onclick=()=>{
@@ -71,7 +71,7 @@ customElements.define('sky-nav', class extends HTMLElement {
   document.addEventListener('pointerdown',dismiss,opts)
   document.addEventListener('focusin',dismiss,opts)
   root.querySelector('#links').addEventListener('click',close)
-  matchMedia('(max-width:840px)').addEventListener('change',close,opts)
+  matchMedia('(max-width:960px)').addEventListener('change',close,opts)
   window.addEventListener('pageshow',close,opts)
   root.querySelector('.close').onclick=()=>root.querySelector('dialog').close()
  }
