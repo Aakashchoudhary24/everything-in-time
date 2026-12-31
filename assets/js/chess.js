@@ -79,6 +79,7 @@ function select(label, items, val, fn) {
 }
 function go(p, keep = false) {
   page = p;
+  resetStudy();
   g = null;
   trial = false;
   limit = 30;
@@ -306,7 +307,7 @@ function openings(n, full = false) {
                 a.map((x) => Math.floor((x.book + (x.side == "White")) / 2)),
               ) +
               "</td><td>" +
-              avg(m.map((x) => x[2])) +
+              metricAccuracy(m) +
               "</td><td>" +
               (m.length
                 ? m.filter((x) => x[3] >= 10).length + " / " + m.length
@@ -386,7 +387,7 @@ function list() {
 }
 
 const methodology =
-  "<details><summary>How Tempo scores moves</summary><p>Stockfish evaluates each position from White’s perspective. We convert centipawns c to 100 / (1 + exp(−0.00368208 × c)), then measure the drop for the mover. Best moves score zero loss. Drops of 5, 10 and 20 points mark inaccuracies, mistakes and blunders. Tempo accuracy averages 100 × exp(−loss / 20) per move. This independent estimate can change with search depth.</p></details>";
+  "<details><summary>How Tempo scores moves</summary><p>Stockfish evaluates each position from White’s perspective. We convert centipawns c to 100 / (1 + exp(−0.00368208 × c)), then measure the drop for the mover. Best moves score zero loss. Drops of 5, 10 and 20 points mark inaccuracies, mistakes and blunders. Move accuracy is 100 × exp(−loss / 20). We give balanced positions more weight. For the smaller absolute evaluation before or after the move in pawns (a), weight = 0.1 + 0.9 / (1 + (a / 3)²). A change of leader has full weight. Great and Brilliant are Tempo estimates for critical moves and sound sacrifice candidates. This independent estimate can change with search depth.</p></details>";
 async function insights(p) {
   const ids = new Map(rows.map((x) => [x.id, x]));
   if (p == "Practice") {
@@ -434,7 +435,7 @@ async function insights(p) {
     "</td><td>" +
     a.length +
     "</td><td>" +
-    avg(a.map((x) => x[2])) +
+    metricAccuracy(a) +
     "</td><td>" +
     a.filter((x) => x[3] >= 10).length +
     "</td><td>" +
@@ -489,7 +490,9 @@ function drill(j) {
   openGame(x.id, x.i, true);
 }
 async function openGame(id, start = 0, practice = false) {
+  resetStudy();
   g = await api("game/" + id);
+  classifyGame(g);
   flip = g.side == "Black";
   trial = practice;
   i = start;
@@ -509,6 +512,7 @@ async function openGame(id, start = 0, practice = false) {
   window.scrollTo(0, 0);
 }
 function jump(n) {
+  resetStudy();
   i = Math.min(g.count, Math.max(0, n));
   trial = false;
   selected = "";
@@ -518,75 +522,9 @@ function square(j) {
   const n = flip ? 63 - j : j;
   return "abcdefgh"[n % 8] + (8 - Math.floor(n / 8));
 }
-function draw() {
-  let a = g.positions[i]
-      .replaceAll("/", "")
-      .replace(/\d/g, (d) => ".".repeat(+d)),
-    last = g.moves[i - 1]?.[1],
-    best = g.review[i]?.best;
-  const player = (s) => s + " · " + (s == g.side ? "suncity_2407" : esc(g.opp));
-  $("left").innerHTML =
-    "<b>" +
-    player(flip ? "White" : "Black") +
-    '</b><div id="board"></div><b>' +
-    player(flip ? "Black" : "White") +
-    '</b><hr><div class="controls"><button onclick="flip=!flip;draw()">Flip</button>' +
-    (trial
-      ? ""
-      : '<button aria-label="Start" onclick="jump(0)">|‹</button><button aria-label="Previous" onclick="jump(i-1)">←</button> ' +
-        i +
-        " / " +
-        g.count +
-        ' <button aria-label="Next" onclick="jump(i+1)">→</button><button aria-label="End" onclick="jump(g.count)">›|</button>') +
-    "</div>";
-  let html = "",
-    coords = {};
-  for (let j = 0; j < 64; j++) {
-    const s = square(j),
-      p = a[flip ? 63 - j : j],
-      x = j % 8,
-      y = Math.floor(j / 8);
-    coords[s] = [x + 0.5, y + 0.5];
-    let bg =
-      selected == s
-        ? "#fbb955"
-        : last?.includes(s)
-          ? "#d6e681"
-          : (x + y) % 2
-            ? "#7da18b"
-            : "#edf0db";
-    html +=
-      '<button aria-label="' +
-      s +
-      '" style="background:' +
-      bg +
-      '" onclick="pick(\'' +
-      s +
-      "')\">" +
-      (p == "." ? "" : '<img alt="' + p + '" src="' + Tempo.piece(p) + '">') +
-      "<small>" +
-      (x == 0 ? s[1] : "") +
-      (y == 7 ? s[0] : "") +
-      "</small></button>";
-  }
-  if (!trial && best && i < g.count) {
-    let [x, y] = coords[best.slice(0, 2)],
-      [u, v] = coords[best.slice(2, 4)];
-    html +=
-      '<svg viewBox="0 0 8 8"><defs><marker id="tip" markerWidth="4" markerHeight="4" refX="3" refY="2" orient="auto"><path d="M0 0L4 2L0 4Z" fill="#ee8521"/></marker></defs><path d="M' +
-      x +
-      " " +
-      y +
-      "L" +
-      u +
-      " " +
-      v +
-      '" stroke="#ee8521" stroke-width=".14" opacity=".86" marker-end="url(#tip)"/></svg>';
-  }
-  $("board").innerHTML = html;
-}
 async function pick(s) {
-  if (!trial) return;
+  if (drawMode) return;
+  if (!trial) return studyPick(s);
   if (!selected || selected == s) {
     selected = selected ? "" : s;
     draw();
@@ -630,13 +568,17 @@ async function run() {
     let updated = await api("review/" + id + "?depth=" + depth, {});
     data.find((x) => x.id == id).depth = updated.depth;
     metrics = await api("metrics");
-    if (g?.id == id) g = updated;
+    if (g?.id == id) {
+      g = updated;
+      classifyGame(g);
+    }
   } finally {
     loading = false;
     if (g) render();
   }
 }
 function render() {
+  prepareStudy();
   draw();
   let r = g.review,
     p = r[i],
@@ -647,6 +589,10 @@ function render() {
       "<h2>" +
       (i % 2 ? "Black" : "White") +
       ' to move</h2><p>Choose a piece, then its destination. Find Stockfish’s top move.</p><hr><b id="feedback"></b><br><button onclick="jump(i)">Reveal answer</button>';
+    return;
+  }
+  if (branch.length) {
+    showBranch();
     return;
   }
   let controls = loading
@@ -674,22 +620,11 @@ function render() {
     html +=
       '<hr><div class="row"><b>Tempo accuracy</b>' +
       ["White", "Black"]
-        .map(
-          (s, k) =>
-            s +
-            " " +
-            avg(
-              r
-                .slice(0, -1)
-                .filter((_, j) => j % 2 == k)
-                .map((t) => t.accuracy),
-            ) +
-            "%",
-        )
+        .map((s, k) => s + " " + sideAccuracy(r, k) + "%")
         .join(" · ") +
-      '</div><svg style="width:100%;cursor:pointer;background:#f4f6ef;margin:12px 0" viewBox="0 0 400 80" onclick="jump(Math.round(event.offsetX/this.clientWidth*g.count))"><path stroke="#abb" d="M0 40h400"/><polyline fill="none" stroke="#178361" stroke-width="2" points="' +
+      '</div><svg style="width:100%;cursor:pointer;background:#151917;margin:10px 0;border-radius:8px" viewBox="0 0 400 80" onclick="jump(Math.round(event.offsetX/this.clientWidth*g.count))"><path stroke="#6a766d" d="M0 40h400"/><polyline fill="none" stroke="#a5e7b5" stroke-width="2" points="' +
       r.map((x, j) => (400 * j) / g.count + "," + y(x)).join(" ") +
-      '"/><path stroke="#da8532" d="M' +
+      '"/><path stroke="#ffc469" d="M' +
       (400 * i) / g.count +
       ' 0v80"/></svg><div class="row"><b>White eval ' +
       (p.mate ? "M" + p.mate : (p.cp / 100).toFixed(2)) +
@@ -702,7 +637,7 @@ function render() {
           (i % 2 ? "… " : ". ") +
           m[0] +
           " · " +
-          p.tag +
+          badgeText(p.tag) +
           "</span>"
         : "Game over") +
       "</div>";
@@ -721,15 +656,16 @@ function render() {
           : after.lines.length && p.loss >= 5
             ? "Best reply after " + m[0] + " is " + after.lines[0] + "."
             : "") +
-        "</p><br><b>Suggested lines</b>" +
+        "</p><details><summary>Suggested lines</summary>" +
         p.lines.map((x) => "<p>" + x + "</p>").join("") +
-        '<button class="link" onclick="trial=true;render()">Try this position →</button>';
+        '<button class="link" onclick="resetStudy();trial=true;render()">Try this position →</button></details>';
     }
   } else
     html +=
       "<hr><p>Replay the game below or run a local review. Higher depth takes longer.</p>";
   html +=
-    '<hr><div class="moves">' +
+    coachPanel() +
+    '<div class="moves">' +
     g.moves
       .map(
         (x, j) =>
@@ -741,7 +677,11 @@ function render() {
           ')">' +
           x[0] +
           (r[j]
-            ? '<span class="pill ' + r[j].tag + '">' + r[j].tag + "</span>"
+            ? '<span class="pill ' +
+              r[j].tag +
+              '">' +
+              badgeText(r[j].tag) +
+              "</span>"
             : "") +
           "</button>",
       )
@@ -749,17 +689,22 @@ function render() {
     "</div><small>Select a move to inspect the position before it. Use ← and → to step through.</small>" +
     methodology;
   right.innerHTML = html;
-  const active = right.querySelector(".active");
+  startCoach();
+  const active =
+    right.querySelector(".moves .active") ||
+    right.querySelector(".moves button:last-child");
   if (active)
     active.parentElement.scrollTop =
-      active.offsetTop - active.parentElement.offsetTop - 90;
+      active.offsetTop -
+      active.parentElement.clientHeight / 2 +
+      active.clientHeight / 2;
 }
 document.onkeydown = (e) => {
   if (
     g &&
     !trial &&
     !$("imports").open &&
-    e.target.tagName != "SELECT" &&
+    !["INPUT", "SELECT", "TEXTAREA"].includes(e.target.tagName) &&
     ["ArrowLeft", "ArrowRight"].includes(e.key)
   ) {
     e.preventDefault();

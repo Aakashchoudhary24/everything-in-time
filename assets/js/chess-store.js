@@ -102,6 +102,7 @@ const Tempo = (() => {
               p.loss,
               g.moves[i - 2]?.[2] ?? null,
               i,
+              decisionWeight(p, g.review[i + 1]),
             ]);
           }
         }
@@ -205,13 +206,23 @@ const Tempo = (() => {
     };
     return game;
   }
-  async function ingest(batch) {
+  async function openings() {
     // Lichess chess-openings (CC0), keyed by the first four FEN fields and split by ECO.
-    book ??= Object.assign({}, ...await Promise.all([..."ABCDE"].map(async letter => {
-      const response=await fetch("data/chess-"+letter+".json");
-      if(!response.ok)throw Error("Opening book unavailable. Please retry.");
-      return response.json();
-    })));
+    book ??= Object.assign(
+      {},
+      ...(await Promise.all(
+        [..."ABCDE"].map(async (letter) => {
+          const response = await fetch("data/chess-" + letter + ".json");
+          if (!response.ok)
+            throw Error("Opening book unavailable. Please retry.");
+          return response.json();
+        }),
+      )),
+    );
+    return book;
+  }
+  async function ingest(batch) {
+    await openings();
     const known = new Set(Object.values(all).map(fingerprint)),
       fresh = [];
     let matched = 0;
@@ -296,5 +307,5 @@ const Tempo = (() => {
       return replay(all[id]);
     }
   }
-  return { api, init, piece: (p) => pieces[p] };
+  return { api, init, openings, board, piece: (p) => pieces[p] };
 })();

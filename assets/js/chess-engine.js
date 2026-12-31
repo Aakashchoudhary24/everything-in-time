@@ -1,7 +1,7 @@
 // Stockfish.js 18 Lite, single-thread WASM. https://github.com/nmrugg/stockfish.js (GPLv3)
-async function analyseChess(game, depth) {
+async function analyseChess(game, depth, position = null) {
   const { Chess } = ChessRules;
-  const b = new Chess(),
+  const b = position || new Chess(),
     rows = [],
     urls = [];
   let worker;
@@ -81,12 +81,17 @@ async function analyseChess(game, depth) {
     return {
       cp: type === "cp" ? value : Math.sign(value) * 10000,
       mate: type === "mate" ? value : null,
+      second: variations[1]
+        ? variations[1].type === "cp"
+          ? variations[1].value
+          : Math.sign(variations[1].value) * 10000
+        : null,
       best: moves[0],
       lines,
     };
   }
   try {
-    $("notice").textContent = "Loading Stockfish 18 Lite…";
+    if (!position) $("notice").textContent = "Loading Stockfish 18 Lite…";
     const js = await asset(
       "js",
       "IngAUFfzgUkfHJuz5EyfWSCzoAvvl1njPMZYJ2mh8f4=",
@@ -100,6 +105,7 @@ async function analyseChess(game, depth) {
     worker.postMessage("setoption name MultiPV value 3");
     await command("isready", "readyok");
     const chance = (cp) => 100 / (1 + Math.exp(-0.00368208 * cp));
+    if (position) return await inspect();
     rows.push(await inspect());
     for (const [san, u] of game.moves) {
       $("notice").textContent =
