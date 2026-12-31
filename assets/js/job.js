@@ -38,12 +38,23 @@ function msg(text){
  $('toast').textContent=text
  clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').textContent='',3400)
 }
+function validGovernmentRow(j){
+ return j&&['org','role','source','group','stage','details','window','status'].every(k=>typeof j[k]==='string')&&
+  j.source.startsWith('https://')&&portalURL(j.source)
+}
 function validate(type,data){
  if(type==='cds')return validateCDS(data)
  if(type==='discover')return parseFeed(data)
  if(!/^\d{4}-\d\d-\d\d$/.test(data.updated)||!Array.isArray(data.plan)||!data.plan.length||
- !data.plan.every(j=>['org','role','source','group','stage','details','window','status'].every(k=>typeof j[k]==='string')&&j.source.startsWith('https://')&&portalURL(j.source)))throw Error()
- return {updated:data.updated,plan:data.plan}
+ !data.plan.every(validGovernmentRow))throw Error()
+ const open=(Array.isArray(data.open)?data.open:[]).filter(j=>validGovernmentRow(j)&&
+  typeof j.apply==='string'&&j.apply.startsWith('https://')&&portalURL(j.apply)&&
+  /^\d{4}-\d\d-\d\d$/.test(j.opens)&&Number.isFinite(Date.parse(j.closes)))
+ return {updated:data.updated,plan:data.plan,open}
+}
+function refreshView(){
+ if(tab==='discover')refresh('govt-2027')
+ refresh(tab)
 }
 async function refresh(type){
  const f=feeds[type]
@@ -51,7 +62,7 @@ async function refresh(type){
  const key='sky-feed-'+type
  f.busy=true;f.warning=''
  try{if(!f.data)f.data=validate(type,JSON.parse(localStorage.getItem(key)))}catch{}
- const paint=()=>{if(type===tab)renderRows()}
+ const paint=()=>{if(type===tab||tab==='discover'&&type==='govt-2027')renderRows()}
  paint()
  try{
   const r=await fetch('./data/'+f.file,{cache:'no-store',signal:AbortSignal.timeout(9000),credentials:'omit'})
@@ -73,57 +84,102 @@ function show(){
   if(a.hash==='#'+tab)a.setAttribute('aria-current','page')
   else a.removeAttribute('aria-current')
  }
- if(tab==='cds'){renderRows();refresh(tab);return}
+ if(tab==='cds'){renderRows();refreshView();return}
  const gov=tab==='govt-2027'
  $('view').innerHTML=tab==='companies'?directory():`
- <div class="row spread"><p>${gov?'Government recruitment · January–December 2027':'Remote roles open to India · Estimated fit out of 10'}</p><button id="refresh">Refresh</button></div>
+ <div class="row spread"><p>${gov?'Government recruitment · January–December 2027':'Government recruitment and remote roles open to India'}</p><button id="refresh">Refresh</button></div>
  ${gov?`<details><summary>Eligibility and quarterly checklist</summary>
  <p class="hint">Some exams have application deadlines in 2026. Final-year entry may be provisional. For degree cutoffs, check when your result must be declared. Watchlist dates are unconfirmed. Check each official notice.</p>
  <div class="quarters"><div><strong>Jan – Mar</strong>Check UPSC deadlines, transcripts and GATE registration.</div><div><strong>Apr – Jun</strong>Track final-year windows and confirm your expected result date.</div><div><strong>Jul – Sep</strong>Check graduate cutoffs against your result date. Keep provisional proof ready.</div><div><strong>Oct – Dec</strong>Review pending results and early deadlines for 2028 exams.</div></div></details>`:''}
- <div class="filters"><input type="search" id="query" aria-label="Search" placeholder="${gov?'Search exams, roles or skills':'Company, role or skill'}" value="${esc(filters[tab].query)}"><div id="menus" style="display:contents"></div></div>
+ <div class="filters"><input type="search" id="query" aria-label="Search" placeholder="${gov?'Search exams, roles or skills':'Organisation, exam, role or skill'}" value="${esc(filters[tab].query)}"><div id="menus" style="display:contents"></div></div>
  <p id="info" role="status"></p><div id="rows"></div>`
  $('query').oninput=e=>{filters[tab].query=e.target.value;renderRows()}
  if(tab==='companies'){
   $('companyForm').onsubmit=submitCompany
   $('companyForm').oninput=e=>e.target.setCustomValidity('')
- }else $('refresh').onclick=()=>refresh(tab)
- renderRows();refresh(tab)
+ }else $('refresh').onclick=()=>refreshView()
+ renderRows();refreshView()
+}
+// A single recruitment PDF may cover several independently tracked streams.
+const governmentKey=j=>[j.org,j.role].map(v=>v.trim().toLowerCase()).join('|')
+const governmentMark=j=>'government:'+governmentKey(j)
+let displayedGov=[]
+function governmentListings(data){
+ if(!data)return []
+ const now=Date.now(),seen=new Set(),result=[]
+ function add(j,active){
+  const key=governmentKey(j)
+  if(seen.has(key))return
+  seen.add(key)
+  if(active&&Date.parse(j.closes)<=now)return
+  result.push({j,active})
+ }
+ for(const j of [...data.open].sort((a,b)=>Date.parse(a.closes)-Date.parse(b.closes))){
+  if(j.opens<=today())add(j,true)
+ }
+ // Keep streams from the same recruitment together in feed order.
+ const orgOrder=[...new Set(data.plan.filter(j=>j.status==='Notice issued').map(j=>j.org))]
+ for(const j of [...data.plan].sort((a,b)=>orgOrder.indexOf(a.org)-orgOrder.indexOf(b.org))){
+  if(j.status!=='Notice issued'||/\b(closed|deadline passed|expired|cancelled|withdrawn)\b/i.test(j.window))continue
+  if(j.closes&&Date.parse(j.closes)<=now)continue
+  add(j,false)
+ }
+ return result
 }
 function renderRows(){
  if(tab==='cds')return renderCDS($('view'),feeds.cds,()=>refresh('cds'),esc,today())
  if(tab==='companies')return renderCompanies()
  const f=feeds[tab],o=filters[tab],gov=tab==='govt-2027'
- $('refresh').disabled=f.busy||false
+ const publicFeed=feeds['govt-2027']
+ $('refresh').disabled=!!(f.busy||(!gov&&publicFeed.busy))
  const rows=f.data?.plan||f.data?.jobs||[]
  const options=(key,label)=>menu(key,[label,...new Set(rows.map(j=>j[key]))],label)
  $('menus').innerHTML=gov?options('group','All fields')+options('stage','All stages')+options('status','All sources'):
- menu('type',['All types','Full-time','Internship','Contract'],'Job type')+
- menu('order',['Best fit','Recently added','Date posted','Highest pay'],'Sort by')+
- menu('visibility',['Open','Applied','Dismissed'],'Visibility')
+ menu('type',['All types','Government','Private','Full-time','Internship','Contract'],'Job type')+
+ (o.type==='Government'?menu('govState',['All stages','Accepting applications','Notice issued'],'Recruitment status'):menu('order',['Best fit','Recently added','Date posted','Highest pay'],'Sort private roles'))+
+ menu('visibility',['Available','Applied','Dismissed'],'Visibility')
  const saved=companies(),marks=statuses()
  let list=rows.map((j,i)=>{
   const url=portalURL(gov?j.source:j.url)
   const marked=marks.find(s=>s.url===url)
-  return {j,i,group:marked?.status||'Open',saved:saved.some(c=>c.url===url&&(!gov||c.notes.startsWith(j.role)))}
+  return {j,i,group:marked?.status||'Open',saved:saved.some(c=>c.url===url&&(!gov||c.notes?.startsWith(j.role)))}
  })
  if(gov){
   list=list.filter(({j})=>['group','stage','status'].every(k=>!o[k]||o[k]===j[k])&&matches(o.query,j.role,j.org,j.details,j.group,j.window))
   $('rows').innerHTML=[...new Set(list.map(x=>x.j.group))].map(group=>'<h2>'+esc(group)+'</h2><div class="list">'+list.filter(x=>x.j.group===group).map(govCard).join('')+'</div>').join('')
  }else{
-  list=list.filter(({j,group})=>group===(o.visibility||'Open')&&(!j.expires||j.expires>=today()||group==='Applied')&&(!o.type||j.type===o.type)&&matches(o.query,j.company,j.role,j.match,j.gap))
+  list=list.filter(({j,group})=>group===(o.visibility||'Open')&&(!j.expires||j.expires>=today()||group==='Applied')&&(!o.type||o.type==='Private'||j.type===o.type)&&matches(o.query,j.company,j.role,j.match,j.gap))
   list.sort(({j:a},{j:b})=>o.order==='Highest pay'?a.unit.localeCompare(b.unit)||b.amount-a.amount:
    o.order==='Date posted'?String(b.posted||'').localeCompare(a.posted||''):
    (!o.order?b.fit-a.fit:0)||b.added.localeCompare(a.added))
-  $('rows').innerHTML='<div class="list">'+list.map(roleCard).join('')+'</div>'
+  displayedGov=governmentListings(publicFeed.data)
+  const govt=displayedGov.map(({j,active},i)=>({
+   j,active,i:'g'+i,group:marks.find(m=>m.url===governmentMark(j))?.status||'Open',
+   saved:saved.some(c=>c.url===portalURL(j.source)&&c.notes?.startsWith(j.role))
+  })).filter(({j,group,active})=>(!o.type||o.type==='Government')&&
+   (o.type!=='Government'||!o.govState||(active?'Accepting applications':'Notice issued')===o.govState)&&group===(o.visibility||'Open')&&
+   matches(o.query,'Government',j.org,j.role,j.group,j.details,j.stage,j.window,j.status))
+  const section=(heading,items,card)=>items.length?'<h2>'+heading+' · '+items.length+'</h2><div class="list">'+items.map(card).join('')+'</div>':''
+  $('rows').innerHTML=section('Government · Applications open',govt.filter(x=>x.active),govCard)+
+    section('Government · Recruitment notices',govt.filter(x=>!x.active),govCard)+
+    section('Private · Remote',list,roleCard)
+  const updates=(feed,name)=>[feed.data&&name+' '+feed.data.updated,feed.warning&&name+': '+feed.warning]
+  $('info').textContent=[(list.length+govt.length)+' matching',...updates(publicFeed,'Govt'),...updates(f,'Private'),
+    $('refresh').disabled&&'Refreshing…',!o.type&&'Sort applies to private roles',o.order==='Highest pay'&&o.type!=='Government'&&'Pay sorted by currency and period'].filter(Boolean).join(' · ')
+  if(!list.length&&!govt.length&&!$('refresh').disabled)$('rows').innerHTML='<div class="empty">No matches in this view. <a href="#govt-2027">See the full government calendar</a></div>'
+  return
  }
  $('info').textContent=[f.data&&list.length+' matching · Updated '+f.data.updated,f.busy?'Refreshing…':f.warning,o.order==='Highest pay'?'Sorted within each currency and pay period':''].filter(Boolean).join(' · ')
  if(!list.length&&f.data)$('rows').innerHTML='<div class="empty">No matches in this view.</div>'
 }
-function govCard({j,i,saved}){
+function govCard({j,i,saved,active,group}){
+ const discover=tab==='discover'
+ const actions=!discover?'':group==='Dismissed'?button('restore','Restore',i):
+  group==='Applied'?button('restore','Undo applied',i):(active?button('apply','Mark applied',i):'')+button('hide','Dismiss',i)
  return `<article><div><h3>${esc(j.org)}</h3>${esc(j.role)}<small>${esc(j.stage)}</small></div>
- <div><strong>${esc(j.window)}</strong><small class="${j.status==='Watchlist'?'':'caution'}">${esc(j.status)}</small></div>
+ <div><strong>${esc(j.window)}</strong><small class="${j.status==='Watchlist'?'':'caution'}">${esc(active?'Applications open':j.status)}</small></div>
  <p>${esc(j.details)}</p><div class="actions">${link(j.source,j.status==='Watchlist'?'Official portal':j.status==='UPSC calendar'?'Calendar':'Notice')}
- ${saved?'<small>Saved in Companies</small>':button('save','Save to Companies',i)}</div></article>`
+ ${active?link(j.apply,'Apply'):''}${saved?'<small>Saved in Companies</small>':button('save','Save to Companies',i)}${actions}</div></article>`
 }
 function roleCard({j,i,group,saved}){
  return `<article><div><h3>${esc(j.company)}</h3>${esc(j.role)}<small>${j.added===today()?'NEW · ':''}${j.posted?'Posted '+esc(j.posted):'Added '+esc(j.added)}</small></div>
@@ -243,19 +299,22 @@ $('view').onclick=e=>{
   }
   return
  }
- const gov=tab==='govt-2027',data=feeds[tab].data,j=(gov?data.plan:data.jobs)[i]
+ const publicRow=tab==='discover'&&i.startsWith('g')
+ const gov=tab==='govt-2027'||publicRow
+ const j=publicRow?displayedGov[Number(i.slice(1))]?.j:(gov?feeds[tab].data.plan:feeds[tab].data.jobs)[i]
+ if(!j)return
  const url=portalURL(gov?j.source:j.url)
  if(action==='save'){
   store.save([{kind:'company',id:uid(),name:gov?j.org:j.company,url,date:'',notes:j.role+' · '+(gov?j.window:j.pay)}])
   msg('Saved to Companies.')
  }else{
   const status={apply:'Applied',hide:'Dismissed',restore:'Open'}[action]
-  store.save([mark(url,status)])
+  store.save([mark(publicRow?governmentMark(j):url,status)])
   msg('Moved to '+status+'.')
  }
 }
 window.addEventListener('jobdata',renderRows)
 window.addEventListener('hashchange',show)
-document.addEventListener('visibilitychange',()=>{if(!document.hidden)refresh(tab)})
-setInterval(()=>{if(!document.hidden)refresh(tab)},1800000)
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)refreshView()})
+setInterval(()=>{if(!document.hidden)refreshView()},1800000)
 show()
