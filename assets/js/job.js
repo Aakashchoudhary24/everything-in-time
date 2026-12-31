@@ -145,7 +145,7 @@ function renderRows(){
   return {j,i,group:marked?.status||'Open',saved:saved.some(c=>c.url===url&&(!gov||c.notes?.startsWith(j.role)))}
  })
  if(gov){
-  list=list.filter(({j})=>['group','stage','status'].every(k=>!o[k]||o[k]===j[k])&&matches(o.query,j.role,j.org,j.details,j.group,j.window))
+  list=list.filter(({j})=>['group','stage','status'].every(k=>!o[k]||o[k]===j[k])&&matches(o.query,j.role,j.org,j.details,j.group,j.window,j.pay,j.payNote))
   $('rows').innerHTML=[...new Set(list.map(x=>x.j.group))].map(group=>'<h2>'+esc(group)+'</h2><div class="list">'+list.filter(x=>x.j.group===group).map(govCard).join('')+'</div>').join('')
  }else{
   list=list.filter(({j,group})=>group===(o.visibility||'Open')&&(!j.expires||j.expires>=today()||group==='Applied')&&(!o.type||o.type==='Private'||j.type===o.type)&&matches(o.query,j.company,j.role,j.match,j.gap))
@@ -158,7 +158,7 @@ function renderRows(){
    saved:saved.some(c=>c.url===portalURL(j.source)&&c.notes?.startsWith(j.role))
   })).filter(({j,group,active})=>(!o.type||o.type==='Government')&&
    (o.type!=='Government'||!o.govState||(active?'Accepting applications':'Notice issued')===o.govState)&&group===(o.visibility||'Open')&&
-   matches(o.query,'Government',j.org,j.role,j.group,j.details,j.stage,j.window,j.status))
+   matches(o.query,'Government',j.org,j.role,j.group,j.details,j.stage,j.window,j.status,j.pay,j.payNote))
   const section=(heading,items,card)=>items.length?'<h2>'+heading+' · '+items.length+'</h2><div class="list">'+items.map(card).join('')+'</div>':''
   $('rows').innerHTML=section('Government · Applications open',govt.filter(x=>x.active),govCard)+
     section('Government · Recruitment notices',govt.filter(x=>!x.active),govCard)+
@@ -178,7 +178,7 @@ function govCard({j,i,saved,active,group}){
   group==='Applied'?button('restore','Undo applied',i):(active?button('apply','Mark applied',i):'')+button('hide','Dismiss',i)
  return `<article><div><h3>${esc(j.org)}</h3>${esc(j.role)}<small>${esc(j.stage)}</small></div>
  <div><strong>${esc(j.window)}</strong><small class="${j.status==='Watchlist'?'':'caution'}">${esc(active?'Applications open':j.status)}</small></div>
- <p>${esc(j.details)}</p><div class="actions">${link(j.source,j.status==='Watchlist'?'Official portal':j.status==='UPSC calendar'?'Calendar':'Notice')}
+ <div><span class="score">${esc(j.pay||'Pay pending')}</span>${j.payNote?`<p class="hint">${esc(j.payNote)}</p>`:''}<p>${esc(j.details)}</p></div><div class="actions">${link(j.source,j.status==='Watchlist'?'Official portal':j.status==='UPSC calendar'?'Calendar':'Notice')}
  ${active?link(j.apply,'Apply'):''}${saved?'<small>Saved in Companies</small>':button('save','Save to Companies',i)}${actions}</div></article>`
 }
 function roleCard({j,i,group,saved}){
@@ -305,7 +305,7 @@ $('view').onclick=e=>{
  if(!j)return
  const url=portalURL(gov?j.source:j.url)
  if(action==='save'){
-  store.save([{kind:'company',id:uid(),name:gov?j.org:j.company,url,date:'',notes:j.role+' · '+(gov?j.window:j.pay)}])
+  store.save([{kind:'company',id:uid(),name:gov?j.org:j.company,url,date:'',notes:j.role+' · '+(gov?[j.window,j.pay,j.payNote].filter(Boolean).join(' · '):j.pay)}])
   msg('Saved to Companies.')
  }else{
   const status={apply:'Applied',hide:'Dismissed',restore:'Open'}[action]
