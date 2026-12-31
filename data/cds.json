@@ -1,6 +1,89 @@
 {
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "days": [
+    {
+      "date": "2026-12-31",
+      "briefs": [
+        {
+          "topic": "Defence · Indian Navy",
+          "title": "Navy to receive two Shakti systems",
+          "summary": "On 22 December 2026, the Defence Ministry signed a contract with Bharat Electronics Limited (BEL), Hyderabad, for two indigenous Shakti electronic warfare systems for Indian Navy ships. The approximate ₹440 crore price covers both systems.",
+          "source": "Ministry of Defence",
+          "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2353124&lang=1&reg=3"
+        },
+        {
+          "topic": "India · Railways",
+          "title": "Solapur–Dharashiv rail link gets ₹152 crore for 2026–27",
+          "summary": "On 30 December 2026, the Railways Ministry reported that land acquisition was complete for the 84 km line in Maharashtra. The project’s approved cost is ₹3,296 crore. The ₹152 crore figure covers one financial year, while ₹1,140 crore was spent through March 2026.",
+          "source": "PIB Mumbai",
+          "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2357028&lang=1&reg=1"
+        },
+        {
+          "topic": "International affairs · European Union",
+          "title": "Lithuania prepares to take over from Ireland",
+          "summary": "Ireland’s term ends on 31 December 2026. Lithuania will hold the rotating presidency of the Council of the European Union from 1 January to 30 June 2027. This council brings together national ministers and shares lawmaking duties with the European Parliament.",
+          "source": "Lithuanian Presidency of the Council of the EU",
+          "url": "https://lithuanian-presidency.consilium.europa.eu/en/presidency/presidency-of-the-council-of-the-eu/"
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which pairing correctly identifies the supplier and purpose of the Shakti systems ordered for Indian Navy ships in December 2026?",
+          "options": [
+            "Bharat Dynamics — torpedo propulsion",
+            "Bharat Electronics — electronic warfare",
+            "Hindustan Aeronautics — maritime reconnaissance aircraft",
+            "Bharat Electronics — satellite launch services"
+          ],
+          "answer": 1,
+          "why": "The Defence Ministry contracted Bharat Electronics Limited, Hyderabad, to supply two shipborne electronic warfare systems."
+        },
+        {
+          "question": "Which statement describes the EU office Lithuania is due to assume on 1 January 2027?",
+          "options": [
+            "It chairs the European Parliament for five years.",
+            "It presides over the European Commission for six months.",
+            "It chairs the European Council for two and a half years.",
+            "It holds the presidency of the Council of the EU for six months."
+          ],
+          "answer": 3,
+          "why": "The Council of the EU brings together ministers from member states. Its presidency rotates every six months. The European Council is a separate body."
+        },
+        {
+          "question": "Which group consists entirely of countries with a Baltic Sea coastline?",
+          "options": [
+            "Lithuania, Latvia and Estonia",
+            "Lithuania, Poland and Belarus",
+            "Latvia, Sweden and Norway",
+            "Estonia, Finland and Slovakia"
+          ],
+          "answer": 0,
+          "why": "Lithuania, Latvia and Estonia are the three Baltic states. Belarus and Slovakia are landlocked, and Norway has no Baltic coastline."
+        },
+        {
+          "question": "Choose the sentence that preserves the meaning of ‘Unless the weather improves, the survey will be postponed.’",
+          "options": [
+            "If the weather improves, the survey will be postponed.",
+            "The survey will proceed even if the weather does not improve.",
+            "If the weather does not improve, the survey will be postponed.",
+            "The survey will be postponed only if the weather improves."
+          ],
+          "answer": 2,
+          "why": "‘Unless’ means ‘if not’. The sentence tells us what happens if the weather stays poor. It makes no promise about what happens if conditions improve."
+        },
+        {
+          "question": "A train covers 84 km at a constant speed. Increasing its speed by 14 km/h would shorten the journey by 30 minutes. What is its original speed?",
+          "options": [
+            "28 km/h",
+            "42 km/h",
+            "48 km/h",
+            "56 km/h"
+          ],
+          "answer": 1,
+          "why": "At 42 km/h the trip takes 2 hours. At 56 km/h it takes 1.5 hours, saving exactly 30 minutes."
+        }
+      ]
+    },
     {
       "date": "2026-12-30",
       "briefs": [
