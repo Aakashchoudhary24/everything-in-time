@@ -1,6 +1,89 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "days": [
+    {
+      "date": "2027-01-01",
+      "briefs": [
+        {
+          "topic": "Defence · Indian Navy",
+          "title": "India and Mauritius intercept a drug shipment",
+          "summary": "On 16 December 2026, the Indian Navy worked with the National Coast Guard of Mauritius and other Mauritian agencies to intercept synthetic drugs worth over ₹500 crore in the south-western Indian Ocean. The operation illustrates how navies and coast guards cooperate against trafficking.",
+          "source": "Ministry of Defence · 2026 review",
+          "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2357993&lang=2&reg=48"
+        },
+        {
+          "topic": "India · Economy",
+          "title": "India revises historical GDP estimates",
+          "summary": "On 31 December 2026, the statistics ministry released historical national accounts estimates using 2022–23 as the base year. The earlier series used 2011–12. Recalculating past figures under the new method helps economists compare growth across years on a consistent basis.",
+          "source": "Ministry of Statistics and Programme Implementation",
+          "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2357664&lang=1&reg=3"
+        },
+        {
+          "topic": "International affairs · United Nations",
+          "title": "Five countries begin Security Council terms",
+          "summary": "Austria, Kyrgyzstan, Portugal, Trinidad and Tobago, and Zimbabwe begin two-year terms on 1 January 2027. The General Assembly elects five members each year, so half of the Security Council’s ten elected seats change hands annually.",
+          "source": "UN General Assembly · A/81/100, item 117 (PDF)",
+          "url": "https://digitallibrary.un.org/record/4118335/files/A_81_100-EN.pdf#page=135"
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Which pairing correctly identifies the Indian Navy’s partner and region in the anti-narcotics operation of 16 December 2026?",
+          "options": [
+            "Seychelles Coast Guard — Gulf of Aden",
+            "Mauritius National Coast Guard — south-western Indian Ocean",
+            "Sri Lanka Coast Guard — Palk Strait",
+            "Maldives National Defence Force — Arabian Sea"
+          ],
+          "answer": 1,
+          "why": "The Navy worked with the National Coast Guard of Mauritius and other Mauritian agencies in the south-western Indian Ocean."
+        },
+        {
+          "question": "Why did India publish a back series after changing the national accounts base year to 2022–23?",
+          "options": [
+            "To forecast GDP for the next five years",
+            "To make nominal GDP equal real GDP in every year",
+            "To compare earlier and recent estimates using a consistent method",
+            "To replace annual estimates with monthly figures"
+          ],
+          "answer": 2,
+          "why": "A back series recalculates earlier estimates under the revised framework, reducing breaks in the data caused by changes in method."
+        },
+        {
+          "question": "Which pair of countries beginning UN Security Council terms on 1 January 2027 is landlocked?",
+          "options": [
+            "Austria and Kyrgyzstan",
+            "Portugal and Zimbabwe",
+            "Kyrgyzstan and Portugal",
+            "Austria and Trinidad and Tobago"
+          ],
+          "answer": 0,
+          "why": "Austria and Kyrgyzstan have no coastline. Portugal borders the Atlantic, and Trinidad and Tobago is an island country. Zimbabwe is also landlocked, but its partner in option B is not."
+        },
+        {
+          "question": "Choose the sentence in which the opening phrase correctly modifies the subject.",
+          "options": [
+            "Having reviewed the figures, a discrepancy was found by the analyst.",
+            "Having reviewed the figures, the report needed revision.",
+            "Having reviewed the figures, an error became apparent.",
+            "Having reviewed the figures, the analyst corrected the report."
+          ],
+          "answer": 3,
+          "why": "The subject after the comma must be the person who reviewed the figures. Only ‘the analyst’ fits that role."
+        },
+        {
+          "question": "An index rises by 20% in the first year and falls by 10% in the second. It finishes at 135. What was its initial value?",
+          "options": [
+            "120",
+            "125",
+            "130",
+            "150"
+          ],
+          "answer": 1,
+          "why": "The successive changes multiply the initial value by 1.20 × 0.90 = 1.08. Dividing 135 by 1.08 gives 125."
+        }
+      ]
+    },
     {
       "date": "2026-12-31",
       "briefs": [
