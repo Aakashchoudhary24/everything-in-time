@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "jobs": [
     {
       "company": "Lusor",
@@ -105,21 +105,6 @@
       "added": "2026-12-24",
       "expires": "",
       "url": "https://jotpsych.com/careers-engineer-remote"
-    },
-    {
-      "company": "Zenotalent",
-      "role": "Python Developer Intern",
-      "type": "Internship",
-      "pay": "₹25,000/month",
-      "amount": 25000,
-      "unit": "INR/month",
-      "fit": 10,
-      "match": "Remote Python development, debugging and testing for students and freshers.",
-      "gap": "Six months. Registration closes at midnight IST as 1 January begins.",
-      "posted": "",
-      "added": "2026-12-23",
-      "expires": "2027-01-01",
-      "url": "https://unstop.com/internships/python-developer-internship-zenotalent-1873034"
     },
     {
       "company": "SmartAiInvest LLC",
