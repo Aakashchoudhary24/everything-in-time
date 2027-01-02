@@ -1,6 +1,89 @@
 {
-  "updated": "2027-01-01",
+  "updated": "2027-01-02",
   "days": [
+    {
+      "date": "2027-01-02",
+      "briefs": [
+        {
+          "topic": "Defence · Indian Navy",
+          "title": "Navy commissions 13 Indian-built ships in 2026",
+          "summary": "The Defence Ministry’s 31 December 2026 review counted 13 ships that entered service. Indian shipyards also delivered Ashank and Vindhyagiri in November. Those two were awaiting commissioning at the time of the review, so they were outside the count of 13.",
+          "source": "Ministry of Defence · Year-end review",
+          "url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357993&lang=1&reg=3"
+        },
+        {
+          "topic": "India · Environment",
+          "title": "India sets emissions targets for iron and steel",
+          "summary": "On 1 January 2027, the Environment Ministry announced that its 29 December notification brought 255 iron and steel entities under the Carbon Credit Trading Scheme’s compliance rules. Emissions intensity measures emissions per unit of output. It can fall even as total emissions rise.",
+          "source": "Environment Ministry · PIB",
+          "url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2358019&lang=1&reg=1"
+        },
+        {
+          "topic": "International affairs · Tourism",
+          "title": "UN marks 2027 as the International Year of Sustainable and Resilient Tourism",
+          "summary": "The observance began on 1 January 2027. The UN General Assembly proclaimed it through Resolution 78/260 and invited the World Tourism Organization to coordinate activities. Remember which body made the decision and which agency helps carry it out.",
+          "source": "UN Mandate Registry",
+          "url": "https://mandates.un.org/mandate/A/RES/78/260"
+        }
+      ],
+      "quiz": [
+        {
+          "question": "Why did the Defence Ministry’s 2026 review list Ashank and Vindhyagiri separately from the 13 ships commissioned that year?",
+          "options": [
+            "They were built outside India.",
+            "They had been delivered but awaited commissioning.",
+            "They were still awaiting launch.",
+            "They had already been decommissioned."
+          ],
+          "answer": 1,
+          "why": "A shipyard can hand over a vessel before the Navy formally brings it into service. Both ships had reached the delivery stage in November."
+        },
+        {
+          "question": "Which pairing identifies the body that proclaimed the 2027 tourism observance and the agency invited to coordinate it, in that order?",
+          "options": [
+            "UN General Assembly — UNESCO",
+            "UN Security Council — World Tourism Organization",
+            "World Tourism Organization — UN General Assembly",
+            "UN General Assembly — World Tourism Organization"
+          ],
+          "answer": 3,
+          "why": "The General Assembly adopted Resolution 78/260. It invited the World Tourism Organization to help organise the year."
+        },
+        {
+          "question": "Which Indian port city lies on the Bay of Bengal and serves as headquarters of the Eastern Naval Command?",
+          "options": [
+            "Visakhapatnam",
+            "Kochi",
+            "Mumbai",
+            "Chennai"
+          ],
+          "answer": 0,
+          "why": "Visakhapatnam hosts the Eastern Naval Command. Mumbai and Kochi host the Western and Southern Naval Commands respectively."
+        },
+        {
+          "question": "Choose the word closest in meaning to ‘resilient’ in the sentence ‘The island’s resilient tourism sector recovered quickly after the cyclone.’",
+          "options": [
+            "Unlikely to change",
+            "Protected from all damage",
+            "Able to recover from a setback",
+            "Dependent on outside help"
+          ],
+          "answer": 2,
+          "why": "The clue is ‘recovered quickly’. Resilience describes the ability to recover even after suffering damage."
+        },
+        {
+          "question": "A steel plant increases output by 25% while total emissions rise by 5%. How does its emissions intensity change?",
+          "options": [
+            "It falls by 20%.",
+            "It falls by 16%.",
+            "It rises by 5%.",
+            "It falls by 25%."
+          ],
+          "answer": 1,
+          "why": "Divide the emissions factor by the output factor. The ratio 1.05 ÷ 1.25 = 0.84 leaves intensity at 84% of its original level, a 16% fall."
+        }
+      ]
+    },
     {
       "date": "2027-01-01",
       "briefs": [
